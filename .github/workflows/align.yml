@@ -1,0 +1,32 @@
+name: align-audio
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pipeline/align_asr.py'
+      - '.github/workflows/align.yml'
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install sherpa-onnx numpy
+      - name: download speech model
+        run: |
+          curl -sL -o w.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2
+          tar xjf w.tar.bz2
+      - run: python pipeline/align_asr.py
+      - name: commit alignment data
+        run: |
+          git config user.name 'render-bot'
+          git config user.email 'render-bot@users.noreply.github.com'
+          git add align
+          git commit -m 'alignment data' || echo 'nothing to commit'
+          git push
