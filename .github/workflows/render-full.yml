@@ -1,0 +1,120 @@
+name: render-full
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: 'Parallel machines (GitHub free plan allows 20 at once)'
+        default: '20'
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      total: ${{ steps.m.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install numpy
+      - name: check inputs
+        run: |
+          test -f script/script_hi.txt || { echo "::error::Add the full ORIGINAL Hindi script as script/script_hi.txt (UTF-8)"; exit 1; }
+          ls audio
+      - name: align script to audio + plan shots
+        run: python pipeline/full/build_timeline.py
+      - id: m
+        run: python3 pipeline/plan_full.py "${{ inputs.shards }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: timeline
+          path: timeline.json
+          retention-days: 3
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: timeline
+          path: .
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libraqm0 libfribidi0 libharfbuzz0b fonts-freefont-ttf
+          pip install pillow numpy scipy
+      - run: python pipeline/full/render_full.py ${{ matrix.a }} ${{ matrix.b }} shard_${{ matrix.i }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.i }}
+          path: shard_${{ matrix.i }}.mp4
+          retention-days: 3
+
+  audio:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: timeline
+          path: .
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install numpy scipy
+      - name: voice (3 files joined) + SFX + BGM
+        run: |
+          export SR=32000
+          export END_TIME=$(python3 -c "import json;print(json.load(open('timeline.json'))['total'])")
+          printf "file 'audio/S_1_1.mp3'\nfile 'audio/S_2.mp3'\nfile 'audio/S_3.mp3'\n" > a.txt
+          ffmpeg -y -v error -f concat -safe 0 -i a.txt -ar $SR -ac 1 voice_full.wav
+          python pipeline/part1/bgm_p1.py
+          python pipeline/part1/sfx_p1.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-mix
+          path: final_audio_p1.wav
+          retention-days: 3
+
+  merge:
+    needs: [render, audio]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: shards
+      - uses: actions/download-artifact@v4
+        with:
+          name: audio-mix
+          path: .
+      - name: join shards, add grain, mix audio
+        run: |
+          ls shards | sort | sed "s#^#file 'shards/#; s#\$#'#" > list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -i final_audio_p1.wav -map 0:v -map 1:a \
+            -vf "noise=alls=5:allf=t" -c:v libx264 -preset medium -crf 25 -maxrate 5M -bufsize 10M -pix_fmt yuv420p -r 30 \
+            -c:a aac -b:a 160k -movflags +faststart -shortest UnMasked_Full.mp4
+          ls -la UnMasked_Full.mp4
+      - name: publish release (download link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="full-run${{ github.run_number }}"
+          gh release create "$TAG" UnMasked_Full.mp4 --repo "${{ github.repository }}" --title "UnMasked full video ($TAG)" --notes "Rendered on parallel GitHub machines."
+          echo "Download: https://github.com/${{ github.repository }}/releases/download/$TAG/UnMasked_Full.mp4" >> "$GITHUB_STEP_SUMMARY"

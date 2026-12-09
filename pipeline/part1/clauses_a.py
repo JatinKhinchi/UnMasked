@@ -1,0 +1,21 @@
+# Part 1 – opening hook continuation + start of 1971 background. Hindi = user's original script (verbatim), EN = caption.
+CL = [
+ ("d1","अगले नौ घंटों में ये तीनों दुश्मन के देश में","Over the next nine hours, these three, deep inside enemy country,"),
+ ("d2","एक बस, एक ताँगा और अपने पैरों के सहारे","by bus, by tonga, and on their own two feet,"),
+ ("d3","वो दूरी तय करेंगे,","will cover a distance"),
+ ("d4","जिसे तय करने की हिम्मत ज़्यादातर लोग सोच भी नहीं सकते।","most people wouldn't even dare to imagine."),
+ ("d5","वे इतने क़रीब पहुँचेंगे","They will get so close"),
+ ("d6","कि अफ़ग़ानिस्तान की सरहद उन्हें कुछ ही मील दूर रह जाएगी।","that the Afghan border will be just a few miles away."),
+ ("d7","फिर एक छोटी सी ग़लती होगी,","Then, one small mistake,"),
+ ("d8","एक ऐसा नाम, जो नक़्शे पर तो था,","a name that was on the map,"),
+ ("d9","पर ज़मीन पर कहीं नहीं।","but nowhere on the ground."),
+ ("d10","और सब कुछ पलट जाएगा।","And everything will turn upside down."),
+ ("d11","यह कहानी है तीन भारतीय पायलटों की,","This is the story of three Indian pilots,"),
+ ("d12","जो पाकिस्तान की जेल से भागे,","who escaped from a Pakistani jail,"),
+ ("d13","और जिनकी इस कोशिश को इतिहास ने लगभग भुला दिया।","and whose attempt history has almost forgotten."),
+ ("d14","इस कहानी को समझने के लिए हमें लौटना होगा 1971 में।","To understand this story, we must go back to 1971."),
+ ("d15","उस साल पूर्वी पाकिस्तान में हालात बेक़ाबू हो चुके थे।","That year, the situation in East Pakistan had spiralled out of control."),
+ ("d16","लाखों शरणार्थी भारत की सरहद पार करके आ रहे थे,","Millions of refugees were crossing into India,"),
+ ("d17","और भारत और पाकिस्तान के बीच तनाव हर हफ़्ते बढ़ता जा रहा था।","and tension between India and Pakistan was rising every week."),
+ ("d18","फिर 3 दिसंबर 1971 की शाम, पाकिस्तानी वायुसेना ने एक साथ भारत के कई हवाई अड्डों पर हमला कर दिया।","Then, on the evening of 3 December 1971, the Pakistan Air Force struck several Indian airfields at once."),
+]

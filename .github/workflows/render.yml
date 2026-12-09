@@ -1,0 +1,91 @@
+name: render-part1
+on:
+  workflow_dispatch:
+    inputs:
+      end_time:
+        description: 'Seconds of Part 1 to render (built so far: 97.65)'
+        default: '97.65'
+      shards:
+        description: 'Parallel machines'
+        default: '20'
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: python3 pipeline/plan.py "${{ inputs.end_time }}" "${{ inputs.shards }}" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libraqm0 libfribidi0 libharfbuzz0b fonts-freefont-ttf
+          pip install pillow numpy scipy
+      - run: python pipeline/render_unified.py ${{ matrix.a }} ${{ matrix.b }} shard_${{ matrix.i }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.i }}
+          path: shard_${{ matrix.i }}.mp4
+          retention-days: 3
+
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install numpy scipy
+      - run: |
+          export END_TIME="${{ inputs.end_time }}"
+          python pipeline/part1/bgm_p1.py
+          python pipeline/part1/sfx_p1.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-mix
+          path: final_audio_p1.wav
+          retention-days: 3
+
+  merge:
+    needs: [render, audio]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: shards
+      - uses: actions/download-artifact@v4
+        with:
+          name: audio-mix
+          path: .
+      - name: join shards, add grain, mix audio
+        run: |
+          ls shards | sort | sed "s#^#file 'shards/#; s#\$#'#" > list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -i final_audio_p1.wav -map 0:v -map 1:a \
+            -vf "noise=alls=6:allf=t" -c:v libx264 -preset slow -crf 22 -maxrate 10M -bufsize 20M -pix_fmt yuv420p -r 30 \
+            -c:a aac -b:a 192k -movflags +faststart -shortest UnMasked_Part1.mp4
+          ls -la UnMasked_Part1.mp4
+      - name: publish release (download link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="part1-run${{ github.run_number }}"
+          gh release create "$TAG" UnMasked_Part1.mp4 --repo "${{ github.repository }}" --title "UnMasked Part 1 ($TAG)" --notes "Rendered on 20 parallel machines."
+          echo "Download: https://github.com/${{ github.repository }}/releases/download/$TAG/UnMasked_Part1.mp4" >> "$GITHUB_STEP_SUMMARY"
