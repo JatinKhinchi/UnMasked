@@ -7,7 +7,7 @@
 वह दौर | sukhoi_hit | That was the era of ground-attack aircraft like the Sukhoi-7.
 इन विमानों | sukhoi_hit,flak_field | To reach their targets, these planes had to fly very low, / and at that height every village, every rooftop and every anti-aircraft gun became a threat.
 इसीलिए इस | flak_field,sukhoi_hit | That is why many pilots in this war fell victim to ground fire.
-बारह भारतीय | camp_night | Twelve Indian pilots ended up in the Rawalpindi prison in Pakistan.
+बारह भारतीय | rawalpindi_hq,camp_night | Twelve Indian pilots ended up in the Rawalpindi prison in Pakistan.
 उनमें तीन | triptych,photos | Three names among them would be linked forever.
 पहला नाम | photos,face | The first name, Flight Lieutenant Dilip Parulkar.
 पारुलकर के | face | This was not Parulkar's first brush with danger.
@@ -28,8 +28,8 @@
 पर नीचे | mob,eject_chute | But a crowd of villagers was already waiting below.
 उन्होंने ग्रेवाल | mob,hands | They began beating Grewal and searched for his revolver and watch, / and kept at it until Pakistani Air Force men arrived and pulled him away.
 हथकड़ी लगाकर | jeep_night,interrog | Handcuffed and blindfolded, he was taken to the airfield for questioning, / and then driven all night in a jeep to Rawalpindi.
-बदन पर | T_NIGHT | He wore only a thin overall, and the December cold sank into his bones.
-रावलपिंडी में | cell | In Rawalpindi he was put in a filthy little cell.
+बदन पर | door3 | He wore only a thin overall, and the December cold sank into his bones.
+रावलपिंडी में | door3,cell | In Rawalpindi he was put in a filthy little cell.
 अगली सुबह | press_flash,interrog | The next morning he was taken to a press conference, / which Grewal later said probably saved him, because now the world knew he was alive.
 दिलीप पारुलकर | flak_field | Something similar happened to Dilip Parulkar in those same early days of December.
 उनका निशाना | flak_field | His target was a radar station east of Lahore.
@@ -50,49 +50,49 @@
 हाथ बाँध | mob,hands | His hands were tied, his eyes blindfolded, / and people kept asking where the other pilot was.
 फिर एक | jeep_night | A jeep took him away, and later a truck carried him onward, / with other Indian soldiers such as Subedar Noor Mohammad and Sepoy Ali Akbar.
 जंग ने | pow_column | The war had not only made pilots prisoners, but every man in uniform.
-6 दिसंबर | DATE=6 DEC 1971>cell | On 6 December he was placed in Montgomery Central Jail, / where all his belongings were taken and he was thrown into a solitary cell.
-फिर 7 | DATE=7 DEC 1971>cell | Then, on 7 December, Rawalpindi, cell number three, / where he stayed completely alone until around Christmas.
-अब तक | T_CAMP | By now, Indian Air Force pilots were gathering one by one in that same building in Rawalpindi.
-रावलपिंडी वही | camp_track | Rawalpindi is the city where the Pakistani army has its headquarters.
-यानी ये | camp_night | So these pilots were kept in the shadow of the place / from which orders went out to the whole country's army.
-यह जगह | camp_track | The place was the Pakistan Air Force's Provost and Security Flight, / on the road from Rawalpindi to Peshawar.
-यहाँ का | interrog | The first week here was a week of interrogation.
-पूछताछ करने | interrog | The interrogators were most interested in one thing: the Indian airfield at Adampur.
-वहाँ की | dots_map | What defences it had, and which route was safe for bombing.
-एक ही | interrog | The same question was repeated again and again, / in the hope that the answers would slip.
-पारुलकर ने | interrog | Parulkar answered in a very interesting way.
-उन्होंने काग़ज़ | map_old | On paper he drew a map of Mumbai's Santacruz airport instead of Adampur, / and marked guns and missile sites with just dots and crosses.
-जब पूछताछ | interrog | When the interrogator understood the trick, there was punishment.
-पारुलकर को | cell | Parulkar was made to stand facing a corner of the wall, his dinner stopped, / and the guard was ordered to shoot if he moved.
-पर घंटों | T_CELL | But hours later, the same guard softened.
-जब पारुलकर | T_CELL | When Parulkar's legs gave way, he quietly let him sit, / and said he would cough as a signal if an officer came.
-ग्रेवाल के | cell | Grewal had a similar story of a guard who let him sit while smoking a bidi.
-दोनों पायलटों | face | Both pilots later described it as one soldier's respect for another.
-ग्रेवाल के मुताबिक़ | interrog | According to Grewal, there was no physical beating in the camp, the torture was mental.
-हर सुबह | clock | Every morning at eight, the interrogator offered tea, which never came.
-एक और | interrog | Another officer sometimes played the good cop, / trying to win trust by scaring them with a so-called dangerous colleague.
-सब पायलटों | cell | Not all pilots were so lucky.
-फ़्लाइट लेफ़्टिनेंट विक्रम | mob | Flight Lieutenant Vikram Pethia was captured in the early days of the war, / and badly beaten by civilians.
-उनके शरीर | cell | Cigarette butts had even been stubbed out on his body.
-वे बहुत | T_CELL | He grew very weak, / and in July 1972 he was sent back to India early because of illness.
-धीरे-धीरे कैंप | camp_track | Slowly, the mood in the camp began to ease.
-क्रिसमस के | cell | Around Christmas, all the pilots were allowed to stay together in cell number four.
-जनवरी के मध्य | camp_track | From mid-January, short walks in the walled courtyard began.
-जनवरी के आख़िर | T_CAMP | At the end of January, Red Cross officials began to visit.
-हर क़ैदी | T_TIME | Each prisoner received just fifty-seven rupees a month as pocket money.
-कैंप के | face | The camp commandant, Squadron Leader Usman Hamid, was gentle towards the prisoners.
-उन्होंने किताबें | T_PLAN | He gave them books, a cassette player, / and a small Oxford atlas, which would prove very useful in this story.
-कैंप में बारह | photos | There were twelve pilots in the camp.
-विंग कमांडर | triptych | Wing Commander B. A. Coelho, Squadron Leaders D. S. Jaffa and Kamat, / Flight Lieutenants Tejwant Singh and Bhargava, Parulkar, Grewal, Pethia, Harish Sinhji, / Flying Officers Chati and Kuruvila, and Mulla Feroze.
-फ़रवरी 1972 | T_CELL | In February 1972, Mulla Feroze was released early because of illness.
-बाक़ी सब | cell | The rest sat waiting.
-उनके पास | cell | They had a radio, newspapers came, / and every few weeks news of an exchange would fly around.
-ये ख़बरें | T_CELL | The news raised hopes again and again, and crushed them again and again.
-कभी किसी | T_WAR | Sometimes it was talk of diplomatic negotiations, sometimes of the Shimla meeting between Bhutto and Indira Gandhi.
-पायलटों को | dial | The pilots thought India's envoy D. P. Dhar might fly them home.
-पर सच | cell | But the truth was they were not part of any talks.
-शिमला समझौता | DATE=2 JUL 1972>T_WAR | The Shimla Agreement was signed on 2 July 1972, / but the return of prisoners was not included.
-हर बार | clock | Every time such news came, the wait grew longer.
+6 दिसंबर | DATE=6 DEC 1971>door_jail,cell | On 6 December he was placed in Montgomery Central Jail, / where all his belongings were taken and he was thrown into a solitary cell.
+फिर 7 | DATE=7 DEC 1971>door3,cell | Then, on 7 December, Rawalpindi, cell number three, / where he stayed completely alone until around Christmas.
+अब तक | rawalpindi_hq,door4 | By now, Indian Air Force pilots were gathering one by one in that same building in Rawalpindi.
+रावलपिंडी वही | rawalpindi_hq,camp_track | Rawalpindi is the city where the Pakistani army has its headquarters.
+यानी ये | rawalpindi_hq,camp_night | So these pilots were kept in the shadow of the place / from which orders went out to the whole country's army.
+यह जगह | rawalpindi_hq,camp_track | The place was the Pakistan Air Force's Provost and Security Flight, / on the road from Rawalpindi to Peshawar.
+यहाँ का | interrog,door4 | The first week here was a week of interrogation.
+पूछताछ करने | interrog,santacruz_map | The interrogators were most interested in one thing: the Indian airfield at Adampur.
+वहाँ की | dots_map,santacruz_map | What defences it had, and which route was safe for bombing.
+एक ही | interrog,tea_cup8 | The same question was repeated again and again, / in the hope that the answers would slip.
+पारुलकर ने | santacruz_map,interrog | Parulkar answered in a very interesting way.
+उन्होंने काग़ज़ | santacruz_map,map_old | On paper he drew a map of Mumbai's Santacruz airport instead of Adampur, / and marked guns and missile sites with just dots and crosses.
+जब पूछताछ | interrog,santacruz_map | When the interrogator understood the trick, there was punishment.
+पारुलकर को | wall_stand,cell | Parulkar was made to stand facing a corner of the wall, his dinner stopped, / and the guard was ordered to shoot if he moved.
+पर घंटों | wall_stand,guard_bidi | But hours later, the same guard softened.
+जब पारुलकर | guard_bidi,wall_stand | When Parulkar's legs gave way, he quietly let him sit, / and said he would cough as a signal if an officer came.
+ग्रेवाल के | guard_bidi,cell | Grewal had a similar story of a guard who let him sit while smoking a bidi.
+दोनों पायलटों | face,guard_bidi | Both pilots later described it as one soldier's respect for another.
+ग्रेवाल के मुताबिक़ | tea_cup8,interrog | According to Grewal, there was no physical beating in the camp, the torture was mental.
+हर सुबह | tea_cup8,clock | Every morning at eight, the interrogator offered tea, which never came.
+एक और | interrog,tea_cup8 | Another officer sometimes played the good cop, / trying to win trust by scaring them with a so-called dangerous colleague.
+सब पायलटों | pethia_bed,cell | Not all pilots were so lucky.
+फ़्लाइट लेफ़्टिनेंट विक्रम | pethia_bed,mob | Flight Lieutenant Vikram Pethia was captured in the early days of the war, / and badly beaten by civilians.
+उनके शरीर | pethia_bed,cell | Cigarette butts had even been stubbed out on his body.
+वे बहुत | pethia_bed,calendar_wait | He grew very weak, / and in July 1972 he was sent back to India early because of illness.
+धीरे-धीरे कैंप | courtyard_walk,camp_track | Slowly, the mood in the camp began to ease.
+क्रिसमस के | door4,cell | Around Christmas, all the pilots were allowed to stay together in cell number four.
+जनवरी के मध्य | courtyard_walk,camp_track | From mid-January, short walks in the walled courtyard began.
+जनवरी के आख़िर | redcross_visit,courtyard_walk | At the end of January, Red Cross officials began to visit.
+हर क़ैदी | rupees,redcross_visit | Each prisoner received just fifty-seven rupees a month as pocket money.
+कैंप के | face,redcross_visit | The camp commandant, Squadron Leader Usman Hamid, was gentle towards the prisoners.
+उन्होंने किताबें | rupees | He gave them books, a cassette player, / and a small Oxford atlas, which would prove very useful in this story.
+कैंप में बारह | roster_board,photos | There were twelve pilots in the camp.
+विंग कमांडर | roster_board,triptych | Wing Commander B. A. Coelho, Squadron Leaders D. S. Jaffa and Kamat, / Flight Lieutenants Tejwant Singh and Bhargava, Parulkar, Grewal, Pethia, Harish Sinhji, / Flying Officers Chati and Kuruvila, and Mulla Feroze.
+फ़रवरी 1972 | pethia_bed,roster_board | In February 1972, Mulla Feroze was released early because of illness.
+बाक़ी सब | calendar_wait,cell | The rest sat waiting.
+उनके पास | radio_news,cell | They had a radio, newspapers came, / and every few weeks news of an exchange would fly around.
+ये ख़बरें | radio_news,calendar_wait | The news raised hopes again and again, and crushed them again and again.
+कभी किसी | simla_doc,radio_news | Sometimes it was talk of diplomatic negotiations, sometimes of the Shimla meeting between Bhutto and Indira Gandhi.
+पायलटों को | radio_news,dial | The pilots thought India's envoy D. P. Dhar might fly them home.
+पर सच | cell,calendar_wait | But the truth was they were not part of any talks.
+शिमला समझौता | DATE=2 JUL 1972>simla_doc,calendar_wait | The Shimla Agreement was signed on 2 July 1972, / but the return of prisoners was not included.
+हर बार | calendar_wait,clock | Every time such news came, the wait grew longer.
 जनवरी 1972 | DATE=JAN 1972>face,hands | At the end of January 1972, Dilip Parulkar raised the idea of escaping openly for the first time.
 उनके हिसाब | face,clock | In his view, a war is not over for a prisoner until he gets home, / and trying to escape is every soldier's duty.
 पर साथी | cell,huddle | But his fellow pilots brushed it off as nearly madness.
@@ -131,9 +131,9 @@
 स्क्वाड्रन लीडर कामत | compass | Squadron Leader Kamat made a compass from transistor battery wires, polythene and a magnetised needle.
 पैराशूट के | hands | Bags were stitched from parachute silk.
 पानी रखने | T_PLAN | A G-suit pouch for water was hidden inside a pillowcase.
-रेड क्रॉस | T_PLAN | Dry fruit and condensed milk from Red Cross parcels were saved up.
-पारुलकर ने | T_TIME | Parulkar saved as much as he could from his fifty-seven rupees a month.
-कुछ पैसे | T_PLAN | Some money also went on dry fruit, chocolate and apricots.
+रेड क्रॉस | redcross_visit | Dry fruit and condensed milk from Red Cross parcels were saved up.
+पारुलकर ने | rupees | Parulkar saved as much as he could from his fifty-seven rupees a month.
+कुछ पैसे | rupees | Some money also went on dry fruit, chocolate and apricots.
 कपड़ों का | hands | Clothes were arranged too.
 घर से | hands | With a parcel from home and a local tailor's help, something like Pathani dress was made.
 पारुलकर के | triptych | A green kurta-pyjama for Parulkar, a light brown shirt and blue woollen trousers for Grewal, / and a green-blue shirt and brown trousers for Harish.
@@ -150,22 +150,22 @@
 कभी-कभी काम | clock | Sometimes the work stretched until half past midnight or one.
 खुदाई का | hands | The biggest question was where the rubble would go.
 इसका जवाब | hands | The answer turned out to be simple.
-धूल और | T_DIG | Dust and mortar were packed into Red Cross boxes and gift cartons, / and kept in plain sight during the day.
+धूल और | redcross_visit | Dust and mortar were packed into Red Cross boxes and gift cartons, / and kept in plain sight during the day.
 सुराख़ के | cell | A bed covered with blankets was slid in front of the hole, / so anyone looking would see just a bed.
 शुरू में | DATE=27 JUL 1972>hole | Two attempts failed at first, but on 27 July 1972 the last brick came out.
 सीमेंट की | hole | The last layer of cement was broken with a cricket bat, / and the plaster cracked like a biscuit.
 रास्ता तैयार | hole,crawl | The way was ready.
 भागने की | face | One thing about escaping is important to know.
 जंग के | face | Under the Geneva Convention, a prisoner of war trying to escape is not committing a crime, / and if caught can only face disciplinary punishment.
-इसीलिए कई | T_TIME | That is why in many countries escaping is considered the duty of a captured soldier.
+इसीलिए कई | calendar_wait | That is why in many countries escaping is considered the duty of a captured soldier.
 पर यह | map_old | But it is also true that getting home from inside enemy country was never easy.
-पारुलकर 28 | DATE=28 JULY 1972>face | Parulkar wanted to leave on 28 July itself.
-पर उसी | face | But rumours of being sent back to India were strong then, / and Grewal asked to wait a few more days.
-फिर अगस्त | T_CELL | Then in early August Grewal came down with a fever, and the plan was delayed again.
-इन दो | T_CELL | In those two weeks, hiding the hole every night and making the camp look normal every day / was a different kind of exhaustion.
+पारुलकर 28 | DATE=28 JULY 1972>calendar_wait,face | Parulkar wanted to leave on 28 July itself.
+पर उसी | radio_news,face | But rumours of being sent back to India were strong then, / and Grewal asked to wait a few more days.
+फिर अगस्त | calendar_wait | Then in early August Grewal came down with a fever, and the plan was delayed again.
+इन दो | calendar_wait | In those two weeks, hiding the hole every night and making the camp look normal every day / was a different kind of exhaustion.
 आख़िर ग्रेवाल | face,huddle | Finally, one night Grewal said they had waited long enough.
 और तारीख़ | DATE=12 AUG 1972>clock,storm | And the date was fixed: 12 August, a Saturday.
-उस दिन | camp_night | That day the commandant was away in Murree.
+उस दिन | camp_night,rawalpindi_hq | That day the commandant was away in Murree.
 कैंप की | camp_track,camp_night | The camp was in the hands of Corporal Mehfooz Khan.
 अगले दिन | camp_night,camp_track | The next day was Pakistan's Independence Day, and the whole camp was slack.
 शाम को | storm,skyline | In the evening, clouds gathered in the sky.
@@ -242,7 +242,7 @@
 खाना भी | hands | They were fed as well.
 शाम क़रीब | night_road | Around four in the evening, Air Force police took them back to Peshawar.
 सुबह जो | wide | The road they had covered that morning in hope of freedom, / they now travelled back in a vehicle, as prisoners.
-उधर रावलपिंडी | T_CAMP | Meanwhile in the Rawalpindi camp, the morning silence was slowly breaking.
+उधर रावलपिंडी | rawalpindi_hq | Meanwhile in the Rawalpindi camp, the morning silence was slowly breaking.
 क़रीब चार | cell | Around four, Chati had told Jaffa that all three were gone.
 जाफ़ा ने | T_CELL | Jaffa said: stay put in your cell, so it takes longer to be noticed.
 क़रीब ग्यारह | cell | Around eleven, a call came from the air chief's office and the guards opened the cell.
@@ -253,7 +253,7 @@
 फिर तीनों | interrog | Then the three were brought to Rawalpindi, / where Squadron Leader Wahid-ud-Din ordered a court martial.
 सज़ा थी | T_CELL | The sentence was thirty days of solitary, with no books, no paper, no pencil.
 उसके बाद | wide | After that they were sent in handcuffs and fetters by train to the camp at Lyallpur.
-तन्हाई ख़त्म हुई, तो क़रीब | T_CROWD | When the solitary ended, about five hundred Indian prisoners celebrated Janmashtami together.
+तन्हाई ख़त्म हुई, तो क़रीब | courtyard_walk | When the solitary ended, about five hundred Indian prisoners celebrated Janmashtami together.
 अब अगर | clock | Now, if we wind the whole clock back, the picture looks like this.
 रात साढ़े | hole | Half past midnight: leaving the camp.
 ढाई बजे | bus | Half past two: the bus.
@@ -272,7 +272,7 @@
 तीस दिन | cell | Think about what thirty days of solitary means.
 न कोई | cell | No book, no paper, no pencil, no one to talk to.
 जिस आदमी | hands | For a man who had dug through a wall with months of effort, / sitting idle between four walls was perhaps the greatest punishment.
-तन्हाई ख़त्म हुई, तो वे | T_CAMP | When the solitary ended, they returned to the other prisoners.
+तन्हाई ख़त्म हुई, तो वे | courtyard_walk | When the solitary ended, they returned to the other prisoners.
 यह कहानी | closed_station | This story brings us to a question.
 आख़िर ये | closed_station | Why, after all, were the three caught?
 जवाब है | map_old | The answer: a map.
@@ -282,13 +282,13 @@
 और फिर | photos,triptych | And yet, their effort was not wasted.
 और भारत | triptych | And when the story later came out in India, it became clear this was no ordinary escape attempt.
 यह एक ऐसी | triptych | It was a plan in which every pilot had a part: / Parulkar's spirit, Grewal's sense, Harish's stubbornness, / Jaffa's experience, Kamat's craftsmanship, and Chati's sacrifice.
-तीन महीने | cell | Those three months were not easy.
-भागने की कोशिश | T_CELL | After the escape attempt, surveillance tightened, / and every day the same question haunted them: will we ever get home?
-पर पाकिस्तान | T_WAR | But talks between Pakistan and India were now slowly moving ahead, / and hope of the prisoners' return began to stir again.
-कुल मिलाकर | clock | In all, nearly a year had passed from capture to going home.
-इस एक | cell | In that year some pilots went home early from illness, some gave up hope, / and some began the impossible task of digging through a wall.
-फिर आया | DATE=1 DEC 1972>T_WAR | Then came the day everyone had been waiting for.
-जुल्फ़िक़ार अली | T_WAR | Zulfikar Ali Bhutto announced the return of the Indian prisoners.
+तीन महीने | calendar_wait,cell | Those three months were not easy.
+भागने की कोशिश | calendar_wait | After the escape attempt, surveillance tightened, / and every day the same question haunted them: will we ever get home?
+पर पाकिस्तान | radio_news,simla_doc | But talks between Pakistan and India were now slowly moving ahead, / and hope of the prisoners' return began to stir again.
+कुल मिलाकर | calendar_wait,clock | In all, nearly a year had passed from capture to going home.
+इस एक | calendar_wait,cell | In that year some pilots went home early from illness, some gave up hope, / and some began the impossible task of digging through a wall.
+फिर आया | DATE=1 DEC 1972>radio_news,simla_doc | Then came the day everyone had been waiting for.
+जुल्फ़िक़ार अली | radio_news,simla_doc | Zulfikar Ali Bhutto announced the return of the Indian prisoners.
 1 दिसंबर | feet | On 1 December 1972, about three and a half months later, / the three pilots reached Wagah by train with their comrades.
 वहाँ से | feet | From there they had to cross the border on foot.
 एक-एक क़दम | feet | One step at a time, towards the soil of India.
