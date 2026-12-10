@@ -31,3 +31,10 @@ THEMES = {
  'T_TIME': ['clock', 'map_old', 'hands'],
  'T_END': ['camp_night', 'mountain', 'wide', 'face'],
 }
+
+try:
+    from scenes_meta import META
+    for _n, (_nat, _sfx) in META.items():
+        SHOTS[_n] = (0.0, _nat, _sfx)
+except ImportError:
+    pass

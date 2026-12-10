@@ -1,320 +1,320 @@
 # KEY(first two Hindi words) | THEME | English caption  (use " / " to split a long sentence into parts)
 # THEME may start with DATE=<card text>> e.g. DATE=4 DEC 1971>T_AIR
-16 दिसंबर | DATE=16 DEC 1971>T_WAR | On 16 December, in Dhaka, the Pakistani army laid down its arms, / and about ninety-three thousand Pakistani soldiers became prisoners of India.
-दुनिया के | T_WAR | To the world, it was a great victory.
-पर इसी | T_FACES | But behind this victory was a small, almost unheard story, / of the Indian soldiers who had fallen into enemy hands in this war.
-इनमें सबसे | T_AIR | Most at risk were the fighter pilots, / because when their aircraft went down, they landed straight on enemy soil.
-वह दौर | T_AIR | That was the era of ground-attack aircraft like the Sukhoi-7.
-इन विमानों | T_AIR | To reach their targets, these planes had to fly very low, / and at that height every village, every rooftop and every anti-aircraft gun became a threat.
-इसीलिए इस | T_AIR | That is why many pilots in this war fell victim to ground fire.
-बारह भारतीय | T_CAMP | Twelve Indian pilots ended up in the Rawalpindi prison in Pakistan.
-उनमें तीन | T_FACES | Three names among them would be linked forever.
-पहला नाम | T_PHOTO | The first name, Flight Lieutenant Dilip Parulkar.
-पारुलकर के | T_FACES | This was not Parulkar's first brush with danger.
+16 दिसंबर | DATE=16 DEC 1971>pow_column | On 16 December, in Dhaka, the Pakistani army laid down its arms, / and about ninety-three thousand Pakistani soldiers became prisoners of India.
+दुनिया के | pow_column | To the world, it was a great victory.
+पर इसी | pow_column,photos | But behind this victory was a small, almost unheard story, / of the Indian soldiers who had fallen into enemy hands in this war.
+इनमें सबसे | sukhoi_hit | Most at risk were the fighter pilots, / because when their aircraft went down, they landed straight on enemy soil.
+वह दौर | sukhoi_hit | That was the era of ground-attack aircraft like the Sukhoi-7.
+इन विमानों | sukhoi_hit,flak_field | To reach their targets, these planes had to fly very low, / and at that height every village, every rooftop and every anti-aircraft gun became a threat.
+इसीलिए इस | flak_field,sukhoi_hit | That is why many pilots in this war fell victim to ground fire.
+बारह भारतीय | camp_night | Twelve Indian pilots ended up in the Rawalpindi prison in Pakistan.
+उनमें तीन | triptych,photos | Three names among them would be linked forever.
+पहला नाम | photos,face | The first name, Flight Lieutenant Dilip Parulkar.
+पारुलकर के | face | This was not Parulkar's first brush with danger.
 1965 की | T_AIR | In the 1965 war, flying a Hunter, he was shot in the shoulder.
 उन्होंने इजेक्ट | T_AIR | Instead of ejecting, he landed the plane at Halwara, wounded.
-कहा जाता | T_AIR | It is said that the same bullet also cut his parachute cord.
-और 1969 | T_FACES | And in 1969, when no one imagined the next war was so close, / Parulkar had told his commanding officer: if I am ever captured, I will try to escape.
-दूसरा नाम | T_PHOTO | The second name, Flight Lieutenant Melvinder Singh Grewal, / whom his friends fondly called Gary.
-ग्रेवाल बत्तीस | T_AIR | Grewal was a pilot of 32 Squadron, flying out of Amritsar.
-और तीसरा | T_PHOTO | And the third, Flight Lieutenant Harish Sinhji of 29 Squadron, / the youngest of the three.
-हरीश बाद | T_FACES | Harish joined the group later, / and he had a weakness that would become a big question.
-उन्हें तैरना | T_FACES | He could not swim.
-सबसे पहले | DATE=4 DEC 1971>T_AIR | First, 4 December 1971.
-ग्रेवाल उस | T_AIR | Grewal was on his second sortie that day.
-निशाना था | T_AIR | The target was the enemy airfield at Shorkot Road.
-हमले के | T_AIR | During the attack his Sukhoi-7 was hit from the ground, / the hydraulics failed and the aircraft went out of control.
-उन्होंने इजेक्ट | T_AIR | He ejected and landed without injury.
-पर नीचे | T_CROWD | But a crowd of villagers was already waiting below.
-उन्होंने ग्रेवाल | T_CROWD | They began beating Grewal and searched for his revolver and watch, / and kept at it until Pakistani Air Force men arrived and pulled him away.
-हथकड़ी लगाकर | T_ROAD | Handcuffed and blindfolded, he was taken to the airfield for questioning, / and then driven all night in a jeep to Rawalpindi.
+कहा जाता | eject_chute | It is said that the same bullet also cut his parachute cord.
+और 1969 | face,huddle | And in 1969, when no one imagined the next war was so close, / Parulkar had told his commanding officer: if I am ever captured, I will try to escape.
+दूसरा नाम | photos,triptych | The second name, Flight Lieutenant Melvinder Singh Grewal, / whom his friends fondly called Gary.
+ग्रेवाल बत्तीस | sukhoi_hit | Grewal was a pilot of 32 Squadron, flying out of Amritsar.
+और तीसरा | photos,triptych | And the third, Flight Lieutenant Harish Sinhji of 29 Squadron, / the youngest of the three.
+हरीश बाद | triptych,face | Harish joined the group later, / and he had a weakness that would become a big question.
+उन्हें तैरना | puddle,face | He could not swim.
+सबसे पहले | DATE=4 DEC 1971>raid | First, 4 December 1971.
+ग्रेवाल उस | sukhoi_hit | Grewal was on his second sortie that day.
+निशाना था | sukhoi_hit | The target was the enemy airfield at Shorkot Road.
+हमले के | sukhoi_hit | During the attack his Sukhoi-7 was hit from the ground, / the hydraulics failed and the aircraft went out of control.
+उन्होंने इजेक्ट | eject_chute,wide | He ejected and landed without injury.
+पर नीचे | mob,eject_chute | But a crowd of villagers was already waiting below.
+उन्होंने ग्रेवाल | mob,hands | They began beating Grewal and searched for his revolver and watch, / and kept at it until Pakistani Air Force men arrived and pulled him away.
+हथकड़ी लगाकर | jeep_night,interrog | Handcuffed and blindfolded, he was taken to the airfield for questioning, / and then driven all night in a jeep to Rawalpindi.
 बदन पर | T_NIGHT | He wore only a thin overall, and the December cold sank into his bones.
-रावलपिंडी में | T_CELL | In Rawalpindi he was put in a filthy little cell.
-अगली सुबह | T_INTERROG | The next morning he was taken to a press conference, / which Grewal later said probably saved him, because now the world knew he was alive.
-दिलीप पारुलकर | T_AIR | Something similar happened to Dilip Parulkar in those same early days of December.
-उनका निशाना | T_AIR | His target was a radar station east of Lahore.
-ज़मीन से | T_AIR | Ground fire sent his aircraft out of control, and he ejected.
-उनकी टुकड़ी | T_AIR | His formation had moved ahead, and he was left alone behind.
-उतरते ही | T_CROWD | The moment he landed, villagers surrounded him and began beating him.
-तभी एक | T_CROWD | Then a policeman, whose word carried some weight, stopped the crowd.
-उसका तर्क | T_FACES | His argument was that this man would be more useful alive.
-एक दिलचस्प | T_FACES | Interestingly, Parulkar's revolver had fallen out of his torn overall pocket during the ejection, / and the villagers never found it.
-हरीश सिंहजी | DATE=5 DEC 1971>T_AIR | Harish Sinhji's day was 5 December.
-दोपहर का | T_AIR | In the afternoon, flying out of Sirsa as number two behind his leader, / he was heading towards Sulemanke.
-सतलुज पार | T_AIR | After crossing the Sutlej, he turned north to look for targets.
-तभी उनके | T_AIR | Then there was an explosion in his aircraft, it flipped upside down and the controls jammed.
-उन्होंने किसी | T_AIR | Somehow he levelled the plane, but it slowly sank at about eight hundred metres, / and heavy anti-aircraft fire kept coming from below.
-रेडियो भी | T_AIR | His radio was dead too.
-उनके पास | T_AIR | He had no choice but to eject.
-उतरते ही | T_CROWD | The moment he landed, the crowd fell on him.
-हाथ बाँध | T_CROWD | His hands were tied, his eyes blindfolded, / and people kept asking where the other pilot was.
-फिर एक | T_ROAD | A jeep took him away, and later a truck carried him onward, / with other Indian soldiers such as Subedar Noor Mohammad and Sepoy Ali Akbar.
-जंग ने | T_CROWD | The war had not only made pilots prisoners, but every man in uniform.
-6 दिसंबर | DATE=6 DEC 1971>T_CELL | On 6 December he was placed in Montgomery Central Jail, / where all his belongings were taken and he was thrown into a solitary cell.
-फिर 7 | DATE=7 DEC 1971>T_CELL | Then, on 7 December, Rawalpindi, cell number three, / where he stayed completely alone until around Christmas.
+रावलपिंडी में | cell | In Rawalpindi he was put in a filthy little cell.
+अगली सुबह | press_flash,interrog | The next morning he was taken to a press conference, / which Grewal later said probably saved him, because now the world knew he was alive.
+दिलीप पारुलकर | flak_field | Something similar happened to Dilip Parulkar in those same early days of December.
+उनका निशाना | flak_field | His target was a radar station east of Lahore.
+ज़मीन से | eject_chute | Ground fire sent his aircraft out of control, and he ejected.
+उनकी टुकड़ी | eject_chute | His formation had moved ahead, and he was left alone behind.
+उतरते ही | mob,eject_chute | The moment he landed, villagers surrounded him and began beating him.
+तभी एक | policeman_stop,mob | Then a policeman, whose word carried some weight, stopped the crowd.
+उसका तर्क | policeman_stop,face | His argument was that this man would be more useful alive.
+एक दिलचस्प | hands,eject_chute | Interestingly, Parulkar's revolver had fallen out of his torn overall pocket during the ejection, / and the villagers never found it.
+हरीश सिंहजी | DATE=5 DEC 1971>flak_field | Harish Sinhji's day was 5 December.
+दोपहर का | flak_field | In the afternoon, flying out of Sirsa as number two behind his leader, / he was heading towards Sulemanke.
+सतलुज पार | flak_field | After crossing the Sutlej, he turned north to look for targets.
+तभी उनके | sukhoi_hit | Then there was an explosion in his aircraft, it flipped upside down and the controls jammed.
+उन्होंने किसी | sukhoi_hit | Somehow he levelled the plane, but it slowly sank at about eight hundred metres, / and heavy anti-aircraft fire kept coming from below.
+रेडियो भी | radio | His radio was dead too.
+उनके पास | eject_chute | He had no choice but to eject.
+उतरते ही | mob,eject_chute | The moment he landed, the crowd fell on him.
+हाथ बाँध | mob,hands | His hands were tied, his eyes blindfolded, / and people kept asking where the other pilot was.
+फिर एक | jeep_night | A jeep took him away, and later a truck carried him onward, / with other Indian soldiers such as Subedar Noor Mohammad and Sepoy Ali Akbar.
+जंग ने | pow_column | The war had not only made pilots prisoners, but every man in uniform.
+6 दिसंबर | DATE=6 DEC 1971>cell | On 6 December he was placed in Montgomery Central Jail, / where all his belongings were taken and he was thrown into a solitary cell.
+फिर 7 | DATE=7 DEC 1971>cell | Then, on 7 December, Rawalpindi, cell number three, / where he stayed completely alone until around Christmas.
 अब तक | T_CAMP | By now, Indian Air Force pilots were gathering one by one in that same building in Rawalpindi.
-रावलपिंडी वही | T_CAMP | Rawalpindi is the city where the Pakistani army has its headquarters.
-यानी ये | T_CAMP | So these pilots were kept in the shadow of the place / from which orders went out to the whole country's army.
-यह जगह | T_CAMP | The place was the Pakistan Air Force's Provost and Security Flight, / on the road from Rawalpindi to Peshawar.
-यहाँ का | T_INTERROG | The first week here was a week of interrogation.
-पूछताछ करने | T_INTERROG | The interrogators were most interested in one thing: the Indian airfield at Adampur.
-वहाँ की | T_INTERROG | What defences it had, and which route was safe for bombing.
-एक ही | T_INTERROG | The same question was repeated again and again, / in the hope that the answers would slip.
-पारुलकर ने | T_INTERROG | Parulkar answered in a very interesting way.
-उन्होंने काग़ज़ | T_MAP | On paper he drew a map of Mumbai's Santacruz airport instead of Adampur, / and marked guns and missile sites with just dots and crosses.
-जब पूछताछ | T_INTERROG | When the interrogator understood the trick, there was punishment.
-पारुलकर को | T_CELL | Parulkar was made to stand facing a corner of the wall, his dinner stopped, / and the guard was ordered to shoot if he moved.
+रावलपिंडी वही | camp_track | Rawalpindi is the city where the Pakistani army has its headquarters.
+यानी ये | camp_night | So these pilots were kept in the shadow of the place / from which orders went out to the whole country's army.
+यह जगह | camp_track | The place was the Pakistan Air Force's Provost and Security Flight, / on the road from Rawalpindi to Peshawar.
+यहाँ का | interrog | The first week here was a week of interrogation.
+पूछताछ करने | interrog | The interrogators were most interested in one thing: the Indian airfield at Adampur.
+वहाँ की | dots_map | What defences it had, and which route was safe for bombing.
+एक ही | interrog | The same question was repeated again and again, / in the hope that the answers would slip.
+पारुलकर ने | interrog | Parulkar answered in a very interesting way.
+उन्होंने काग़ज़ | map_old | On paper he drew a map of Mumbai's Santacruz airport instead of Adampur, / and marked guns and missile sites with just dots and crosses.
+जब पूछताछ | interrog | When the interrogator understood the trick, there was punishment.
+पारुलकर को | cell | Parulkar was made to stand facing a corner of the wall, his dinner stopped, / and the guard was ordered to shoot if he moved.
 पर घंटों | T_CELL | But hours later, the same guard softened.
 जब पारुलकर | T_CELL | When Parulkar's legs gave way, he quietly let him sit, / and said he would cough as a signal if an officer came.
-ग्रेवाल के | T_CELL | Grewal had a similar story of a guard who let him sit while smoking a bidi.
-दोनों पायलटों | T_FACES | Both pilots later described it as one soldier's respect for another.
-ग्रेवाल के मुताबिक़ | T_INTERROG | According to Grewal, there was no physical beating in the camp, the torture was mental.
-हर सुबह | T_INTERROG | Every morning at eight, the interrogator offered tea, which never came.
-एक और | T_INTERROG | Another officer sometimes played the good cop, / trying to win trust by scaring them with a so-called dangerous colleague.
-सब पायलटों | T_CELL | Not all pilots were so lucky.
-फ़्लाइट लेफ़्टिनेंट विक्रम | T_CROWD | Flight Lieutenant Vikram Pethia was captured in the early days of the war, / and badly beaten by civilians.
-उनके शरीर | T_CELL | Cigarette butts had even been stubbed out on his body.
+ग्रेवाल के | cell | Grewal had a similar story of a guard who let him sit while smoking a bidi.
+दोनों पायलटों | face | Both pilots later described it as one soldier's respect for another.
+ग्रेवाल के मुताबिक़ | interrog | According to Grewal, there was no physical beating in the camp, the torture was mental.
+हर सुबह | clock | Every morning at eight, the interrogator offered tea, which never came.
+एक और | interrog | Another officer sometimes played the good cop, / trying to win trust by scaring them with a so-called dangerous colleague.
+सब पायलटों | cell | Not all pilots were so lucky.
+फ़्लाइट लेफ़्टिनेंट विक्रम | mob | Flight Lieutenant Vikram Pethia was captured in the early days of the war, / and badly beaten by civilians.
+उनके शरीर | cell | Cigarette butts had even been stubbed out on his body.
 वे बहुत | T_CELL | He grew very weak, / and in July 1972 he was sent back to India early because of illness.
-धीरे-धीरे कैंप | T_CAMP | Slowly, the mood in the camp began to ease.
-क्रिसमस के | T_CELL | Around Christmas, all the pilots were allowed to stay together in cell number four.
-जनवरी के मध्य | T_CAMP | From mid-January, short walks in the walled courtyard began.
+धीरे-धीरे कैंप | camp_track | Slowly, the mood in the camp began to ease.
+क्रिसमस के | cell | Around Christmas, all the pilots were allowed to stay together in cell number four.
+जनवरी के मध्य | camp_track | From mid-January, short walks in the walled courtyard began.
 जनवरी के आख़िर | T_CAMP | At the end of January, Red Cross officials began to visit.
 हर क़ैदी | T_TIME | Each prisoner received just fifty-seven rupees a month as pocket money.
-कैंप के | T_FACES | The camp commandant, Squadron Leader Usman Hamid, was gentle towards the prisoners.
+कैंप के | face | The camp commandant, Squadron Leader Usman Hamid, was gentle towards the prisoners.
 उन्होंने किताबें | T_PLAN | He gave them books, a cassette player, / and a small Oxford atlas, which would prove very useful in this story.
-कैंप में बारह | T_PHOTO | There were twelve pilots in the camp.
-विंग कमांडर | T_PHOTO | Wing Commander B. A. Coelho, Squadron Leaders D. S. Jaffa and Kamat, / Flight Lieutenants Tejwant Singh and Bhargava, Parulkar, Grewal, Pethia, Harish Sinhji, / Flying Officers Chati and Kuruvila, and Mulla Feroze.
+कैंप में बारह | photos | There were twelve pilots in the camp.
+विंग कमांडर | triptych | Wing Commander B. A. Coelho, Squadron Leaders D. S. Jaffa and Kamat, / Flight Lieutenants Tejwant Singh and Bhargava, Parulkar, Grewal, Pethia, Harish Sinhji, / Flying Officers Chati and Kuruvila, and Mulla Feroze.
 फ़रवरी 1972 | T_CELL | In February 1972, Mulla Feroze was released early because of illness.
-बाक़ी सब | T_CELL | The rest sat waiting.
-उनके पास | T_CELL | They had a radio, newspapers came, / and every few weeks news of an exchange would fly around.
+बाक़ी सब | cell | The rest sat waiting.
+उनके पास | cell | They had a radio, newspapers came, / and every few weeks news of an exchange would fly around.
 ये ख़बरें | T_CELL | The news raised hopes again and again, and crushed them again and again.
 कभी किसी | T_WAR | Sometimes it was talk of diplomatic negotiations, sometimes of the Shimla meeting between Bhutto and Indira Gandhi.
-पायलटों को | T_WAR | The pilots thought India's envoy D. P. Dhar might fly them home.
-पर सच | T_CELL | But the truth was they were not part of any talks.
+पायलटों को | dial | The pilots thought India's envoy D. P. Dhar might fly them home.
+पर सच | cell | But the truth was they were not part of any talks.
 शिमला समझौता | DATE=2 JUL 1972>T_WAR | The Shimla Agreement was signed on 2 July 1972, / but the return of prisoners was not included.
-हर बार | T_CELL | Every time such news came, the wait grew longer.
-जनवरी 1972 | DATE=JAN 1972>T_FACES | At the end of January 1972, Dilip Parulkar raised the idea of escaping openly for the first time.
-उनके हिसाब | T_FACES | In his view, a war is not over for a prisoner until he gets home, / and trying to escape is every soldier's duty.
-पर साथी | T_CELL | But his fellow pilots brushed it off as nearly madness.
-ग्रेवाल ने | T_FACES | Grewal too hesitated at first, and asked why the hurry.
-पर पारुलकर | T_FACES | But for Parulkar the thought had been in his mind since the day after his capture.
-वे धीरे-धीरे | T_FACES | Slowly he kept persuading Grewal, and in the end Grewal joined him.
-पहली योजना | T_MAP | The first plan was a long journey.
-पश्चिम की | T_MAP | Head west, then walk about a hundred kilometres into the northern hills, / cross the Jhelum, and reach the Indian border between Uri and Poonch.
-जल्द ही | T_MAP | They soon realised it was as impossible in reality as it looked easy on paper.
+हर बार | clock | Every time such news came, the wait grew longer.
+जनवरी 1972 | DATE=JAN 1972>face,hands | At the end of January 1972, Dilip Parulkar raised the idea of escaping openly for the first time.
+उनके हिसाब | face,clock | In his view, a war is not over for a prisoner until he gets home, / and trying to escape is every soldier's duty.
+पर साथी | cell,huddle | But his fellow pilots brushed it off as nearly madness.
+ग्रेवाल ने | face,huddle | Grewal too hesitated at first, and asked why the hurry.
+पर पारुलकर | face,hands | But for Parulkar the thought had been in his mind since the day after his capture.
+वे धीरे-धीरे | huddle,face | Slowly he kept persuading Grewal, and in the end Grewal joined him.
+पहली योजना | map_old | The first plan was a long journey.
+पश्चिम की | mountain | Head west, then walk about a hundred kilometres into the northern hills, / cross the Jhelum, and reach the Indian border between Uri and Poonch.
+जल्द ही | mountain | They soon realised it was as impossible in reality as it looked easy on paper.
 इसे छोड़ | T_MAP | It was dropped.
 दूसरे विचार | T_PLAN | Other ideas came too.
 पारुलकर के | T_PLAN | Parulkar once thought of seizing Corporal Mehfooz Khan on the pretext of going to the toilet.
 पर उन्हें | T_PLAN | But he felt Pakistan would first shoot that poor corporal, / and then punish Parulkar.
-इसलिए यह | T_PLAN | So that plan was dropped too.
-खिड़की से | T_DIG | Escaping through a window was considered as well, but in the end the wall was chosen.
-अप्रैल में | DATE=APRIL 1972>T_FACES | In April, Harish Sinhji came himself and said he wanted to come along.
-उन्होंने बहुत | T_FACES | He insisted strongly.
-ग्रेवाल को | T_FACES | Grewal was worried, because Harish could not swim, / and a river on the way could be trouble.
-पर आख़िरकार | T_FACES | But in the end Squadron Leader Jaffa gave the green light.
-जाफ़ा और | T_CAMP | Jaffa and Parulkar would handle the guards.
-वी.एस. चाटी | T_CELL | V. S. Chati also moved into their cell, supposedly because of the cold.
+इसलिए यह | cell | So that plan was dropped too.
+खिड़की से | hole | Escaping through a window was considered as well, but in the end the wall was chosen.
+अप्रैल में | DATE=APRIL 1972>face,triptych | In April, Harish Sinhji came himself and said he wanted to come along.
+उन्होंने बहुत | face,hands | He insisted strongly.
+ग्रेवाल को | puddle,face | Grewal was worried, because Harish could not swim, / and a river on the way could be trouble.
+पर आख़िरकार | huddle,triptych | But in the end Squadron Leader Jaffa gave the green light.
+जाफ़ा और | camp_track | Jaffa and Parulkar would handle the guards.
+वी.एस. चाटी | cell | V. S. Chati also moved into their cell, supposedly because of the cold.
 असल में | T_CELL | In truth his job was to stay behind, stand guard, and keep the camp looking normal.
-और ख़ुद | T_CELL | And Chati himself knew this was the most exhausting job of all.
-यहाँ एक | T_MAP | One thing is worth noticing here.
-भारत की | T_MAP | Heading straight for India meant crossing the war zone, / where armies still stood face to face.
-इसलिए पारुलकर | T_MAP | So Parulkar and his friends chose the opposite route, north-west, towards Afghanistan.
-यह फ़ैसला | T_MAP | The decision seems strange but was wise, / because no Pakistani guard could imagine Indian prisoners fleeing away from India.
-अगस्त की | DATE=AUG 1972>T_MAP | In early August the picture changed.
-हरीश को | T_MAP | Harish found a sketch map in a travel book.
-उसमें पेशावर | T_MAP | It showed only a few dozen miles between Peshawar and the Afghan border, / and no river in between.
-नदी नहीं | T_MAP | No river meant no worry about Harish's swimming.
+और ख़ुद | face | And Chati himself knew this was the most exhausting job of all.
+यहाँ एक | map_old,wide | One thing is worth noticing here.
+भारत की | dots_map,two_front | Heading straight for India meant crossing the war zone, / where armies still stood face to face.
+इसलिए पारुलकर | mountain | So Parulkar and his friends chose the opposite route, north-west, towards Afghanistan.
+यह फ़ैसला | mountain,map_old | The decision seems strange but was wise, / because no Pakistani guard could imagine Indian prisoners fleeing away from India.
+अगस्त की | DATE=AUG 1972>map_old | In early August the picture changed.
+हरीश को | map_old | Harish found a sketch map in a travel book.
+उसमें पेशावर | mountain | It showed only a few dozen miles between Peshawar and the Afghan border, / and no river in between.
+नदी नहीं | puddle | No river meant no worry about Harish's swimming.
 योजना पूरी | T_MAP | The plan changed completely.
-अब रास्ता | T_MAP | Now the route was: bus to Peshawar, then along the railway line towards Jamrud, / and onward to Landi Khana, the goal being Torkham, where the Afghan border lay.
+अब रास्ता | wide | Now the route was: bus to Peshawar, then along the railway line towards Jamrud, / and onward to Landi Khana, the goal being Torkham, where the Afghan border lay.
 उसी नक़्शे | T_MAP | On that same map, Landi Khana was marked as the last stop.
-अब तैयारियों | T_PLAN | Now it was time to prepare, and they made everything by hand.
-स्क्वाड्रन लीडर कामत | T_PLAN | Squadron Leader Kamat made a compass from transistor battery wires, polythene and a magnetised needle.
-पैराशूट के | T_PLAN | Bags were stitched from parachute silk.
+अब तैयारियों | hands | Now it was time to prepare, and they made everything by hand.
+स्क्वाड्रन लीडर कामत | compass | Squadron Leader Kamat made a compass from transistor battery wires, polythene and a magnetised needle.
+पैराशूट के | hands | Bags were stitched from parachute silk.
 पानी रखने | T_PLAN | A G-suit pouch for water was hidden inside a pillowcase.
 रेड क्रॉस | T_PLAN | Dry fruit and condensed milk from Red Cross parcels were saved up.
 पारुलकर ने | T_TIME | Parulkar saved as much as he could from his fifty-seven rupees a month.
 कुछ पैसे | T_PLAN | Some money also went on dry fruit, chocolate and apricots.
-कपड़ों का | T_PLAN | Clothes were arranged too.
-घर से | T_PLAN | With a parcel from home and a local tailor's help, something like Pathani dress was made.
-पारुलकर के | T_FACES | A green kurta-pyjama for Parulkar, a light brown shirt and blue woollen trousers for Grewal, / and a green-blue shirt and brown trousers for Harish.
-पैरों में | T_ROAD | Canvas shoes on their feet.
-हर किसी | T_PLAN | Everyone also had his prisoner ID card.
-और हर | T_FACES | And each had a false identity too: / staff of the Pakistan Air Force's Lahore station, out on holiday.
-अब सबसे | T_DIG | Now the hardest part: the wall.
-कोठरी नंबर | T_DIG | The southern wall of cell number four was about eighteen inches thick.
-ईंटें पुरानी | T_DIG | The bricks were old, and the mortar between them weak.
-जुलाई के | DATE=JULY 1972>T_DIG | From mid-July, every night from ten until two, the work went on.
-एक मेज़ | T_DIG | A table knife, barber's scissors, forks, a screwdriver and a sharp piece of iron.
-एक पायलट | T_DIG | One pilot scraped while the others sat on watch.
-एक बार | T_DIG | Grewal would dig for half an hour, then Parulkar for an hour, so their hands wouldn't tire.
-कभी-कभी काम | T_DIG | Sometimes the work stretched until half past midnight or one.
-खुदाई का | T_DIG | The biggest question was where the rubble would go.
-इसका जवाब | T_DIG | The answer turned out to be simple.
+कपड़ों का | hands | Clothes were arranged too.
+घर से | hands | With a parcel from home and a local tailor's help, something like Pathani dress was made.
+पारुलकर के | triptych | A green kurta-pyjama for Parulkar, a light brown shirt and blue woollen trousers for Grewal, / and a green-blue shirt and brown trousers for Harish.
+पैरों में | feet | Canvas shoes on their feet.
+हर किसी | photos | Everyone also had his prisoner ID card.
+और हर | face | And each had a false identity too: / staff of the Pakistan Air Force's Lahore station, out on holiday.
+अब सबसे | knife | Now the hardest part: the wall.
+कोठरी नंबर | hole | The southern wall of cell number four was about eighteen inches thick.
+ईंटें पुरानी | fork | The bricks were old, and the mortar between them weak.
+जुलाई के | DATE=JULY 1972>clock | From mid-July, every night from ten until two, the work went on.
+एक मेज़ | knife,fork | A table knife, barber's scissors, forks, a screwdriver and a sharp piece of iron.
+एक पायलट | hands | One pilot scraped while the others sat on watch.
+एक बार | hands | Grewal would dig for half an hour, then Parulkar for an hour, so their hands wouldn't tire.
+कभी-कभी काम | clock | Sometimes the work stretched until half past midnight or one.
+खुदाई का | hands | The biggest question was where the rubble would go.
+इसका जवाब | hands | The answer turned out to be simple.
 धूल और | T_DIG | Dust and mortar were packed into Red Cross boxes and gift cartons, / and kept in plain sight during the day.
-सुराख़ के | T_DIG | A bed covered with blankets was slid in front of the hole, / so anyone looking would see just a bed.
-शुरू में | DATE=27 JUL 1972>T_DIG | Two attempts failed at first, but on 27 July 1972 the last brick came out.
-सीमेंट की | T_DIG | The last layer of cement was broken with a cricket bat, / and the plaster cracked like a biscuit.
-रास्ता तैयार | T_ESCAPE | The way was ready.
-भागने की | T_TIME | One thing about escaping is important to know.
-जंग के | T_TIME | Under the Geneva Convention, a prisoner of war trying to escape is not committing a crime, / and if caught can only face disciplinary punishment.
+सुराख़ के | cell | A bed covered with blankets was slid in front of the hole, / so anyone looking would see just a bed.
+शुरू में | DATE=27 JUL 1972>hole | Two attempts failed at first, but on 27 July 1972 the last brick came out.
+सीमेंट की | hole | The last layer of cement was broken with a cricket bat, / and the plaster cracked like a biscuit.
+रास्ता तैयार | hole,crawl | The way was ready.
+भागने की | face | One thing about escaping is important to know.
+जंग के | face | Under the Geneva Convention, a prisoner of war trying to escape is not committing a crime, / and if caught can only face disciplinary punishment.
 इसीलिए कई | T_TIME | That is why in many countries escaping is considered the duty of a captured soldier.
-पर यह | T_TIME | But it is also true that getting home from inside enemy country was never easy.
-पारुलकर 28 | DATE=28 JULY 1972>T_FACES | Parulkar wanted to leave on 28 July itself.
-पर उसी | T_FACES | But rumours of being sent back to India were strong then, / and Grewal asked to wait a few more days.
+पर यह | map_old | But it is also true that getting home from inside enemy country was never easy.
+पारुलकर 28 | DATE=28 JULY 1972>face | Parulkar wanted to leave on 28 July itself.
+पर उसी | face | But rumours of being sent back to India were strong then, / and Grewal asked to wait a few more days.
 फिर अगस्त | T_CELL | Then in early August Grewal came down with a fever, and the plan was delayed again.
 इन दो | T_CELL | In those two weeks, hiding the hole every night and making the camp look normal every day / was a different kind of exhaustion.
-आख़िर ग्रेवाल | T_FACES | Finally, one night Grewal said they had waited long enough.
-और तारीख़ | DATE=12 AUG 1972>T_NIGHT | And the date was fixed: 12 August, a Saturday.
-उस दिन | T_CAMP | That day the commandant was away in Murree.
-कैंप की | T_CAMP | The camp was in the hands of Corporal Mehfooz Khan.
-अगले दिन | T_CAMP | The next day was Pakistan's Independence Day, and the whole camp was slack.
-शाम को | T_NIGHT | In the evening, clouds gathered in the sky.
-जाफ़ा ने | T_NIGHT | Jaffa saw the lightning and signalled: leave around midnight, / or even earlier if needed.
-बिस्तरों में | T_CELL | Dummies made of pillows and clothes were laid in the beds, / so that from inside all three would appear to be asleep.
+आख़िर ग्रेवाल | face,huddle | Finally, one night Grewal said they had waited long enough.
+और तारीख़ | DATE=12 AUG 1972>clock,storm | And the date was fixed: 12 August, a Saturday.
+उस दिन | camp_night | That day the commandant was away in Murree.
+कैंप की | camp_track,camp_night | The camp was in the hands of Corporal Mehfooz Khan.
+अगले दिन | camp_night,camp_track | The next day was Pakistan's Independence Day, and the whole camp was slack.
+शाम को | storm,skyline | In the evening, clouds gathered in the sky.
+जाफ़ा ने | storm,citylights | Jaffa saw the lightning and signalled: leave around midnight, / or even earlier if needed.
+बिस्तरों में | cell | Dummies made of pillows and clothes were laid in the beds, / so that from inside all three would appear to be asleep.
 के.सी. कुरुविला | T_CELL | K. C. Kuruvila was to draw the guards' attention away at midnight on the pretext of going to the toilet.
-और वी.एस. | T_FACES | And V. S. Chati had to stay behind.
-यह चाटी | T_FACES | It was Chati's decision, and perhaps the hardest one.
-उनके हिस्से | T_CELL | Freedom was not his share, but a responsibility was: / to make the camp believe, for as long as possible, that everything was as before.
+और वी.एस. | face | And V. S. Chati had to stay behind.
+यह चाटी | face | It was Chati's decision, and perhaps the hardest one.
+उनके हिस्से | cell | Freedom was not his share, but a responsibility was: / to make the camp believe, for as long as possible, that everything was as before.
 तीन दोस्त | T_CELL | Three friends had gone, and he was left alone in that cell.
-रात के क़रीब | T_ESCAPE | Around half past midnight, the three slipped out through the hole and a narrow lane.
-बारिश अब | T_NIGHT | The rain was heavy now and the power was out.
-वे तूफ़ान | T_ESCAPE | Soaked in the storm, they reached Mall Road, and walked on to the main road.
-आगे एक | T_ROAD | At a crossing about an hour's walk ahead, a bus stopped.
-वहाँ उन्हें | T_NIGHT | They had to wait there.
-ढाई बजे | T_ROAD | Around half past two a crowded bus came, and all three climbed aboard.
-बस अटक | T_ROAD | The bus stopped at Attock, then moved on.
-भीड़ और | T_ROAD | In the crowd and the dark, no one paid them any attention.
-सुबह क़रीब | T_ROAD | Around six in the morning the bus reached Peshawar.
-तीनों रात | T_ROAD | All three were drenched and tired, but so far no one suspected them.
-एक सड़क | T_ROAD | They had tea at a roadside shop.
-फिर जमरूद | T_ROAD | Then they took a tonga towards Jamrud Road.
-ताँगे वाला | T_ROAD | The tonga driver kept asking questions about this place and that.
-उतरते वक़्त | T_ROAD | While getting off they overpaid the fare, and that bothered him.
-ग़रीब मुसाफ़िर | T_ROAD | Poor travellers do not pay that much, / and it was the first time someone took notice of them.
-पेशावर के | T_ROAD | Outside Peshawar they walked alongside the railway line.
-एक जगह | T_ROAD | Under a culvert they hid briefly to catch their breath.
-पेशावर यूनिवर्सिटी | T_ROAD | The buildings of Peshawar University appeared on the right.
-उनके नक़्शे | T_ROAD | On their map the railway line went all the way to Landi Khana, and they kept on along it.
-जमरूद में | T_ROAD | In Jamrud, people took them for Bengalis or Indians and gave them directions, / and no one guessed these were Indian pilots.
-एक स्थानीय | T_ROAD | A local boy got a bus stopped for them.
-तोरख़म वही | T_MAP | Torkham is the place where the border between Pakistan and Afghanistan is crossed through the Khyber Pass.
-अगर तीनों | T_MAP | If the three had crossed over, it would have been very hard for the Pakistani army to catch them, / and a path to India could have opened from there.
-यानी यह | T_MAP | So this was not just a jailbreak, it was a plan to cross a whole country's border.
-बस की | T_ROAD | Sitting on the bus roof they paid the fare, and passed many checkposts.
-हर चौकी | T_ROAD | At every checkpost their hearts pounded, but the bus did not stop.
-आसपास की | T_ROAD | The hills around them kept rising.
-वे ख़ैबर | T_ROAD | They had entered the Khyber Pass region, / the pass through which invaders and traders have come to India for centuries.
-क़रीब साढ़े | T_ROAD | At about half past nine, nearly nine hours after leaving the camp, they reached Landi Kotal.
-यहाँ से | T_ROAD | From here the Afghan border was only a few miles away.
-उन्होंने बाज़ार | T_ROAD | In the bazaar they bought Peshawari caps, to blend into the crowd even more.
-एक पल | T_FACES | For a moment, put yourself in their place.
-नौ घंटे | T_FACES | Awake for nine hours, in wet clothes, holding their breath at every checkpost, / and now freedom is in sight.
-ऐसे वक़्त | T_FACES | At such a moment, a person makes the biggest mistake in haste.
-आप होते | T_FACES | What would you have done?
-कमेंट में | T_FACES | Tell us in the comments.
-अब सिर्फ़ | T_MAP | Now only the last stretch remained.
-पर यहीं | T_MAP | But right here their map betrayed them.
-उसमें लंडी | T_MAP | It showed Landi Khana as the last stop, / but that British-era railway station had been closed since 1932.
-एक चाय | T_ROAD | Near a tea shop they were bargaining with taxi drivers, / and kept repeating the name Landi Khana.
+रात के क़रीब | hole,crawl | Around half past midnight, the three slipped out through the hole and a narrow lane.
+बारिश अब | puddle,storm | The rain was heavy now and the power was out.
+वे तूफ़ान | mall_road,night_road | Soaked in the storm, they reached Mall Road, and walked on to the main road.
+आगे एक | mall_road,night_road | At a crossing about an hour's walk ahead, a bus stopped.
+वहाँ उन्हें | mall_road,puddle | They had to wait there.
+ढाई बजे | bus_interior,bus | Around half past two a crowded bus came, and all three climbed aboard.
+बस अटक | bus_interior | The bus stopped at Attock, then moved on.
+भीड़ और | bus_interior,night_road | In the crowd and the dark, no one paid them any attention.
+सुबह क़रीब | peshawar_dawn,bus | Around six in the morning the bus reached Peshawar.
+तीनों रात | peshawar_dawn,face | All three were drenched and tired, but so far no one suspected them.
+एक सड़क | chai_stall,peshawar_dawn | They had tea at a roadside shop.
+फिर जमरूद | tonga,peshawar_dawn | Then they took a tonga towards Jamrud Road.
+ताँगे वाला | tonga | The tonga driver kept asking questions about this place and that.
+उतरते वक़्त | tonga | While getting off they overpaid the fare, and that bothered him.
+ग़रीब मुसाफ़िर | tonga | Poor travellers do not pay that much, / and it was the first time someone took notice of them.
+पेशावर के | railway_culvert,wide | Outside Peshawar they walked alongside the railway line.
+एक जगह | railway_culvert,feet | Under a culvert they hid briefly to catch their breath.
+पेशावर यूनिवर्सिटी | wide | The buildings of Peshawar University appeared on the right.
+उनके नक़्शे | wide,map_old | On their map the railway line went all the way to Landi Khana, and they kept on along it.
+जमरूद में | jamrud_fort,bus | In Jamrud, people took them for Bengalis or Indians and gave them directions, / and no one guessed these were Indian pilots.
+एक स्थानीय | jamrud_fort,bus | A local boy got a bus stopped for them.
+तोरख़म वही | torkham_border,mountain | Torkham is the place where the border between Pakistan and Afghanistan is crossed through the Khyber Pass.
+अगर तीनों | torkham_border,mountain | If the three had crossed over, it would have been very hard for the Pakistani army to catch them, / and a path to India could have opened from there.
+यानी यह | dots_map,torkham_border | So this was not just a jailbreak, it was a plan to cross a whole country's border.
+बस की | bus_roof,checkpost | Sitting on the bus roof they paid the fare, and passed many checkposts.
+हर चौकी | checkpost,bus_roof | At every checkpost their hearts pounded, but the bus did not stop.
+आसपास की | bus_roof,mountain | The hills around them kept rising.
+वे ख़ैबर | khyber_gate,mountain | They had entered the Khyber Pass region, / the pass through which invaders and traders have come to India for centuries.
+क़रीब साढ़े | landi_kotal_bazaar,clock | At about half past nine, nearly nine hours after leaving the camp, they reached Landi Kotal.
+यहाँ से | torkham_border,mountain | From here the Afghan border was only a few miles away.
+उन्होंने बाज़ार | landi_kotal_bazaar | In the bazaar they bought Peshawari caps, to blend into the crowd even more.
+एक पल | face,landi_kotal_bazaar | For a moment, put yourself in their place.
+नौ घंटे | face,clock | Awake for nine hours, in wet clothes, holding their breath at every checkpost, / and now freedom is in sight.
+ऐसे वक़्त | face,hands | At such a moment, a person makes the biggest mistake in haste.
+आप होते | face,landi_kotal_bazaar | What would you have done?
+कमेंट में | landi_kotal_bazaar,face | Tell us in the comments.
+अब सिर्फ़ | closed_station,map_old | Now only the last stretch remained.
+पर यहीं | closed_station,map_old | But right here their map betrayed them.
+उसमें लंडी | closed_station | It showed Landi Khana as the last stop, / but that British-era railway station had been closed since 1932.
+एक चाय | landi_kotal_bazaar | Near a tea shop they were bargaining with taxi drivers, / and kept repeating the name Landi Khana.
 तहसीलदार के | T_INTERROG | A clerk of the tehsildar heard this and was startled.
 उसने साफ़ | T_INTERROG | He said plainly that there was no place called Landi Khana here at all.
 क्लर्क का | T_INTERROG | The clerk's suspicion was now firm.
-उसने तीनों | T_INTERROG | He searched all three.
-झोलों में | T_INTERROG | In the bags was the same parachute silk, stained with blood.
+उसने तीनों | hands | He searched all three.
+झोलों में | hands | In the bags was the same parachute silk, stained with blood.
 उनके क़ैदी | T_INTERROG | Their prisoner ID cards were found too, / but printed in English, which no one there could read.
-उन्हें तहसीलदार | T_INTERROG | They were produced before the tehsildar, Shah Tehan.
-तहसीलदार ने | T_INTERROG | The tehsildar questioned them for about an hour, then ordered them locked in a cell.
-तब पारुलकर | T_FACES | Then Parulkar played his last card.
+उन्हें तहसीलदार | face | They were produced before the tehsildar, Shah Tehan.
+तहसीलदार ने | clock | The tehsildar questioned them for about an hour, then ordered them locked in a cell.
+तब पारुलकर | face | Then Parulkar played his last card.
 उन्होंने तहसीलदार को | T_INTERROG | He told the tehsildar they were staff of the Pakistan Air Force's Lahore station, / out on a ten-day holiday.
 उन्होंने उर्दू | T_INTERROG | He argued in Urdu, scolded him that locking up air force men was wrong, / and threatened that he could lose his job.
 फिर माँग | T_INTERROG | Then he demanded a call to the air chief's ADC.
 हैरानी की | T_INTERROG | Surprisingly, the tehsildar actually put the call through.
-फ़ोन की | T_INTERROG | On the other end was Usman Hamid, once commandant of this very camp, / now on the air chief's staff.
-पारुलकर की | T_FACES | He was startled to hear Parulkar's voice.
-उन्हें समझते | T_FACES | It did not take him long to understand what had happened.
+फ़ोन की | face | On the other end was Usman Hamid, once commandant of this very camp, / now on the air chief's staff.
+पारुलकर की | face | He was startled to hear Parulkar's voice.
+उन्हें समझते | face | It did not take him long to understand what had happened.
 उसी एक | T_INTERROG | That single call tore away their false identity, / and the tehsildar realised these were no ordinary travellers, but Pakistan's escaped prisoners.
-उस्मान हामिद | T_FACES | Usman Hamid gave clear instructions that they must not be beaten.
+उस्मान हामिद | face | Usman Hamid gave clear instructions that they must not be beaten.
 जब तीनों | T_INTERROG | When the three gave their real names, the tehsildar's anger was something to see.
-अगले दिन | T_CROWD | Next day, a small item appeared in a Pakistani newspaper / saying three Indian pilots had been recaptured near Nowshera.
-असलियत यह | T_MAP | In truth, they had reached almost the doorstep of the Khyber Pass, / and were caught only by chance.
-पर तभी | T_FACES | But then the Political Agent, Mr Burki, arrived.
-उन्होंने तीनों | T_FACES | He had their handcuffs removed, gave them tea, / and treated them like guest officers.
-खाना भी | T_FACES | They were fed as well.
-शाम क़रीब | T_ROAD | Around four in the evening, Air Force police took them back to Peshawar.
-सुबह जो | T_ROAD | The road they had covered that morning in hope of freedom, / they now travelled back in a vehicle, as prisoners.
+अगले दिन | wide | Next day, a small item appeared in a Pakistani newspaper / saying three Indian pilots had been recaptured near Nowshera.
+असलियत यह | khyber_gate,torkham_border | In truth, they had reached almost the doorstep of the Khyber Pass, / and were caught only by chance.
+पर तभी | face | But then the Political Agent, Mr Burki, arrived.
+उन्होंने तीनों | hands | He had their handcuffs removed, gave them tea, / and treated them like guest officers.
+खाना भी | hands | They were fed as well.
+शाम क़रीब | night_road | Around four in the evening, Air Force police took them back to Peshawar.
+सुबह जो | wide | The road they had covered that morning in hope of freedom, / they now travelled back in a vehicle, as prisoners.
 उधर रावलपिंडी | T_CAMP | Meanwhile in the Rawalpindi camp, the morning silence was slowly breaking.
-क़रीब चार | T_CELL | Around four, Chati had told Jaffa that all three were gone.
+क़रीब चार | cell | Around four, Chati had told Jaffa that all three were gone.
 जाफ़ा ने | T_CELL | Jaffa said: stay put in your cell, so it takes longer to be noticed.
-क़रीब ग्यारह | T_CELL | Around eleven, a call came from the air chief's office and the guards opened the cell.
+क़रीब ग्यारह | cell | Around eleven, a call came from the air chief's office and the guards opened the cell.
 बिस्तरों में तकिए | T_CELL | In the beds they found dummies of pillows and clothes.
-चाटी के साथ | T_FACES | Chati was not beaten, but he had given his three friends over ten hours.
-पेशावर की | T_CELL | In Peshawar jail the three were kept without a fan, and the August heat was deadly.
-पारुलकर ने भूख | T_CELL | Parulkar went on a hunger strike, and only then were table fans fitted.
-फिर तीनों | T_INTERROG | Then the three were brought to Rawalpindi, / where Squadron Leader Wahid-ud-Din ordered a court martial.
+चाटी के साथ | face | Chati was not beaten, but he had given his three friends over ten hours.
+पेशावर की | cell | In Peshawar jail the three were kept without a fan, and the August heat was deadly.
+पारुलकर ने भूख | face | Parulkar went on a hunger strike, and only then were table fans fitted.
+फिर तीनों | interrog | Then the three were brought to Rawalpindi, / where Squadron Leader Wahid-ud-Din ordered a court martial.
 सज़ा थी | T_CELL | The sentence was thirty days of solitary, with no books, no paper, no pencil.
-उसके बाद | T_ROAD | After that they were sent in handcuffs and fetters by train to the camp at Lyallpur.
+उसके बाद | wide | After that they were sent in handcuffs and fetters by train to the camp at Lyallpur.
 तन्हाई ख़त्म हुई, तो क़रीब | T_CROWD | When the solitary ended, about five hundred Indian prisoners celebrated Janmashtami together.
-अब अगर | T_TIME | Now, if we wind the whole clock back, the picture looks like this.
-रात साढ़े | T_TIME | Half past midnight: leaving the camp.
-ढाई बजे | T_ROAD | Half past two: the bus.
-सुबह छह | T_ROAD | Six in the morning: Peshawar.
-साढ़े नौ | T_ROAD | Half past nine: Landi Kotal.
-और फिर | T_MAP | And then, within minutes, it was all over.
-नौ घंटे, | T_MAP | Nine hours, hundreds of miles of confusion, many checkposts, / and then one small question that spoiled the whole game.
-इस पूरी | T_FACES | In this whole plan everyone had a part, and that was its greatest strength.
+अब अगर | clock | Now, if we wind the whole clock back, the picture looks like this.
+रात साढ़े | hole | Half past midnight: leaving the camp.
+ढाई बजे | bus | Half past two: the bus.
+सुबह छह | peshawar_dawn | Six in the morning: Peshawar.
+साढ़े नौ | landi_kotal_bazaar | Half past nine: Landi Kotal.
+और फिर | closed_station | And then, within minutes, it was all over.
+नौ घंटे, | closed_station | Nine hours, hundreds of miles of confusion, many checkposts, / and then one small question that spoiled the whole game.
+इस पूरी | huddle | In this whole plan everyone had a part, and that was its greatest strength.
 जाफ़ा ने पहरेदारों | T_CAMP | Jaffa handled the guards and gave the final go-ahead.
 कामत ने | T_PLAN | Kamat made the compass and the bags.
 कुरुविला ने | T_CELL | Kuruvila took on distracting the guards at midnight.
 चाटी ने | T_CELL | Chati stayed behind and held the whole camp together.
-और तीनों | T_ESCAPE | And the three who fled put their lives on the line.
-एक अकेले | T_PHOTO | This was not a job for one man alone.
-यह एक | T_PHOTO | It was the story of a whole team.
-तीस दिन | T_CELL | Think about what thirty days of solitary means.
-न कोई | T_CELL | No book, no paper, no pencil, no one to talk to.
-जिस आदमी | T_CELL | For a man who had dug through a wall with months of effort, / sitting idle between four walls was perhaps the greatest punishment.
+और तीनों | huddle,triptych | And the three who fled put their lives on the line.
+एक अकेले | triptych | This was not a job for one man alone.
+यह एक | triptych | It was the story of a whole team.
+तीस दिन | cell | Think about what thirty days of solitary means.
+न कोई | cell | No book, no paper, no pencil, no one to talk to.
+जिस आदमी | hands | For a man who had dug through a wall with months of effort, / sitting idle between four walls was perhaps the greatest punishment.
 तन्हाई ख़त्म हुई, तो वे | T_CAMP | When the solitary ended, they returned to the other prisoners.
-यह कहानी | T_MAP | This story brings us to a question.
-आख़िर ये | T_MAP | Why, after all, were the three caught?
-जवाब है | T_MAP | The answer: a map.
-एक ऐसा | T_MAP | A map that was old, and showed a station that had closed forty years earlier.
+यह कहानी | closed_station | This story brings us to a question.
+आख़िर ये | closed_station | Why, after all, were the three caught?
+जवाब है | map_old | The answer: a map.
+एक ऐसा | closed_station | A map that was old, and showed a station that had closed forty years earlier.
 उनके पास | T_MAP | They had no local guide, no fresh information, just a sketch from a book.
 तैयारी में | T_PLAN | They had prepared for everything, from the compass to clothes to false identities, / but one small piece of information, one wrong name, ended nine hours of freedom.
-और फिर | T_PHOTO | And yet, their effort was not wasted.
-और भारत | T_PHOTO | And when the story later came out in India, it became clear this was no ordinary escape attempt.
-यह एक ऐसी | T_PHOTO | It was a plan in which every pilot had a part: / Parulkar's spirit, Grewal's sense, Harish's stubbornness, / Jaffa's experience, Kamat's craftsmanship, and Chati's sacrifice.
-तीन महीने | T_CELL | Those three months were not easy.
+और फिर | photos,triptych | And yet, their effort was not wasted.
+और भारत | triptych | And when the story later came out in India, it became clear this was no ordinary escape attempt.
+यह एक ऐसी | triptych | It was a plan in which every pilot had a part: / Parulkar's spirit, Grewal's sense, Harish's stubbornness, / Jaffa's experience, Kamat's craftsmanship, and Chati's sacrifice.
+तीन महीने | cell | Those three months were not easy.
 भागने की कोशिश | T_CELL | After the escape attempt, surveillance tightened, / and every day the same question haunted them: will we ever get home?
 पर पाकिस्तान | T_WAR | But talks between Pakistan and India were now slowly moving ahead, / and hope of the prisoners' return began to stir again.
-कुल मिलाकर | T_TIME | In all, nearly a year had passed from capture to going home.
-इस एक | T_TIME | In that year some pilots went home early from illness, some gave up hope, / and some began the impossible task of digging through a wall.
+कुल मिलाकर | clock | In all, nearly a year had passed from capture to going home.
+इस एक | cell | In that year some pilots went home early from illness, some gave up hope, / and some began the impossible task of digging through a wall.
 फिर आया | DATE=1 DEC 1972>T_WAR | Then came the day everyone had been waiting for.
 जुल्फ़िक़ार अली | T_WAR | Zulfikar Ali Bhutto announced the return of the Indian prisoners.
-1 दिसंबर | T_ROAD | On 1 December 1972, about three and a half months later, / the three pilots reached Wagah by train with their comrades.
-वहाँ से | T_ROAD | From there they had to cross the border on foot.
-एक-एक क़दम | T_ROAD | One step at a time, towards the soil of India.
+1 दिसंबर | feet | On 1 December 1972, about three and a half months later, / the three pilots reached Wagah by train with their comrades.
+वहाँ से | feet | From there they had to cross the border on foot.
+एक-एक क़दम | feet | One step at a time, towards the soil of India.
 उस पार | T_CROWD | On the other side in Amritsar, buses were waiting, / and a crowd stood to welcome them like heroes.
 वहाँ से दिल्ली | T_AIR | From there a flight to Delhi, and finally, home.
-आज इस | T_PHOTO | Today this story has been made into a film and books have been written.
-पर जिन | T_FACES | But for those who lived it, it was no story on a screen.
-यह एक ऐसी रात | T_NIGHT | It was a night they never forgot all their lives.
-इन तीनों की | T_FACES | How did their lives go on?
-दिलीप पारुलकर बाद | T_PHOTO | Dilip Parulkar later retired as a Group Captain and became a builder in Pune.
-एम.एस. ग्रेवाल | T_PHOTO | M. S. Grewal retired as a Wing Commander and took up farming in the Terai.
-हरीश सिंहजी बेंगलुरु | T_PHOTO | Harish Sinhji settled in Bengaluru, and passed away in 1999 from organ failure.
+आज इस | photos | Today this story has been made into a film and books have been written.
+पर जिन | face | But for those who lived it, it was no story on a screen.
+यह एक ऐसी रात | camp_night,storm | It was a night they never forgot all their lives.
+इन तीनों की | face,triptych | How did their lives go on?
+दिलीप पारुलकर बाद | photos | Dilip Parulkar later retired as a Group Captain and became a builder in Pune.
+एम.एस. ग्रेवाल | photos | M. S. Grewal retired as a Wing Commander and took up farming in the Terai.
+हरीश सिंहजी बेंगलुरु | photos | Harish Sinhji settled in Bengaluru, and passed away in 1999 from organ failure.
 2013 में | T_PHOTO | In 2013, Canadian journalist Faith Johnston wrote a book on the whole story, / Four Miles to Freedom, meaning just four miles from freedom.
-यह नाम | T_MAP | The title points to the distance that remained / between these three and the Afghan border.
-और एक | T_PHOTO | And according to one report, the three never received any gallantry medal for this escape.
-अनमास्क्ड पर | T_FACES | At Unmasked we tell such stories because history books often record the numbers of victory and defeat, / and forget the faces who staked their lives behind those numbers.
-ये तीनों पायलट | T_FACES | These three pilots could not change the outcome of a war.
-पर उन्होंने साबित | T_FACES | But they proved that even in captivity a person does not give up, / and even the hardest wall can have a way through.
+यह नाम | torkham_border | The title points to the distance that remained / between these three and the Afghan border.
+और एक | face | And according to one report, the three never received any gallantry medal for this escape.
+अनमास्क्ड पर | face | At Unmasked we tell such stories because history books often record the numbers of victory and defeat, / and forget the faces who staked their lives behind those numbers.
+ये तीनों पायलट | triptych,face | These three pilots could not change the outcome of a war.
+पर उन्होंने साबित | hole,huddle | But they proved that even in captivity a person does not give up, / and even the hardest wall can have a way through.
 इस कहानी का | T_WAR | There is another side to this story that still stings today.
 1971 की जंग | T_WAR | After the 1971 war, the Indian government listed 54 soldiers as missing, / believed to have remained in Pakistani jails.
-उन तीन | T_PHOTO | Those three pilots finally got the chance to come home.
+उन तीन | face | Those three pilots finally got the chance to come home.
 पर उन सैनिकों | T_CROWD | But the families of those soldiers still wait for an answer today.
 यह सवाल | T_WAR | That question is bigger than the story, and it stands where it is.
-तो यह थी | T_FACES | So that was the whole story of that night in Rawalpindi: / a wall, three pilots, a map and a mistake that history still looks at with wonder.
-वे अफ़ग़ानिस्तान की | T_MAP | They stopped just a few miles short of the Afghan border.
-एक पुराने | T_MAP | One wrong place on an old map turned nine hours of freedom back into prison bars.
-अगर उनके | T_MAP | Had the name Landi Khana not been on their map, perhaps the story would have been different.
-पर इतिहास | T_END | But history remembers not only those who reached the destination, / it also remembers those who took the first step when every door was shut.
-ऐसी ही | T_END | For more such untold stories, subscribe to Unmasked, like the video, / and tell us in the comments which case we should open next.
+तो यह थी | huddle,hole | So that was the whole story of that night in Rawalpindi: / a wall, three pilots, a map and a mistake that history still looks at with wonder.
+वे अफ़ग़ानिस्तान की | torkham_border | They stopped just a few miles short of the Afghan border.
+एक पुराने | closed_station | One wrong place on an old map turned nine hours of freedom back into prison bars.
+अगर उनके | closed_station | Had the name Landi Khana not been on their map, perhaps the story would have been different.
+पर इतिहास | face | But history remembers not only those who reached the destination, / it also remembers those who took the first step when every door was shut.
+ऐसी ही | face | For more such untold stories, subscribe to Unmasked, like the video, / and tell us in the comments which case we should open next.

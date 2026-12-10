@@ -11,6 +11,7 @@ from shots_new import make_cell, make_interrog, make_date
 from captions import Captions, PHR
 from caps_p1 import PHR1
 from shotinfo import SHOTS
+from scenes_registry import REG
 from common import *
 
 a, b, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
@@ -51,7 +52,10 @@ def chunk_frame(c, tg):
         return _dates[c['arg']](tg - c['t0'], tg)
     tg0, nat, _ = SHOTS[c['shot']]
     t = min((tg - c['t0']) * c['speed'], nat)
-    return LIB[c['shot']](t, tg0 + t)
+    nm = c['shot']
+    if nm not in LIB:
+        LIB[nm] = REG[nm][0](env, rain)
+    return LIB[nm](t, tg0 + t)
 
 
 def render(tg):

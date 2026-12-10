@@ -173,7 +173,11 @@ def main():
         elif code.startswith('DATE='):
             code = code.partition('>')[2]
         if code not in THEMES:
-            code = 'T_FACES'
+            parts = [p for p in code.split(',') if p in SHOTS and p != 'date']
+            if parts:
+                THEMES[code] = parts; ptr.setdefault(code, 0)
+            else:
+                code = 'T_FACES'
         last_theme = code
         L = e - seg0
         if L > 0.05:
