@@ -1,55 +1,55 @@
 # KEY(first two Hindi words) | THEME | English caption  (use " / " to split a long sentence into parts)
 # THEME may start with DATE=<card text>> e.g. DATE=4 DEC 1971>T_AIR
-16 दिसंबर | DATE=16 DEC 1971>pow_column | On 16 December, in Dhaka, the Pakistani army laid down its arms, / and about ninety-three thousand Pakistani soldiers became prisoners of India.
-दुनिया के | pow_column | To the world, it was a great victory.
+16 दिसंबर | DATE=16 DEC 1971>dhaka_surrender,pow_column | On 16 December, in Dhaka, the Pakistani army laid down its arms, / and about ninety-three thousand Pakistani soldiers became prisoners of India.
+दुनिया के | dhaka_surrender,pow_column | To the world, it was a great victory.
 पर इसी | pow_column,photos | But behind this victory was a small, almost unheard story, / of the Indian soldiers who had fallen into enemy hands in this war.
-इनमें सबसे | sukhoi_hit | Most at risk were the fighter pilots, / because when their aircraft went down, they landed straight on enemy soil.
-वह दौर | sukhoi_hit | That was the era of ground-attack aircraft like the Sukhoi-7.
+इनमें सबसे | jets_low,sukhoi_hit | Most at risk were the fighter pilots, / because when their aircraft went down, they landed straight on enemy soil.
+वह दौर | jets_low,sukhoi_hit | That was the era of ground-attack aircraft like the Sukhoi-7.
 इन विमानों | sukhoi_hit,flak_field | To reach their targets, these planes had to fly very low, / and at that height every village, every rooftop and every anti-aircraft gun became a threat.
 इसीलिए इस | flak_field,sukhoi_hit | That is why many pilots in this war fell victim to ground fire.
 बारह भारतीय | rawalpindi_hq,camp_night | Twelve Indian pilots ended up in the Rawalpindi prison in Pakistan.
 उनमें तीन | triptych,photos | Three names among them would be linked forever.
 पहला नाम | photos,face | The first name, Flight Lieutenant Dilip Parulkar.
-पारुलकर के | face | This was not Parulkar's first brush with danger.
-1965 की | T_AIR | In the 1965 war, flying a Hunter, he was shot in the shoulder.
-उन्होंने इजेक्ट | T_AIR | Instead of ejecting, he landed the plane at Halwara, wounded.
-कहा जाता | eject_chute | It is said that the same bullet also cut his parachute cord.
+पारुलकर के | cockpit_alarm,face | This was not Parulkar's first brush with danger.
+1965 की | plane_landing,cockpit_alarm | In the 1965 war, flying a Hunter, he was shot in the shoulder.
+उन्होंने इजेक्ट | plane_landing,cockpit_alarm | Instead of ejecting, he landed the plane at Halwara, wounded.
+कहा जाता | eject_chute,plane_landing | It is said that the same bullet also cut his parachute cord.
 और 1969 | face,huddle | And in 1969, when no one imagined the next war was so close, / Parulkar had told his commanding officer: if I am ever captured, I will try to escape.
 दूसरा नाम | photos,triptych | The second name, Flight Lieutenant Melvinder Singh Grewal, / whom his friends fondly called Gary.
-ग्रेवाल बत्तीस | sukhoi_hit | Grewal was a pilot of 32 Squadron, flying out of Amritsar.
+ग्रेवाल बत्तीस | jets_low,sukhoi_hit | Grewal was a pilot of 32 Squadron, flying out of Amritsar.
 और तीसरा | photos,triptych | And the third, Flight Lieutenant Harish Sinhji of 29 Squadron, / the youngest of the three.
 हरीश बाद | triptych,face | Harish joined the group later, / and he had a weakness that would become a big question.
 उन्हें तैरना | puddle,face | He could not swim.
-सबसे पहले | DATE=4 DEC 1971>raid | First, 4 December 1971.
-ग्रेवाल उस | sukhoi_hit | Grewal was on his second sortie that day.
-निशाना था | sukhoi_hit | The target was the enemy airfield at Shorkot Road.
-हमले के | sukhoi_hit | During the attack his Sukhoi-7 was hit from the ground, / the hydraulics failed and the aircraft went out of control.
+सबसे पहले | DATE=4 DEC 1971>jets_low,raid | First, 4 December 1971.
+ग्रेवाल उस | jets_low,sukhoi_hit | Grewal was on his second sortie that day.
+निशाना था | jets_low,sukhoi_hit | The target was the enemy airfield at Shorkot Road.
+हमले के | sukhoi_hit,cockpit_alarm | During the attack his Sukhoi-7 was hit from the ground, / the hydraulics failed and the aircraft went out of control.
 उन्होंने इजेक्ट | eject_chute,wide | He ejected and landed without injury.
 पर नीचे | mob,eject_chute | But a crowd of villagers was already waiting below.
 उन्होंने ग्रेवाल | mob,hands | They began beating Grewal and searched for his revolver and watch, / and kept at it until Pakistani Air Force men arrived and pulled him away.
 हथकड़ी लगाकर | jeep_night,interrog | Handcuffed and blindfolded, he was taken to the airfield for questioning, / and then driven all night in a jeep to Rawalpindi.
-बदन पर | door3 | He wore only a thin overall, and the December cold sank into his bones.
+बदन पर | winter_overall,door3 | He wore only a thin overall, and the December cold sank into his bones.
 रावलपिंडी में | door3,cell | In Rawalpindi he was put in a filthy little cell.
 अगली सुबह | press_flash,interrog | The next morning he was taken to a press conference, / which Grewal later said probably saved him, because now the world knew he was alive.
-दिलीप पारुलकर | flak_field | Something similar happened to Dilip Parulkar in those same early days of December.
-उनका निशाना | flak_field | His target was a radar station east of Lahore.
-ज़मीन से | eject_chute | Ground fire sent his aircraft out of control, and he ejected.
-उनकी टुकड़ी | eject_chute | His formation had moved ahead, and he was left alone behind.
+दिलीप पारुलकर | jets_low,flak_field | Something similar happened to Dilip Parulkar in those same early days of December.
+उनका निशाना | flak_field,jets_low | His target was a radar station east of Lahore.
+ज़मीन से | cockpit_alarm,eject_chute | Ground fire sent his aircraft out of control, and he ejected.
+उनकी टुकड़ी | jets_low,eject_chute | His formation had moved ahead, and he was left alone behind.
 उतरते ही | mob,eject_chute | The moment he landed, villagers surrounded him and began beating him.
 तभी एक | policeman_stop,mob | Then a policeman, whose word carried some weight, stopped the crowd.
 उसका तर्क | policeman_stop,face | His argument was that this man would be more useful alive.
 एक दिलचस्प | hands,eject_chute | Interestingly, Parulkar's revolver had fallen out of his torn overall pocket during the ejection, / and the villagers never found it.
-हरीश सिंहजी | DATE=5 DEC 1971>flak_field | Harish Sinhji's day was 5 December.
-दोपहर का | flak_field | In the afternoon, flying out of Sirsa as number two behind his leader, / he was heading towards Sulemanke.
-सतलुज पार | flak_field | After crossing the Sutlej, he turned north to look for targets.
-तभी उनके | sukhoi_hit | Then there was an explosion in his aircraft, it flipped upside down and the controls jammed.
-उन्होंने किसी | sukhoi_hit | Somehow he levelled the plane, but it slowly sank at about eight hundred metres, / and heavy anti-aircraft fire kept coming from below.
-रेडियो भी | radio | His radio was dead too.
-उनके पास | eject_chute | He had no choice but to eject.
+हरीश सिंहजी | DATE=5 DEC 1971>jets_low,flak_field | Harish Sinhji's day was 5 December.
+दोपहर का | jets_low,flak_field | In the afternoon, flying out of Sirsa as number two behind his leader, / he was heading towards Sulemanke.
+सतलुज पार | flak_field,jets_low | After crossing the Sutlej, he turned north to look for targets.
+तभी उनके | cockpit_alarm,sukhoi_hit | Then there was an explosion in his aircraft, it flipped upside down and the controls jammed.
+उन्होंने किसी | cockpit_alarm,sukhoi_hit | Somehow he levelled the plane, but it slowly sank at about eight hundred metres, / and heavy anti-aircraft fire kept coming from below.
+रेडियो भी | cockpit_alarm,radio | His radio was dead too.
+उनके पास | eject_chute,cockpit_alarm | He had no choice but to eject.
 उतरते ही | mob,eject_chute | The moment he landed, the crowd fell on him.
 हाथ बाँध | mob,hands | His hands were tied, his eyes blindfolded, / and people kept asking where the other pilot was.
-फिर एक | jeep_night | A jeep took him away, and later a truck carried him onward, / with other Indian soldiers such as Subedar Noor Mohammad and Sepoy Ali Akbar.
-जंग ने | pow_column | The war had not only made pilots prisoners, but every man in uniform.
+फिर एक | jeep_night,truck_convoy | A jeep took him away, and later a truck carried him onward, / with other Indian soldiers such as Subedar Noor Mohammad and Sepoy Ali Akbar.
+जंग ने | truck_convoy,pow_column | The war had not only made pilots prisoners, but every man in uniform.
 6 दिसंबर | DATE=6 DEC 1971>door_jail,cell | On 6 December he was placed in Montgomery Central Jail, / where all his belongings were taken and he was thrown into a solitary cell.
 फिर 7 | DATE=7 DEC 1971>door3,cell | Then, on 7 December, Rawalpindi, cell number three, / where he stayed completely alone until around Christmas.
 अब तक | rawalpindi_hq,door4 | By now, Indian Air Force pilots were gathering one by one in that same building in Rawalpindi.
@@ -81,7 +81,7 @@
 जनवरी के आख़िर | redcross_visit,courtyard_walk | At the end of January, Red Cross officials began to visit.
 हर क़ैदी | rupees,redcross_visit | Each prisoner received just fifty-seven rupees a month as pocket money.
 कैंप के | face,redcross_visit | The camp commandant, Squadron Leader Usman Hamid, was gentle towards the prisoners.
-उन्होंने किताबें | rupees | He gave them books, a cassette player, / and a small Oxford atlas, which would prove very useful in this story.
+उन्होंने किताबें | atlas_books,rupees | He gave them books, a cassette player, / and a small Oxford atlas, which would prove very useful in this story.
 कैंप में बारह | roster_board,photos | There were twelve pilots in the camp.
 विंग कमांडर | roster_board,triptych | Wing Commander B. A. Coelho, Squadron Leaders D. S. Jaffa and Kamat, / Flight Lieutenants Tejwant Singh and Bhargava, Parulkar, Grewal, Pethia, Harish Sinhji, / Flying Officers Chati and Kuruvila, and Mulla Feroze.
 फ़रवरी 1972 | pethia_bed,roster_board | In February 1972, Mulla Feroze was released early because of illness.
@@ -126,7 +126,7 @@
 नदी नहीं | travel_book,puddle | No river meant no worry about Harish's swimming.
 योजना पूरी | route_map1,travel_book | The plan changed completely.
 अब रास्ता | route_map1,wide | Now the route was: bus to Peshawar, then along the railway line towards Jamrud, / and onward to Landi Khana, the goal being Torkham, where the Afghan border lay.
-उसी नक़्शे | travel_book | On that same map, Landi Khana was marked as the last stop.
+उसी नक़्शे | old_map_x,travel_book | On that same map, Landi Khana was marked as the last stop.
 अब तैयारियों | hands,compass_build | Now it was time to prepare, and they made everything by hand.
 स्क्वाड्रन लीडर कामत | compass_build,compass | Squadron Leader Kamat made a compass from transistor battery wires, polythene and a magnetised needle.
 पैराशूट के | silk_bags,hands | Bags were stitched from parachute silk.
@@ -182,18 +182,18 @@
 आगे एक | mall_road,night_road | At a crossing about an hour's walk ahead, a bus stopped.
 वहाँ उन्हें | mall_road,puddle | They had to wait there.
 ढाई बजे | bus_interior,bus | Around half past two a crowded bus came, and all three climbed aboard.
-बस अटक | bus_interior | The bus stopped at Attock, then moved on.
+बस अटक | attock_fort,bus_interior | The bus stopped at Attock, then moved on.
 भीड़ और | bus_interior,night_road | In the crowd and the dark, no one paid them any attention.
 सुबह क़रीब | peshawar_dawn,bus | Around six in the morning the bus reached Peshawar.
 तीनों रात | peshawar_dawn,face | All three were drenched and tired, but so far no one suspected them.
 एक सड़क | chai_stall,peshawar_dawn | They had tea at a roadside shop.
 फिर जमरूद | tonga,peshawar_dawn | Then they took a tonga towards Jamrud Road.
-ताँगे वाला | tonga | The tonga driver kept asking questions about this place and that.
-उतरते वक़्त | tonga | While getting off they overpaid the fare, and that bothered him.
-ग़रीब मुसाफ़िर | tonga | Poor travellers do not pay that much, / and it was the first time someone took notice of them.
+ताँगे वाला | tonga,overpay_coins | The tonga driver kept asking questions about this place and that.
+उतरते वक़्त | overpay_coins,tonga | While getting off they overpaid the fare, and that bothered him.
+ग़रीब मुसाफ़िर | overpay_coins,tonga | Poor travellers do not pay that much, / and it was the first time someone took notice of them.
 पेशावर के | railway_culvert,wide | Outside Peshawar they walked alongside the railway line.
 एक जगह | railway_culvert,feet | Under a culvert they hid briefly to catch their breath.
-पेशावर यूनिवर्सिटी | wide | The buildings of Peshawar University appeared on the right.
+पेशावर यूनिवर्सिटी | university_bldg,wide | The buildings of Peshawar University appeared on the right.
 उनके नक़्शे | wide,map_old | On their map the railway line went all the way to Landi Khana, and they kept on along it.
 जमरूद में | jamrud_fort,bus | In Jamrud, people took them for Bengalis or Indians and gave them directions, / and no one guessed these were Indian pilots.
 एक स्थानीय | jamrud_fort,bus | A local boy got a bus stopped for them.
@@ -206,7 +206,7 @@
 वे ख़ैबर | khyber_gate,mountain | They had entered the Khyber Pass region, / the pass through which invaders and traders have come to India for centuries.
 क़रीब साढ़े | landi_kotal_bazaar,clock | At about half past nine, nearly nine hours after leaving the camp, they reached Landi Kotal.
 यहाँ से | torkham_border,mountain | From here the Afghan border was only a few miles away.
-उन्होंने बाज़ार | landi_kotal_bazaar | In the bazaar they bought Peshawari caps, to blend into the crowd even more.
+उन्होंने बाज़ार | cap_stall,landi_kotal_bazaar | In the bazaar they bought Peshawari caps, to blend into the crowd even more.
 एक पल | face,landi_kotal_bazaar | For a moment, put yourself in their place.
 नौ घंटे | face,clock | Awake for nine hours, in wet clothes, holding their breath at every checkpost, / and now freedom is in sight.
 ऐसे वक़्त | face,hands | At such a moment, a person makes the biggest mistake in haste.
@@ -214,107 +214,107 @@
 कमेंट में | landi_kotal_bazaar,face | Tell us in the comments.
 अब सिर्फ़ | closed_station,map_old | Now only the last stretch remained.
 पर यहीं | closed_station,map_old | But right here their map betrayed them.
-उसमें लंडी | closed_station | It showed Landi Khana as the last stop, / but that British-era railway station had been closed since 1932.
-एक चाय | landi_kotal_bazaar | Near a tea shop they were bargaining with taxi drivers, / and kept repeating the name Landi Khana.
-तहसीलदार के | T_INTERROG | A clerk of the tehsildar heard this and was startled.
-उसने साफ़ | T_INTERROG | He said plainly that there was no place called Landi Khana here at all.
-क्लर्क का | T_INTERROG | The clerk's suspicion was now firm.
-उसने तीनों | hands | He searched all three.
-झोलों में | hands | In the bags was the same parachute silk, stained with blood.
-उनके क़ैदी | id_cards | Their prisoner ID cards were found too, / but printed in English, which no one there could read.
-उन्हें तहसीलदार | face | They were produced before the tehsildar, Shah Tehan.
-तहसीलदार ने | clock | The tehsildar questioned them for about an hour, then ordered them locked in a cell.
-तब पारुलकर | face | Then Parulkar played his last card.
-उन्होंने तहसीलदार को | T_INTERROG | He told the tehsildar they were staff of the Pakistan Air Force's Lahore station, / out on a ten-day holiday.
-उन्होंने उर्दू | T_INTERROG | He argued in Urdu, scolded him that locking up air force men was wrong, / and threatened that he could lose his job.
-फिर माँग | T_INTERROG | Then he demanded a call to the air chief's ADC.
-हैरानी की | T_INTERROG | Surprisingly, the tehsildar actually put the call through.
-फ़ोन की | face | On the other end was Usman Hamid, once commandant of this very camp, / now on the air chief's staff.
-पारुलकर की | face | He was startled to hear Parulkar's voice.
-उन्हें समझते | face | It did not take him long to understand what had happened.
-उसी एक | T_INTERROG | That single call tore away their false identity, / and the tehsildar realised these were no ordinary travellers, but Pakistan's escaped prisoners.
-उस्मान हामिद | face | Usman Hamid gave clear instructions that they must not be beaten.
-जब तीनों | T_INTERROG | When the three gave their real names, the tehsildar's anger was something to see.
-अगले दिन | wide | Next day, a small item appeared in a Pakistani newspaper / saying three Indian pilots had been recaptured near Nowshera.
+उसमें लंडी | closed_station,old_map_x | It showed Landi Khana as the last stop, / but that British-era railway station had been closed since 1932.
+एक चाय | taxi_bargain,landi_kotal_bazaar | Near a tea shop they were bargaining with taxi drivers, / and kept repeating the name Landi Khana.
+तहसीलदार के | clerk_ledger,taxi_bargain | A clerk of the tehsildar heard this and was startled.
+उसने साफ़ | clerk_ledger,taxi_bargain | He said plainly that there was no place called Landi Khana here at all.
+क्लर्क का | clerk_ledger,search_bags | The clerk's suspicion was now firm.
+उसने तीनों | search_bags,hands | He searched all three.
+झोलों में | search_bags,hands | In the bags was the same parachute silk, stained with blood.
+उनके क़ैदी | search_bags,id_cards | Their prisoner ID cards were found too, / but printed in English, which no one there could read.
+उन्हें तहसीलदार | tehsil_office,face | They were produced before the tehsildar, Shah Tehan.
+तहसीलदार ने | tehsil_office,clock | The tehsildar questioned them for about an hour, then ordered them locked in a cell.
+तब पारुलकर | argue_scene,face | Then Parulkar played his last card.
+उन्होंने तहसीलदार को | argue_scene,tehsil_office | He told the tehsildar they were staff of the Pakistan Air Force's Lahore station, / out on a ten-day holiday.
+उन्होंने उर्दू | argue_scene,tehsil_office | He argued in Urdu, scolded him that locking up air force men was wrong, / and threatened that he could lose his job.
+फिर माँग | phone_call,argue_scene | Then he demanded a call to the air chief's ADC.
+हैरानी की | phone_call,tehsil_office | Surprisingly, the tehsildar actually put the call through.
+फ़ोन की | phone_call,face | On the other end was Usman Hamid, once commandant of this very camp, / now on the air chief's staff.
+पारुलकर की | phone_call,face | He was startled to hear Parulkar's voice.
+उन्हें समझते | phone_call,face | It did not take him long to understand what had happened.
+उसी एक | phone_call,argue_scene | That single call tore away their false identity, / and the tehsildar realised these were no ordinary travellers, but Pakistan's escaped prisoners.
+उस्मान हामिद | phone_call,face | Usman Hamid gave clear instructions that they must not be beaten.
+जब तीनों | tehsil_office,argue_scene | When the three gave their real names, the tehsildar's anger was something to see.
+अगले दिन | news_item,wide | Next day, a small item appeared in a Pakistani newspaper / saying three Indian pilots had been recaptured near Nowshera.
 असलियत यह | khyber_gate,torkham_border | In truth, they had reached almost the doorstep of the Khyber Pass, / and were caught only by chance.
-पर तभी | face | But then the Political Agent, Mr Burki, arrived.
-उन्होंने तीनों | hands | He had their handcuffs removed, gave them tea, / and treated them like guest officers.
-खाना भी | hands | They were fed as well.
-शाम क़रीब | night_road | Around four in the evening, Air Force police took them back to Peshawar.
-सुबह जो | wide | The road they had covered that morning in hope of freedom, / they now travelled back in a vehicle, as prisoners.
-उधर रावलपिंडी | rawalpindi_hq | Meanwhile in the Rawalpindi camp, the morning silence was slowly breaking.
+पर तभी | burki_tea,face | But then the Political Agent, Mr Burki, arrived.
+उन्होंने तीनों | burki_tea,hands | He had their handcuffs removed, gave them tea, / and treated them like guest officers.
+खाना भी | burki_tea,hands | They were fed as well.
+शाम क़रीब | police_car,night_road | Around four in the evening, Air Force police took them back to Peshawar.
+सुबह जो | police_car,wide | The road they had covered that morning in hope of freedom, / they now travelled back in a vehicle, as prisoners.
+उधर रावलपिंडी | rawalpindi_hq,morning_cell_open | Meanwhile in the Rawalpindi camp, the morning silence was slowly breaking.
 क़रीब चार | chati_alone,cell | Around four, Chati had told Jaffa that all three were gone.
 जाफ़ा ने | chati_alone,guard_distract | Jaffa said: stay put in your cell, so it takes longer to be noticed.
-क़रीब ग्यारह | cell | Around eleven, a call came from the air chief's office and the guards opened the cell.
-बिस्तरों में तकिए | dummies_bed | In the beds they found dummies of pillows and clothes.
+क़रीब ग्यारह | morning_cell_open,cell | Around eleven, a call came from the air chief's office and the guards opened the cell.
+बिस्तरों में तकिए | morning_cell_open,dummies_bed | In the beds they found dummies of pillows and clothes.
 चाटी के साथ | chati_alone,face | Chati was not beaten, but he had given his three friends over ten hours.
-पेशावर की | cell | In Peshawar jail the three were kept without a fan, and the August heat was deadly.
-पारुलकर ने भूख | face | Parulkar went on a hunger strike, and only then were table fans fitted.
-फिर तीनों | interrog | Then the three were brought to Rawalpindi, / where Squadron Leader Wahid-ud-Din ordered a court martial.
-सज़ा थी | T_CELL | The sentence was thirty days of solitary, with no books, no paper, no pencil.
-उसके बाद | wide | After that they were sent in handcuffs and fetters by train to the camp at Lyallpur.
-तन्हाई ख़त्म हुई, तो क़रीब | courtyard_walk | When the solitary ended, about five hundred Indian prisoners celebrated Janmashtami together.
-अब अगर | clock | Now, if we wind the whole clock back, the picture looks like this.
-रात साढ़े | hole | Half past midnight: leaving the camp.
-ढाई बजे | bus | Half past two: the bus.
-सुबह छह | peshawar_dawn | Six in the morning: Peshawar.
-साढ़े नौ | landi_kotal_bazaar | Half past nine: Landi Kotal.
-और फिर | closed_station | And then, within minutes, it was all over.
-नौ घंटे, | closed_station | Nine hours, hundreds of miles of confusion, many checkposts, / and then one small question that spoiled the whole game.
-इस पूरी | huddle | In this whole plan everyone had a part, and that was its greatest strength.
-जाफ़ा ने पहरेदारों | guard_distract | Jaffa handled the guards and gave the final go-ahead.
-कामत ने | compass_build | Kamat made the compass and the bags.
-कुरुविला ने | guard_distract | Kuruvila took on distracting the guards at midnight.
-चाटी ने | chati_alone | Chati stayed behind and held the whole camp together.
+पेशावर की | fan_jail,cell | In Peshawar jail the three were kept without a fan, and the August heat was deadly.
+पारुलकर ने भूख | fan_jail,face | Parulkar went on a hunger strike, and only then were table fans fitted.
+फिर तीनों | court_martial,interrog | Then the three were brought to Rawalpindi, / where Squadron Leader Wahid-ud-Din ordered a court martial.
+सज़ा थी | solitary,court_martial | The sentence was thirty days of solitary, with no books, no paper, no pencil.
+उसके बाद | train_chains,wide | After that they were sent in handcuffs and fetters by train to the camp at Lyallpur.
+तन्हाई ख़त्म हुई, तो क़रीब | janmashtami,courtyard_walk | When the solitary ended, about five hundred Indian prisoners celebrated Janmashtami together.
+अब अगर | timeline_clock,clock | Now, if we wind the whole clock back, the picture looks like this.
+रात साढ़े | timeline_clock,hole | Half past midnight: leaving the camp.
+ढाई बजे | timeline_clock,bus | Half past two: the bus.
+सुबह छह | timeline_clock,peshawar_dawn | Six in the morning: Peshawar.
+साढ़े नौ | timeline_clock,landi_kotal_bazaar | Half past nine: Landi Kotal.
+और फिर | timeline_clock,closed_station | And then, within minutes, it was all over.
+नौ घंटे, | timeline_clock,closed_station | Nine hours, hundreds of miles of confusion, many checkposts, / and then one small question that spoiled the whole game.
+इस पूरी | team_roles,huddle | In this whole plan everyone had a part, and that was its greatest strength.
+जाफ़ा ने पहरेदारों | team_roles,guard_distract | Jaffa handled the guards and gave the final go-ahead.
+कामत ने | compass_build,team_roles | Kamat made the compass and the bags.
+कुरुविला ने | guard_distract,team_roles | Kuruvila took on distracting the guards at midnight.
+चाटी ने | chati_alone,team_roles | Chati stayed behind and held the whole camp together.
 और तीनों | huddle,triptych | And the three who fled put their lives on the line.
-एक अकेले | triptych | This was not a job for one man alone.
-यह एक | triptych | It was the story of a whole team.
-तीस दिन | cell | Think about what thirty days of solitary means.
-न कोई | cell | No book, no paper, no pencil, no one to talk to.
-जिस आदमी | hands | For a man who had dug through a wall with months of effort, / sitting idle between four walls was perhaps the greatest punishment.
-तन्हाई ख़त्म हुई, तो वे | courtyard_walk | When the solitary ended, they returned to the other prisoners.
-यह कहानी | closed_station | This story brings us to a question.
-आख़िर ये | closed_station | Why, after all, were the three caught?
-जवाब है | map_old | The answer: a map.
-एक ऐसा | closed_station | A map that was old, and showed a station that had closed forty years earlier.
-उनके पास | travel_book | They had no local guide, no fresh information, just a sketch from a book.
+एक अकेले | team_roles,triptych | This was not a job for one man alone.
+यह एक | team_roles,triptych | It was the story of a whole team.
+तीस दिन | solitary,cell | Think about what thirty days of solitary means.
+न कोई | solitary,cell | No book, no paper, no pencil, no one to talk to.
+जिस आदमी | solitary,hands | For a man who had dug through a wall with months of effort, / sitting idle between four walls was perhaps the greatest punishment.
+तन्हाई ख़त्म हुई, तो वे | courtyard_walk,solitary | When the solitary ended, they returned to the other prisoners.
+यह कहानी | old_map_x,closed_station | This story brings us to a question.
+आख़िर ये | old_map_x,closed_station | Why, after all, were the three caught?
+जवाब है | old_map_x,map_old | The answer: a map.
+एक ऐसा | closed_station,old_map_x | A map that was old, and showed a station that had closed forty years earlier.
+उनके पास | travel_book,old_map_x | They had no local guide, no fresh information, just a sketch from a book.
 तैयारी में | compass_build,id_cards | They had prepared for everything, from the compass to clothes to false identities, / but one small piece of information, one wrong name, ended nine hours of freedom.
 और फिर | photos,triptych | And yet, their effort was not wasted.
-और भारत | triptych | And when the story later came out in India, it became clear this was no ordinary escape attempt.
-यह एक ऐसी | triptych | It was a plan in which every pilot had a part: / Parulkar's spirit, Grewal's sense, Harish's stubbornness, / Jaffa's experience, Kamat's craftsmanship, and Chati's sacrifice.
+और भारत | team_roles,triptych | And when the story later came out in India, it became clear this was no ordinary escape attempt.
+यह एक ऐसी | team_roles,triptych | It was a plan in which every pilot had a part: / Parulkar's spirit, Grewal's sense, Harish's stubbornness, / Jaffa's experience, Kamat's craftsmanship, and Chati's sacrifice.
 तीन महीने | calendar_wait,cell | Those three months were not easy.
-भागने की कोशिश | calendar_wait | After the escape attempt, surveillance tightened, / and every day the same question haunted them: will we ever get home?
+भागने की कोशिश | solitary,calendar_wait | After the escape attempt, surveillance tightened, / and every day the same question haunted them: will we ever get home?
 पर पाकिस्तान | radio_news,simla_doc | But talks between Pakistan and India were now slowly moving ahead, / and hope of the prisoners' return began to stir again.
 कुल मिलाकर | calendar_wait,clock | In all, nearly a year had passed from capture to going home.
 इस एक | calendar_wait,cell | In that year some pilots went home early from illness, some gave up hope, / and some began the impossible task of digging through a wall.
 फिर आया | DATE=1 DEC 1972>radio_news,simla_doc | Then came the day everyone had been waiting for.
 जुल्फ़िक़ार अली | radio_news,simla_doc | Zulfikar Ali Bhutto announced the return of the Indian prisoners.
-1 दिसंबर | feet | On 1 December 1972, about three and a half months later, / the three pilots reached Wagah by train with their comrades.
-वहाँ से | feet | From there they had to cross the border on foot.
-एक-एक क़दम | feet | One step at a time, towards the soil of India.
-उस पार | T_CROWD | On the other side in Amritsar, buses were waiting, / and a crowd stood to welcome them like heroes.
-वहाँ से दिल्ली | T_AIR | From there a flight to Delhi, and finally, home.
-आज इस | photos | Today this story has been made into a film and books have been written.
-पर जिन | face | But for those who lived it, it was no story on a screen.
+1 दिसंबर | wagah_gate,feet | On 1 December 1972, about three and a half months later, / the three pilots reached Wagah by train with their comrades.
+वहाँ से | wagah_gate,feet | From there they had to cross the border on foot.
+एक-एक क़दम | wagah_gate,feet | One step at a time, towards the soil of India.
+उस पार | amritsar_crowd,wagah_gate | On the other side in Amritsar, buses were waiting, / and a crowd stood to welcome them like heroes.
+वहाँ से दिल्ली | plane_home,amritsar_crowd | From there a flight to Delhi, and finally, home.
+आज इस | film_book,photos | Today this story has been made into a film and books have been written.
+पर जिन | face,film_book | But for those who lived it, it was no story on a screen.
 यह एक ऐसी रात | camp_night,storm | It was a night they never forgot all their lives.
 इन तीनों की | face,triptych | How did their lives go on?
-दिलीप पारुलकर बाद | photos | Dilip Parulkar later retired as a Group Captain and became a builder in Pune.
-एम.एस. ग्रेवाल | photos | M. S. Grewal retired as a Wing Commander and took up farming in the Terai.
-हरीश सिंहजी बेंगलुरु | photos | Harish Sinhji settled in Bengaluru, and passed away in 1999 from organ failure.
-2013 में | T_PHOTO | In 2013, Canadian journalist Faith Johnston wrote a book on the whole story, / Four Miles to Freedom, meaning just four miles from freedom.
-यह नाम | torkham_border | The title points to the distance that remained / between these three and the Afghan border.
-और एक | face | And according to one report, the three never received any gallantry medal for this escape.
-अनमास्क्ड पर | face | At Unmasked we tell such stories because history books often record the numbers of victory and defeat, / and forget the faces who staked their lives behind those numbers.
+दिलीप पारुलकर बाद | bio_builder,photos | Dilip Parulkar later retired as a Group Captain and became a builder in Pune.
+एम.एस. ग्रेवाल | bio_farm,photos | M. S. Grewal retired as a Wing Commander and took up farming in the Terai.
+हरीश सिंहजी बेंगलुरु | bio_city,photos | Harish Sinhji settled in Bengaluru, and passed away in 1999 from organ failure.
+2013 में | film_book,four_miles | In 2013, Canadian journalist Faith Johnston wrote a book on the whole story, / Four Miles to Freedom, meaning just four miles from freedom.
+यह नाम | four_miles,torkham_border | The title points to the distance that remained / between these three and the Afghan border.
+और एक | medal_empty,face | And according to one report, the three never received any gallantry medal for this escape.
+अनमास्क्ड पर | unmasked_end,face | At Unmasked we tell such stories because history books often record the numbers of victory and defeat, / and forget the faces who staked their lives behind those numbers.
 ये तीनों पायलट | triptych,face | These three pilots could not change the outcome of a war.
 पर उन्होंने साबित | hole,huddle | But they proved that even in captivity a person does not give up, / and even the hardest wall can have a way through.
-इस कहानी का | T_WAR | There is another side to this story that still stings today.
-1971 की जंग | T_WAR | After the 1971 war, the Indian government listed 54 soldiers as missing, / believed to have remained in Pakistani jails.
-उन तीन | face | Those three pilots finally got the chance to come home.
-पर उन सैनिकों | T_CROWD | But the families of those soldiers still wait for an answer today.
-यह सवाल | T_WAR | That question is bigger than the story, and it stands where it is.
+इस कहानी का | missing_54,family_waiting | There is another side to this story that still stings today.
+1971 की जंग | missing_54,family_waiting | After the 1971 war, the Indian government listed 54 soldiers as missing, / believed to have remained in Pakistani jails.
+उन तीन | face,wagah_gate | Those three pilots finally got the chance to come home.
+पर उन सैनिकों | family_waiting,missing_54 | But the families of those soldiers still wait for an answer today.
+यह सवाल | missing_54,family_waiting | That question is bigger than the story, and it stands where it is.
 तो यह थी | huddle,hole | So that was the whole story of that night in Rawalpindi: / a wall, three pilots, a map and a mistake that history still looks at with wonder.
-वे अफ़ग़ानिस्तान की | torkham_border | They stopped just a few miles short of the Afghan border.
-एक पुराने | closed_station | One wrong place on an old map turned nine hours of freedom back into prison bars.
-अगर उनके | closed_station | Had the name Landi Khana not been on their map, perhaps the story would have been different.
-पर इतिहास | face | But history remembers not only those who reached the destination, / it also remembers those who took the first step when every door was shut.
-ऐसी ही | face | For more such untold stories, subscribe to Unmasked, like the video, / and tell us in the comments which case we should open next.
+वे अफ़ग़ानिस्तान की | torkham_border,four_miles | They stopped just a few miles short of the Afghan border.
+एक पुराने | old_map_x,closed_station | One wrong place on an old map turned nine hours of freedom back into prison bars.
+अगर उनके | old_map_x,closed_station | Had the name Landi Khana not been on their map, perhaps the story would have been different.
+पर इतिहास | medal_empty,face | But history remembers not only those who reached the destination, / it also remembers those who took the first step when every door was shut.
+ऐसी ही | unmasked_end,face | For more such untold stories, subscribe to Unmasked, like the video, / and tell us in the comments which case we should open next.
