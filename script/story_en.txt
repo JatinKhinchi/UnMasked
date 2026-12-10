@@ -99,70 +99,70 @@
 ग्रेवाल ने | face,huddle | Grewal too hesitated at first, and asked why the hurry.
 पर पारुलकर | face,hands | But for Parulkar the thought had been in his mind since the day after his capture.
 वे धीरे-धीरे | huddle,face | Slowly he kept persuading Grewal, and in the end Grewal joined him.
-पहली योजना | map_old | The first plan was a long journey.
-पश्चिम की | mountain | Head west, then walk about a hundred kilometres into the northern hills, / cross the Jhelum, and reach the Indian border between Uri and Poonch.
-जल्द ही | mountain | They soon realised it was as impossible in reality as it looked easy on paper.
-इसे छोड़ | T_MAP | It was dropped.
-दूसरे विचार | T_PLAN | Other ideas came too.
-पारुलकर के | T_PLAN | Parulkar once thought of seizing Corporal Mehfooz Khan on the pretext of going to the toilet.
-पर उन्हें | T_PLAN | But he felt Pakistan would first shoot that poor corporal, / and then punish Parulkar.
-इसलिए यह | cell | So that plan was dropped too.
-खिड़की से | hole | Escaping through a window was considered as well, but in the end the wall was chosen.
+पहली योजना | route_map1,map_old | The first plan was a long journey.
+पश्चिम की | route_map1,mountain | Head west, then walk about a hundred kilometres into the northern hills, / cross the Jhelum, and reach the Indian border between Uri and Poonch.
+जल्द ही | route_map1,mountain | They soon realised it was as impossible in reality as it looked easy on paper.
+इसे छोड़ | crossed_plans,route_map1 | It was dropped.
+दूसरे विचार | crossed_plans,guard_distract | Other ideas came too.
+पारुलकर के | guard_distract,crossed_plans | Parulkar once thought of seizing Corporal Mehfooz Khan on the pretext of going to the toilet.
+पर उन्हें | crossed_plans,guard_distract | But he felt Pakistan would first shoot that poor corporal, / and then punish Parulkar.
+इसलिए यह | crossed_plans,cell | So that plan was dropped too.
+खिड़की से | crossed_plans,hole | Escaping through a window was considered as well, but in the end the wall was chosen.
 अप्रैल में | DATE=APRIL 1972>face,triptych | In April, Harish Sinhji came himself and said he wanted to come along.
 उन्होंने बहुत | face,hands | He insisted strongly.
 ग्रेवाल को | puddle,face | Grewal was worried, because Harish could not swim, / and a river on the way could be trouble.
 पर आख़िरकार | huddle,triptych | But in the end Squadron Leader Jaffa gave the green light.
-जाफ़ा और | camp_track | Jaffa and Parulkar would handle the guards.
-वी.एस. चाटी | cell | V. S. Chati also moved into their cell, supposedly because of the cold.
-असल में | T_CELL | In truth his job was to stay behind, stand guard, and keep the camp looking normal.
-और ख़ुद | face | And Chati himself knew this was the most exhausting job of all.
+जाफ़ा और | camp_track,guard_distract | Jaffa and Parulkar would handle the guards.
+वी.एस. चाटी | chati_alone,cell | V. S. Chati also moved into their cell, supposedly because of the cold.
+असल में | chati_alone,guard_distract | In truth his job was to stay behind, stand guard, and keep the camp looking normal.
+और ख़ुद | chati_alone,face | And Chati himself knew this was the most exhausting job of all.
 यहाँ एक | map_old,wide | One thing is worth noticing here.
 भारत की | dots_map,two_front | Heading straight for India meant crossing the war zone, / where armies still stood face to face.
-इसलिए पारुलकर | mountain | So Parulkar and his friends chose the opposite route, north-west, towards Afghanistan.
+इसलिए पारुलकर | route_map1,mountain | So Parulkar and his friends chose the opposite route, north-west, towards Afghanistan.
 यह फ़ैसला | mountain,map_old | The decision seems strange but was wise, / because no Pakistani guard could imagine Indian prisoners fleeing away from India.
-अगस्त की | DATE=AUG 1972>map_old | In early August the picture changed.
-हरीश को | map_old | Harish found a sketch map in a travel book.
-उसमें पेशावर | mountain | It showed only a few dozen miles between Peshawar and the Afghan border, / and no river in between.
-नदी नहीं | puddle | No river meant no worry about Harish's swimming.
-योजना पूरी | T_MAP | The plan changed completely.
-अब रास्ता | wide | Now the route was: bus to Peshawar, then along the railway line towards Jamrud, / and onward to Landi Khana, the goal being Torkham, where the Afghan border lay.
-उसी नक़्शे | T_MAP | On that same map, Landi Khana was marked as the last stop.
-अब तैयारियों | hands | Now it was time to prepare, and they made everything by hand.
-स्क्वाड्रन लीडर कामत | compass | Squadron Leader Kamat made a compass from transistor battery wires, polythene and a magnetised needle.
-पैराशूट के | hands | Bags were stitched from parachute silk.
-पानी रखने | T_PLAN | A G-suit pouch for water was hidden inside a pillowcase.
-रेड क्रॉस | redcross_visit | Dry fruit and condensed milk from Red Cross parcels were saved up.
-पारुलकर ने | rupees | Parulkar saved as much as he could from his fifty-seven rupees a month.
-कुछ पैसे | rupees | Some money also went on dry fruit, chocolate and apricots.
-कपड़ों का | hands | Clothes were arranged too.
-घर से | hands | With a parcel from home and a local tailor's help, something like Pathani dress was made.
-पारुलकर के | triptych | A green kurta-pyjama for Parulkar, a light brown shirt and blue woollen trousers for Grewal, / and a green-blue shirt and brown trousers for Harish.
-पैरों में | feet | Canvas shoes on their feet.
-हर किसी | photos | Everyone also had his prisoner ID card.
-और हर | face | And each had a false identity too: / staff of the Pakistan Air Force's Lahore station, out on holiday.
-अब सबसे | knife | Now the hardest part: the wall.
-कोठरी नंबर | hole | The southern wall of cell number four was about eighteen inches thick.
-ईंटें पुरानी | fork | The bricks were old, and the mortar between them weak.
-जुलाई के | DATE=JULY 1972>clock | From mid-July, every night from ten until two, the work went on.
-एक मेज़ | knife,fork | A table knife, barber's scissors, forks, a screwdriver and a sharp piece of iron.
-एक पायलट | hands | One pilot scraped while the others sat on watch.
-एक बार | hands | Grewal would dig for half an hour, then Parulkar for an hour, so their hands wouldn't tire.
-कभी-कभी काम | clock | Sometimes the work stretched until half past midnight or one.
-खुदाई का | hands | The biggest question was where the rubble would go.
-इसका जवाब | hands | The answer turned out to be simple.
-धूल और | redcross_visit | Dust and mortar were packed into Red Cross boxes and gift cartons, / and kept in plain sight during the day.
-सुराख़ के | cell | A bed covered with blankets was slid in front of the hole, / so anyone looking would see just a bed.
-शुरू में | DATE=27 JUL 1972>hole | Two attempts failed at first, but on 27 July 1972 the last brick came out.
-सीमेंट की | hole | The last layer of cement was broken with a cricket bat, / and the plaster cracked like a biscuit.
+अगस्त की | DATE=AUG 1972>travel_book,map_old | In early August the picture changed.
+हरीश को | travel_book,map_old | Harish found a sketch map in a travel book.
+उसमें पेशावर | travel_book,mountain | It showed only a few dozen miles between Peshawar and the Afghan border, / and no river in between.
+नदी नहीं | travel_book,puddle | No river meant no worry about Harish's swimming.
+योजना पूरी | route_map1,travel_book | The plan changed completely.
+अब रास्ता | route_map1,wide | Now the route was: bus to Peshawar, then along the railway line towards Jamrud, / and onward to Landi Khana, the goal being Torkham, where the Afghan border lay.
+उसी नक़्शे | travel_book | On that same map, Landi Khana was marked as the last stop.
+अब तैयारियों | hands,compass_build | Now it was time to prepare, and they made everything by hand.
+स्क्वाड्रन लीडर कामत | compass_build,compass | Squadron Leader Kamat made a compass from transistor battery wires, polythene and a magnetised needle.
+पैराशूट के | silk_bags,hands | Bags were stitched from parachute silk.
+पानी रखने | silk_bags,hoard | A G-suit pouch for water was hidden inside a pillowcase.
+रेड क्रॉस | hoard,redcross_visit | Dry fruit and condensed milk from Red Cross parcels were saved up.
+पारुलकर ने | rupees,hoard | Parulkar saved as much as he could from his fifty-seven rupees a month.
+कुछ पैसे | hoard,rupees | Some money also went on dry fruit, chocolate and apricots.
+कपड़ों का | clothes_hang,hands | Clothes were arranged too.
+घर से | clothes_hang,hands | With a parcel from home and a local tailor's help, something like Pathani dress was made.
+पारुलकर के | clothes_hang,triptych | A green kurta-pyjama for Parulkar, a light brown shirt and blue woollen trousers for Grewal, / and a green-blue shirt and brown trousers for Harish.
+पैरों में | feet,clothes_hang | Canvas shoes on their feet.
+हर किसी | id_cards,photos | Everyone also had his prisoner ID card.
+और हर | id_cards,face | And each had a false identity too: / staff of the Pakistan Air Force's Lahore station, out on holiday.
+अब सबसे | wall_cutaway,knife | Now the hardest part: the wall.
+कोठरी नंबर | wall_cutaway,hole | The southern wall of cell number four was about eighteen inches thick.
+ईंटें पुरानी | wall_cutaway,fork | The bricks were old, and the mortar between them weak.
+जुलाई के | DATE=JULY 1972>wall_cutaway,clock | From mid-July, every night from ten until two, the work went on.
+एक मेज़ | knife,fork,wall_cutaway | A table knife, barber's scissors, forks, a screwdriver and a sharp piece of iron.
+एक पायलट | wall_cutaway,hands | One pilot scraped while the others sat on watch.
+एक बार | hands,wall_cutaway | Grewal would dig for half an hour, then Parulkar for an hour, so their hands wouldn't tire.
+कभी-कभी काम | wall_cutaway,clock | Sometimes the work stretched until half past midnight or one.
+खुदाई का | debris_boxes,hands | The biggest question was where the rubble would go.
+इसका जवाब | debris_boxes,hands | The answer turned out to be simple.
+धूल और | debris_boxes,redcross_visit | Dust and mortar were packed into Red Cross boxes and gift cartons, / and kept in plain sight during the day.
+सुराख़ के | bed_cover,cell | A bed covered with blankets was slid in front of the hole, / so anyone looking would see just a bed.
+शुरू में | DATE=27 JUL 1972>cricket_bat,hole | Two attempts failed at first, but on 27 July 1972 the last brick came out.
+सीमेंट की | cricket_bat,hole | The last layer of cement was broken with a cricket bat, / and the plaster cracked like a biscuit.
 रास्ता तैयार | hole,crawl | The way was ready.
-भागने की | face | One thing about escaping is important to know.
-जंग के | face | Under the Geneva Convention, a prisoner of war trying to escape is not committing a crime, / and if caught can only face disciplinary punishment.
-इसीलिए कई | calendar_wait | That is why in many countries escaping is considered the duty of a captured soldier.
-पर यह | map_old | But it is also true that getting home from inside enemy country was never easy.
+भागने की | geneva_doc,face | One thing about escaping is important to know.
+जंग के | geneva_doc,face | Under the Geneva Convention, a prisoner of war trying to escape is not committing a crime, / and if caught can only face disciplinary punishment.
+इसीलिए कई | geneva_doc,calendar_wait | That is why in many countries escaping is considered the duty of a captured soldier.
+पर यह | geneva_doc,map_old | But it is also true that getting home from inside enemy country was never easy.
 पारुलकर 28 | DATE=28 JULY 1972>calendar_wait,face | Parulkar wanted to leave on 28 July itself.
 पर उसी | radio_news,face | But rumours of being sent back to India were strong then, / and Grewal asked to wait a few more days.
-फिर अगस्त | calendar_wait | Then in early August Grewal came down with a fever, and the plan was delayed again.
-इन दो | calendar_wait | In those two weeks, hiding the hole every night and making the camp look normal every day / was a different kind of exhaustion.
+फिर अगस्त | fever_bed,calendar_wait | Then in early August Grewal came down with a fever, and the plan was delayed again.
+इन दो | fever_bed,calendar_wait | In those two weeks, hiding the hole every night and making the camp look normal every day / was a different kind of exhaustion.
 आख़िर ग्रेवाल | face,huddle | Finally, one night Grewal said they had waited long enough.
 और तारीख़ | DATE=12 AUG 1972>clock,storm | And the date was fixed: 12 August, a Saturday.
 उस दिन | camp_night,rawalpindi_hq | That day the commandant was away in Murree.
@@ -170,12 +170,12 @@
 अगले दिन | camp_night,camp_track | The next day was Pakistan's Independence Day, and the whole camp was slack.
 शाम को | storm,skyline | In the evening, clouds gathered in the sky.
 जाफ़ा ने | storm,citylights | Jaffa saw the lightning and signalled: leave around midnight, / or even earlier if needed.
-बिस्तरों में | cell | Dummies made of pillows and clothes were laid in the beds, / so that from inside all three would appear to be asleep.
-के.सी. कुरुविला | T_CELL | K. C. Kuruvila was to draw the guards' attention away at midnight on the pretext of going to the toilet.
-और वी.एस. | face | And V. S. Chati had to stay behind.
-यह चाटी | face | It was Chati's decision, and perhaps the hardest one.
-उनके हिस्से | cell | Freedom was not his share, but a responsibility was: / to make the camp believe, for as long as possible, that everything was as before.
-तीन दोस्त | T_CELL | Three friends had gone, and he was left alone in that cell.
+बिस्तरों में | dummies_bed,cell | Dummies made of pillows and clothes were laid in the beds, / so that from inside all three would appear to be asleep.
+के.सी. कुरुविला | guard_distract,dummies_bed | K. C. Kuruvila was to draw the guards' attention away at midnight on the pretext of going to the toilet.
+और वी.एस. | chati_alone,face | And V. S. Chati had to stay behind.
+यह चाटी | chati_alone,face | It was Chati's decision, and perhaps the hardest one.
+उनके हिस्से | chati_alone,cell | Freedom was not his share, but a responsibility was: / to make the camp believe, for as long as possible, that everything was as before.
+तीन दोस्त | chati_alone,dummies_bed | Three friends had gone, and he was left alone in that cell.
 रात के क़रीब | hole,crawl | Around half past midnight, the three slipped out through the hole and a narrow lane.
 बारिश अब | puddle,storm | The rain was heavy now and the power was out.
 वे तूफ़ान | mall_road,night_road | Soaked in the storm, they reached Mall Road, and walked on to the main road.
@@ -221,7 +221,7 @@
 क्लर्क का | T_INTERROG | The clerk's suspicion was now firm.
 उसने तीनों | hands | He searched all three.
 झोलों में | hands | In the bags was the same parachute silk, stained with blood.
-उनके क़ैदी | T_INTERROG | Their prisoner ID cards were found too, / but printed in English, which no one there could read.
+उनके क़ैदी | id_cards | Their prisoner ID cards were found too, / but printed in English, which no one there could read.
 उन्हें तहसीलदार | face | They were produced before the tehsildar, Shah Tehan.
 तहसीलदार ने | clock | The tehsildar questioned them for about an hour, then ordered them locked in a cell.
 तब पारुलकर | face | Then Parulkar played his last card.
@@ -243,11 +243,11 @@
 शाम क़रीब | night_road | Around four in the evening, Air Force police took them back to Peshawar.
 सुबह जो | wide | The road they had covered that morning in hope of freedom, / they now travelled back in a vehicle, as prisoners.
 उधर रावलपिंडी | rawalpindi_hq | Meanwhile in the Rawalpindi camp, the morning silence was slowly breaking.
-क़रीब चार | cell | Around four, Chati had told Jaffa that all three were gone.
-जाफ़ा ने | T_CELL | Jaffa said: stay put in your cell, so it takes longer to be noticed.
+क़रीब चार | chati_alone,cell | Around four, Chati had told Jaffa that all three were gone.
+जाफ़ा ने | chati_alone,guard_distract | Jaffa said: stay put in your cell, so it takes longer to be noticed.
 क़रीब ग्यारह | cell | Around eleven, a call came from the air chief's office and the guards opened the cell.
-बिस्तरों में तकिए | T_CELL | In the beds they found dummies of pillows and clothes.
-चाटी के साथ | face | Chati was not beaten, but he had given his three friends over ten hours.
+बिस्तरों में तकिए | dummies_bed | In the beds they found dummies of pillows and clothes.
+चाटी के साथ | chati_alone,face | Chati was not beaten, but he had given his three friends over ten hours.
 पेशावर की | cell | In Peshawar jail the three were kept without a fan, and the August heat was deadly.
 पारुलकर ने भूख | face | Parulkar went on a hunger strike, and only then were table fans fitted.
 फिर तीनों | interrog | Then the three were brought to Rawalpindi, / where Squadron Leader Wahid-ud-Din ordered a court martial.
@@ -262,10 +262,10 @@
 और फिर | closed_station | And then, within minutes, it was all over.
 नौ घंटे, | closed_station | Nine hours, hundreds of miles of confusion, many checkposts, / and then one small question that spoiled the whole game.
 इस पूरी | huddle | In this whole plan everyone had a part, and that was its greatest strength.
-जाफ़ा ने पहरेदारों | T_CAMP | Jaffa handled the guards and gave the final go-ahead.
-कामत ने | T_PLAN | Kamat made the compass and the bags.
-कुरुविला ने | T_CELL | Kuruvila took on distracting the guards at midnight.
-चाटी ने | T_CELL | Chati stayed behind and held the whole camp together.
+जाफ़ा ने पहरेदारों | guard_distract | Jaffa handled the guards and gave the final go-ahead.
+कामत ने | compass_build | Kamat made the compass and the bags.
+कुरुविला ने | guard_distract | Kuruvila took on distracting the guards at midnight.
+चाटी ने | chati_alone | Chati stayed behind and held the whole camp together.
 और तीनों | huddle,triptych | And the three who fled put their lives on the line.
 एक अकेले | triptych | This was not a job for one man alone.
 यह एक | triptych | It was the story of a whole team.
@@ -277,8 +277,8 @@
 आख़िर ये | closed_station | Why, after all, were the three caught?
 जवाब है | map_old | The answer: a map.
 एक ऐसा | closed_station | A map that was old, and showed a station that had closed forty years earlier.
-उनके पास | T_MAP | They had no local guide, no fresh information, just a sketch from a book.
-तैयारी में | T_PLAN | They had prepared for everything, from the compass to clothes to false identities, / but one small piece of information, one wrong name, ended nine hours of freedom.
+उनके पास | travel_book | They had no local guide, no fresh information, just a sketch from a book.
+तैयारी में | compass_build,id_cards | They had prepared for everything, from the compass to clothes to false identities, / but one small piece of information, one wrong name, ended nine hours of freedom.
 और फिर | photos,triptych | And yet, their effort was not wasted.
 और भारत | triptych | And when the story later came out in India, it became clear this was no ordinary escape attempt.
 यह एक ऐसी | triptych | It was a plan in which every pilot had a part: / Parulkar's spirit, Grewal's sense, Harish's stubbornness, / Jaffa's experience, Kamat's craftsmanship, and Chati's sacrifice.
