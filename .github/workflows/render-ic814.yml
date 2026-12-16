@@ -1,0 +1,99 @@
+name: render-ic814
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: 'Parallel machines'
+        default: '20'
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-freefont-ttf
+          pip install pillow numpy scipy
+      - name: timeline + ZERO-REPEAT GATE (fails the build if any scene repeats)
+        working-directory: ic814
+        run: |
+          python build_ic.py
+          python gate_ic.py
+      - id: m
+        working-directory: ic814
+        run: python3 plan_ic.py "${{ inputs.shards }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: timeline, path: ic814/timeline_ic.json, retention-days: 3 }
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: timeline, path: ic814 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-freefont-ttf
+          pip install pillow numpy scipy
+      - run: cd ic814 && python render_ic.py ${{ matrix.a }} ${{ matrix.b }} ../shard_${{ matrix.i }}.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: shard-${{ matrix.i }}, path: shard_${{ matrix.i }}.mp4, retention-days: 3 }
+  audio:
+    needs: plan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: timeline, path: ic814 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install numpy scipy
+      - run: |
+          cd ic814
+          ffmpeg -y -v error -i audio/p1.mp3 -i audio/p2.mp3 -i audio/p3.mp3 -filter_complex "[0:a][1:a][2:a]concat=n=3:v=0:a=1,aresample=32000,pan=mono|c0=c0[a]" -map "[a]" voice_full.wav
+          python audio_ic.py voice_full.wav ../final_audio.wav
+      - uses: actions/upload-artifact@v4
+        with: { name: audio-mix, path: final_audio.wav, retention-days: 3 }
+  merge:
+    needs: [render, audio]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install pillow numpy
+      - uses: actions/download-artifact@v4
+        with: { name: timeline, path: ic814 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'shard-*', merge-multiple: true, path: shards }
+      - uses: actions/download-artifact@v4
+        with: { name: audio-mix, path: . }
+      - name: join + mux (1920x1080, 30 fps, H.264 + AAC)
+        run: |
+          ls shards | sort | sed "s#^#file 'shards/#; s#\$#'#" > list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -i final_audio.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest IC814_Kandahar.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration -of default=nw=1 IC814_Kandahar.mp4
+      - name: post-render repeat check on the final video
+        working-directory: ic814
+        run: python verify_ic.py ../IC814_Kandahar.mp4
+      - name: publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          TAG="ic814-run${{ github.run_number }}"
+          gh release create "$TAG" IC814_Kandahar.mp4 --repo "${{ github.repository }}" --title "IC-814 ($TAG)" --notes "Rendered on parallel GitHub machines."
+          echo "https://github.com/${{ github.repository }}/releases/download/$TAG/IC814_Kandahar.mp4" >> "$GITHUB_STEP_SUMMARY"
