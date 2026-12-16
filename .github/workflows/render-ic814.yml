@@ -47,7 +47,10 @@ jobs:
           pip install pillow numpy scipy
       - run: cd ic814 && python render_ic.py ${{ matrix.a }} ${{ matrix.b }} ../shard_${{ matrix.i }}.mp4
       - uses: actions/upload-artifact@v4
-        with: { name: shard-${{ matrix.i }}, path: shard_${{ matrix.i }}.mp4, retention-days: 3 }
+        with:
+          name: shard-${{ matrix.i }}
+          path: shard_${{ matrix.i }}.mp4
+          retention-days: 3
   audio:
     needs: plan
     runs-on: ubuntu-latest
