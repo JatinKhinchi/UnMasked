@@ -68,7 +68,7 @@ def s092(): return S('indoor', L_paper(92, (206, 188, 150)), [sheet(620, 520, 52
 @sc('jet')
 def s093(): return S('night', L_sky('night', 93, 7), [plane(1300, 600, 0.75, vx=-100, flip=True, gear=False, d=0.85), gauge(400, 300, 130, 0.25, 0.03, 'FUEL', d=0.3, dur=5)], 'panl', 0.05, 180)
 @sc('radio')
-def s094(): return S('night', L_city('night', 94, True), [plane(1400, 420, 0.5, vx=-60, flip=True, nose_up=-0.05, d=0.8), card(['LAHORE  -  8 PM'], 960, 880, 80, col=(244, 226, 176))], 'push', 0.05)
+def s094(): return S('night', L_city('night', 94, True), [plane(1400, 420, 0.5, vx=-60, flip=True, nose_up=-0.05, d=0.8), card(['LAHORE  -  8 PM'], 960, 110, 80, col=(244, 226, 176))], 'push', 0.05)
 @sc('radio')
 def s095(): return S('night', L_airfield('night', 95, tower=True, floodlights=True), [ch(pak_atc, 960, 900, 'talk', scale=1.15, d=1.1), card(['REFUSED'], 960, 130, 100, col=(214, 60, 56))], 'push', 0.06)
 @sc('click')
