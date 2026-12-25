@@ -24,3 +24,4 @@ Status meaning: PASS = real functional test run and output inspected. PARTIAL = 
 Re-create: `cd studio/node && npm ci`; `python -m venv studio/.venv && pip install faster-whisper==1.2.1 auto-editor==31.13.0 mediapipe==1.5.0 yt-dlp numpy pillow opencv-python-headless`; `pip install bpy==5.3.1` in `.venv-blender`; vendor clones: `git clone --depth 1` of the repos above, then checkout the commit.
 
 | QC script studio/qc/qc_video.py | - | PASS | full 19-min IC-814 MP4: specs, 34617 frames, 0 decode errors, no frozen segments >4 s (run in background, takes several minutes) |
+| Manim Community | 0.22.1 (venv studio/.venv-manim) | PASS | Timeline clip rendered (854x480 low-quality test, 6 animations, frame inspected; labels overlapped in my test layout, so space labels in real use). Needs system libs: `apt-get install libpango1.0-dev libcairo2-dev pkg-config` and latex for MathTex. Use `-qh` for 1080p. |
