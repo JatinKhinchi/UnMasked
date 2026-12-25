@@ -11,7 +11,7 @@ Status meaning: PASS = real functional test run and output inspected. PARTIAL = 
 | deck.gl core+layers | 9.4.3 | PARTIAL | ArcLayer constructed in Node; no WebGL render test |
 | Blender Python (bpy) | 5.3.1 | PASS | procedural settlement growing over frames, 3 stills inspected (Cycles CPU) |
 | FFmpeg | 6.1.1 | PASS | used everywhere |
-| faster-whisper | 1.2.1 (ctranslate2 4.9.5) | see workflow `studio-tools-test` | model weights come from HuggingFace, blocked in this sandbox; test runs on a GitHub runner |
+| faster-whisper | 1.2.1 (ctranslate2 4.9.5) | PASS (runs) / PARTIAL (Hindi accuracy) | Ran on a GitHub runner (HuggingFace is blocked in the sandbox). 60 s of IC-814 VO, model `small`: 143 words, 14 of 20 sentences matched, 6 flagged UNMATCHED (numbers/dates, long words with wrong spans such as one word covering 0.44-5.28 s). Use `medium`/`large-v3` for production and always check flagged sentences by ear. Result files: studio/tests/whisper_result/ |
 | auto-editor | 31.13.0 | PASS | silence/loud chunk timeline on 60 s of VO |
 | MediaPipe | 1.5.0 | PARTIAL | import only; model files need a download |
 | yt-dlp | 2026.12.12 | PARTIAL | import/version only. Use only on media the user owns or is authorised to use. |
@@ -22,3 +22,5 @@ Status meaning: PASS = real functional test run and output inspected. PARTIAL = 
 | threejs-skills (CloudAI-X) | clone 9dd1234, MIT | reference | read before Three.js work |
 
 Re-create: `cd studio/node && npm ci`; `python -m venv studio/.venv && pip install faster-whisper==1.2.1 auto-editor==31.13.0 mediapipe==1.5.0 yt-dlp numpy pillow opencv-python-headless`; `pip install bpy==5.3.1` in `.venv-blender`; vendor clones: `git clone --depth 1` of the repos above, then checkout the commit.
+
+| QC script studio/qc/qc_video.py | - | PASS | full 19-min IC-814 MP4: specs, 34617 frames, 0 decode errors, no frozen segments >4 s (run in background, takes several minutes) |
