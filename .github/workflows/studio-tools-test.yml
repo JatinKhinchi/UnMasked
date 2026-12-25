@@ -2,7 +2,7 @@ name: studio-tools-test
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   whisper:
     runs-on: ubuntu-latest
@@ -26,5 +26,13 @@ jobs:
           w = json.load(open('out/words.json'))['words']; print(len(w), 'words; first 8:', [(x['w'], x['s']) for x in w[:8]])
           for s in json.load(open('out/sentences.json'))[:8]: print(s['id'], s['t0'], s['t1'], s['status'], s['text'][:40])
           PY
-      - uses: actions/upload-artifact@v4
-        with: { name: whisper-test, path: out, retention-days: 7 }
+      - name: commit results
+        run: |
+          mkdir -p studio/tests/whisper_result
+          cp out/words.json out/sentences.json out/shotplan.json studio/tests/whisper_result/
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add studio/tests/whisper_result
+          git commit -m "studio: whisper test results" || true
+          git pull --rebase origin main
+          git push origin HEAD:main
