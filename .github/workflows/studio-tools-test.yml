@@ -1,0 +1,30 @@
+name: studio-tools-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  whisper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install faster-whisper==1.2.1
+      - name: word-level alignment of the first 60 s of the IC-814 voiceover against its script
+        run: |
+          mkdir -p out
+          ffmpeg -y -v error -i ic814/audio/p1.mp3 -t 60 -ac 1 -ar 16000 out/vo60.wav
+          python studio/align/word_align.py transcribe out/vo60.wav out/words.json --lang hi --model small
+          head -n 12 ic814/script/script_hi.txt > out/script12.txt
+          python studio/align/word_align.py map out/words.json out/script12.txt out/sentences.json
+          python studio/align/word_align.py skeleton out/sentences.json out/shotplan.json
+          python - <<'PY'
+          import json
+          w = json.load(open('out/words.json'))['words']; print(len(w), 'words; first 8:', [(x['w'], x['s']) for x in w[:8]])
+          for s in json.load(open('out/sentences.json'))[:8]: print(s['id'], s['t0'], s['t1'], s['status'], s['text'][:40])
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: whisper-test, path: out, retention-days: 7 }

@@ -1,0 +1,6 @@
+node/node_modules/
+.venv/
+.venv-blender/
+vendor/
+tests/out/
+logs/
