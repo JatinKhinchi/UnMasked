@@ -4,3 +4,5 @@ node/node_modules/
 vendor/
 tests/out/
 logs/
+node/public/haldighati/
+haldighati/__pycache__/

@@ -1,0 +1,64 @@
+name: render-haldighati
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.* scikit-image==0.26.0
+      - run: python studio/haldighati/build_assets.py studio/node/public/haldighati
+      - name: render frame range
+        working-directory: studio/node
+        run: |
+          npm ci
+          npx remotion browser ensure
+          a=$(( ${{ matrix.shard }} * 30 ))
+          b=$(( a + 29 ))
+          npx remotion render src/index.ts Haldighati part_$(printf %02d ${{ matrix.shard }}).mp4 --frames=$a-$b --gl=swangle --concurrency=1 --crf=16 --muted --timeout=300000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: studio/node/part_*.mp4
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install numpy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          merge-multiple: true
+      - name: join, mix, check
+        run: |
+          for f in parts/part_*.mp4; do echo "file '$f'"; done > list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy video.mp4
+          python studio/haldighati/audio_hal.py audio.wav
+          ffmpeg -y -v error -i video.mp4 -i audio.wav -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart UnMasked_Haldighati.mp4
+          python studio/qc/qc_video.py UnMasked_Haldighati.mp4 --duration 20 --cuts 4,6.5,8,12,13.5,17 --out qc | tee qc.txt
+          python studio/qc/tile_check.py UnMasked_Haldighati.mp4 | tee -a qc.txt
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create haldighati-run${{ github.run_number }} UnMasked_Haldighati.mp4 qc.txt qc/contact.png --title "Haldighati 20s run ${{ github.run_number }}" --notes "Procedural 3D reconstruction, 1080p30"
