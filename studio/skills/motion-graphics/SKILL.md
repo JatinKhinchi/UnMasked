@@ -9,3 +9,4 @@ description: Remotion, Three.js, GSAP, d3-geo, deck.gl and Blender helpers for m
 - Blender: bpy in studio/.venv-blender; example studio/tests/blender_city_growth.py (Principled BSDF, Standard view transform).
 - Render flags: see AGENTS.md environment notes.
 - Manim (studio/.venv-manim, tested): timelines, diagrams, maths and explainers. Example studio/tests/manim_timeline.py. Render `manim -qh` for 1080p, then composite or concat with FFmpeg. Space labels so they do not overlap.
+- 3D people: studio/haldighati/ builds posed, clothed humans from the CC0 MakeHuman base mesh (no Blender needed), plus horses and elephants from signed-distance shapes; composition `Haldighati`, render with .github/workflows/render-haldighati.yml (20 shards, concurrency 1). `npm ci` needs --legacy-peer-deps (postprocessing vs three 0.188). Check overlay normals point outward.
