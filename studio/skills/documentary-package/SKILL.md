@@ -1,10 +1,10 @@
 ---
 name: documentary-package
-description: Owner gives topic, script and video. Use for any new UnMasked documentary.
+description: Owner gives topic, script and voiceover (VO). Use for any new UnMasked documentary.
 ---
 # Documentary package
 
-Update 2026-12-27: owner supplies three things: topic, script, video (ask what the video is for if unclear: voiceover or style reference). Use his script as written; do not write a new one unless asked. Research then checks its facts and reports doubts.
+Owner supplies three things: topic, script, VO. Use script and VO as given; do not rewrite or speed up. Time every scene from the VO (word timestamps). Research checks the script's facts; report doubts and script/VO mismatches before building.
 
 Default: Hindi-speaking audience, about 20-30 minutes unless the topic needs otherwise, 1920x1080, 30 fps, existing engine (Remotion, Three.js, FFmpeg, GitHub Actions).
 
