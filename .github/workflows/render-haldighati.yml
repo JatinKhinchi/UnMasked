@@ -24,7 +24,7 @@ jobs:
       - name: render frame range
         working-directory: studio/node
         run: |
-          npm ci
+          npm ci --legacy-peer-deps
           npx remotion browser ensure
           a=$(( ${{ matrix.shard }} * 30 ))
           b=$(( a + 29 ))
