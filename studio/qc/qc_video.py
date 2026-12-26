@@ -34,6 +34,11 @@ for i, c in enumerate(cuts):
         run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{max(0, c + off):.3f}', '-i', a.video, '-frames:v', '1', '-vf', 'scale=480:-1', f'{a.out}/cut{i:03d}_{k}.png'])
 n = 12; step = dur / (n + 1)
 for i in range(n): run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{step * (i + 1):.2f}', '-i', a.video, '-frames:v', '1', '-vf', 'scale=480:-1', f'{a.out}/samp{i:02d}.png'])
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-pattern_type', 'glob', '-i', f'{a.out}/samp*.png', '-filter_complex', 'tile=4x3', '-frames:v', '1', f'{a.out}/contact.png'])
+from PIL import Image  # PIL tiling: ffmpeg's glob+tile filter garbled some sheets
+sheet = Image.new('RGB', (480 * 4, 270 * 3))
+for i in range(n):
+    f = f'{a.out}/samp{i:02d}.png'
+    if os.path.exists(f): sheet.paste(Image.open(f).convert('RGB').resize((480, 270)), ((i % 4) * 480, (i // 4) * 270))
+sheet.save(f'{a.out}/contact.png')
 print('QC', 'FAIL: ' + '; '.join(fails) if fails else 'PASS (automated part). Now LOOK at', a.out + '/contact.png', 'and the cut pairs.')
 sys.exit(1 if fails else 0)

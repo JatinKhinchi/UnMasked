@@ -29,6 +29,6 @@ Channel: UnMasked (YouTube). Owner chats in Hinglish. Do the whole job yourself;
 ## Environment notes
 - Sandbox blocks huggingface.co: run Whisper in GitHub Actions.
 - Bash tool times out at 2 min: background heavy jobs (nohup + log).
-- Remotion here: `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome --gl=swangle --concurrency=2`; output paths are relative to `studio/node`.
+- Remotion here: `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome --gl=swangle --concurrency=1` (2 produced broken tiled frames; check with studio/qc/tile_check.py); output paths are relative to `studio/node`.
 - Push: `git fetch; git rebase origin/main; git -c push.negotiate=true push origin HEAD:main`. Commit trailer: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` and the session link. YAML with `${{ }}` must use block style.
 - Remove `timeline*.json` and `__pycache__` before committing.

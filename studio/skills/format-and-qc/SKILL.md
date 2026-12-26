@@ -9,3 +9,4 @@ description: Compose 16:9 and 9:16 separately, benchmark before promising 4K/60,
 - Then look at frames around every cut and inside shots; automated checks do not judge storytelling or relevance.
 - Run the zero-repeat gate (ic814/gate_ic.py, verify_ic.py) for repeated or looped scenes.
 - Verify the delivered file/link downloads and report resolution, fps, duration, limits.
+- Software GL (swangle) in this sandbox: render Remotion with `--concurrency=1`. With 2, about 1 frame in 6 came out broken into repeated tiles while the other checks still passed. Always run `python studio/qc/tile_check.py VIDEO` and look at any range it reports (the final fade can be a false alarm).
