@@ -27,7 +27,8 @@ export const Mounted: React.FC<{horse: Asset; rider: Asset; frame: number; rider
   );
 };
 
-export type Inst = {x: number; y: number; z: number; ry: number; s: number; frame: number};
+// rx / rz: tipped over (struck soldiers).
+export type Inst = {x: number; y: number; z: number; ry: number; s: number; frame: number; rx?: number; rz?: number};
 
 // Many copies of one asset, grouped by animation frame into instanced meshes.
 export const Crowd: React.FC<{a: Asset; list: Inst[]}> = ({a, list}) => {
@@ -41,7 +42,7 @@ export const Crowd: React.FC<{a: Asset; list: Inst[]}> = ({a, list}) => {
     cells.forEach((c, ci) => {
       const mesh = refs.current[ci]!;
       buckets[c.fi].forEach((it, n) => {
-        o.position.set(it.x, it.y, it.z); o.rotation.set(0, it.ry, 0); o.scale.setScalar(it.s); o.updateMatrix();
+        o.position.set(it.x, it.y, it.z); o.rotation.set(it.rx ?? 0, it.ry, it.rz ?? 0, 'YXZ'); o.scale.setScalar(it.s); o.updateMatrix();
         mesh.setMatrixAt(n, o.matrix);
       });
       mesh.count = buckets[c.fi].length;

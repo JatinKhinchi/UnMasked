@@ -6,9 +6,10 @@ import {Court} from '../haldighati/court';
 import {DustClouds, EnvLight, Sky, Sun, SUN, Terrain, Vegetation, Banner} from '../haldighati/env';
 import {Model, Mounted} from '../haldighati/models';
 import {Army, banners, Elephant, Field, foot, formation, Lists, local, rider, Shot, V} from '../haldighati/shots';
-import {height, lerp, LOOKOUT, rnd, seg, v3} from '../haldighati/util';
-import {Arrows, Boulder, Campfire, FallenArms, Gorge, NightSky, Parasol, PlantedSword, Rampart} from './extras';
-import {EmberSky, Flat, FlatMounted, Ground} from './silhouette';
+import {clamp, height, lerp, LOOKOUT, rnd, seg, v3} from '../haldighati/util';
+import {Arrows, Boulder, Campfire, Gorge, NightSky, Parasol, PlantedSword, Rampart} from './extras';
+import {EmberSky, FlatMounted} from './silhouette';
+import {Burst, CutInTwo, fallT, Pool, Spear, Spray, Trail, TrunkBlade, Vec} from './combat';
 
 export type S = Shot & {flat?: boolean};
 type Make = (a: Assets, f: number, d: number) => S;
@@ -24,6 +25,20 @@ const faceOf = (a: Assets, horse: string, frame: number, pos: THREE.Vector3) => 
 };
 const dustRing = (n: number, cx: number, cz: number, rx: number, rz: number, seed = 0, drift = 0.6) =>
   Array.from({length: n}).map((_, i) => { const x = cx + (rnd(i + seed) - 0.5) * rx, z = cz + (rnd(i + seed + 1) - 0.5) * rz; return [x, H(x, z), z, drift]; });
+
+// camera jolt that dies away, t frames after an impact
+const shake = (t: number, amp = 0.12) => (t < 0 || t > 24 ? V(0, 0, 0) : V(Math.sin(t * 2.9), Math.sin(t * 4.1 + 1), Math.sin(t * 3.3 + 2)).multiplyScalar(amp * Math.exp(-t / 7)));
+// foot soldier who is struck at frame `hit`: knocked back off his feet and stays down
+const struck = (l: Lists, side: 'raj' | 'mug', n: number, x: number, z: number, ry: number, f: number, hit: number, move = 1.4) => {
+  const before = l[`${side}foot${Math.floor(rnd(n * 7 + (side === 'raj' ? 1 : 2)) * 6)}`]?.length ?? 0;
+  foot(l, side, n, x, z, ry, Math.min(f, hit) * move);
+  if (f <= hit) return;
+  const list = l[`${side}foot${Math.floor(rnd(n * 7 + (side === 'raj' ? 1 : 2)) * 6)}`], it = list[before];
+  const k = Math.min(1, (f - hit) / 17), back = 1.7 * (0.6 + rnd(n + 71) * 0.8) * (1 - (1 - k) * (1 - k));
+  it.x -= Math.sin(it.ry) * back; it.z -= Math.cos(it.ry) * back;
+  it.y = height(it.x, it.z) + Math.sin(Math.PI * k) * (0.35 + rnd(n + 72) * 0.5) + 0.18 * k;
+  it.rx = -1.5 * k * k; it.rz = (rnd(n + 73) - 0.5) * 0.8 * k; it.frame = rnd(n + 9) * 8;
+};
 
 // ---------- hook ----------
 const hookFace: Make = (a, f, d) => {
@@ -162,20 +177,30 @@ const charge: Make = (a, f, d) => {
   ), pos: V(lerp(1.4, 0.4, k(f, d)), H(0, -88) + lerp(1.15, 1.7, k(f, d)), -90 + adv * 0.45), look: V(0, H(0, z) + 2.1, z - 2), fov: 52, aperture: 4};
 };
 const scatter: Make = (a, f, d) => {
-  const l: Lists = {};
-  for (let n = 0; n < 90; n++) {
-    const side = rnd(n + 31) < 0.5 ? -1 : 1, x0 = side * (0.5 + rnd(n + 32) * 8), z = 4 + rnd(n + 33) * 24;
-    const ang = side * (1.0 + rnd(n + 34) * 1.3), v = 0.04 + rnd(n + 35) * 0.06;
-    foot(l, 'mug', n + 600, x0 + Math.sin(ang) * v * f, z + Math.cos(ang) * v * f, ang, f * 1.7);
+  const l: Lists = {}; const fx: React.ReactNode[] = [];
+  const lanes = [-5.6, -3.7, -1.9, 0, 1.9, 3.8, 5.7];
+  const start = lanes.map((_, j) => -6.5 + rnd(j + 41) * 3.5);
+  const V_ = 0.2;
+  lanes.forEach((x, j) => rider(a, l, 'raj', j + 700, x, start[j] + f * V_, (rnd(j + 43) - 0.5) * 0.15, f, 0.95));
+  for (let j = 0; j < 9; j++) rider(a, l, 'raj', j + 730, (j - 4) * 1.7, -13 + rnd(j + 45) * 3 + f * V_, 0, f, 0.95);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 10; c++) {
+    const n = 600 + r * 20 + c, x = (c - 4.5) * 1.35 + (rnd(n + 31) - 0.5) * 0.6, z = 1.5 + r * 1.9 + (rnd(n + 32) - 0.5) * 0.7;
+    const j = lanes.reduce((best, lx, i) => (Math.abs(lx - x) < Math.abs(lanes[best] - x) ? i : best), 0);
+    const hit = (z - 1.2 - start[j]) / V_ + rnd(n + 33) * 5;
+    struck(l, 'mug', n, x, z, Math.PI, f, hit, 0.3);
+    if (r < 3 && c % 2 === 0) {
+      const p = P(x, z, 1.35);
+      fx.push(<Burst key={n} t={(f - hit) / 30} at={[p.x, p.y, p.z - 0.3]} seed={n} n={9} size={0.55} color={[3.2, 2.3, 1.2]} />);
+      fx.push(<Spray key={'b' + n} t={(f - hit) / 30} a={[p.x, p.y + 0.1, p.z]} b={[p.x, p.y - 0.3, p.z]} ground={H(x, z)} n={34} speed={1.8} up={2.2} seed={n} />);
+    }
   }
-  for (let n = 0; n < 16; n++) rider(a, l, 'raj', n + 700, (rnd(n + 41) - 0.5) * 9, -9 + rnd(n + 42) * 7 + f * 0.16, (rnd(n + 43) - 0.5) * 0.3, f, 0.95);
   const t = k(f, d);
   return {set: 'field', scene: (
-    <Field target={[0, 0, 9]} size={24}>
-      <Army a={a} l={l} />{banners(f, 'mug', 27, 5, 0, 16, 67)}
-      <DustClouds f={f} sources={dustRing(34, 0, 5, 16, 20, 19)} per={4} size={1.6} opacity={0.34} />
+    <Field target={[0, 0, 4]} size={18}>
+      <Army a={a} l={l} />{banners(f, 'mug', 17, 5, 0, 16, 67)}{fx}
+      <DustClouds f={f} sources={dustRing(30, 0, Math.min(6, -5 + f * V_), 15, 7, 19, 1.2)} per={4} size={1.4} opacity={0.3} />
     </Field>
-  ), pos: v3([9, 13, -13], [6, 10, -6], t), look: v3([0, 0.5, 9], [0, 0.8, 14], t), fov: 52, aperture: 2};
+  ), pos: v3([10.5, 6.2, -2.5], [7.6, 4.4, -0.5], t).add(shake(f - 30, 0.18)), look: v3([0, 0.9, 1.8], [-0.4, 0.9, 4.2], t), fov: 52, aperture: 2};
 };
 const swordUp: Make = (a, f, d) => {
   const t = k(f, d), z = -12 + f * 0.11, pos = P(0, z), l: Lists = {};
@@ -188,75 +213,132 @@ const swordUp: Make = (a, f, d) => {
     </Field>
   ), pos: pos.clone().add(v3([-3.3, 0.45, 3.9], [-2.4, 0.3, 3.2], t)), look: pos.clone().add(v3([0, 2.15, 0], [0, 2.55, 0], t)), fov: 52, near: 0.1, aperture: 4};
 };
+// ---------- the cleave ----------
+const BZ = -6, HIT = 18;
+const melee = (a: Assets, f: number, l: Lists) => {
+  formation(a, l, 'mug', {x: 6, z: BZ - 13, rows: 4, cols: 5, dx: 1.8, dz: 2.2, f, speed: 0.04, riderEvery: 4, seed: 1730});
+  formation(a, l, 'raj', {x: -7, z: BZ - 17, rows: 4, cols: 5, dx: 1.8, dz: 2.2, f, speed: 0.05, riderEvery: 4, seed: 1760});
+  for (let n = 0; n < 7; n++) {
+    const x = (n < 4 ? -1 : 1) * (4.6 + rnd(n + 91) * 3), z = BZ - 2 - rnd(n + 92) * 8;
+    struck(l, 'mug', 1780 + n, x, z, -0.4 + rnd(n) * 0.8, f, 12 + n * 9, 0.2);
+    foot(l, 'raj', 1790 + n, x + 0.2, z + 1.3, Math.PI, f);
+  }
+};
 const bahlol: Make = (a, f, d) => {
-  const z = -16 + f * 0.135, pos = P(0, z), l: Lists = {}, end = -16 + d * 0.135;
-  formation(a, l, 'mug', {z: z - 9, rows: 5, cols: 11, dx: 1.9, dz: 2.4, f, speed: 0.08, riderEvery: 3, seed: 1730});
-  // Camera holds its ground as he comes on.
+  const y = H(0, BZ), l: Lists = {}, t = k(f, d);
+  const bz = BZ - 1.26 - (d - f) * 0.085;
+  const cz = BZ + 2.42 + (d - f) * 0.075;
+  melee(a, f, l);
+  formation(a, l, 'mug', {z: bz - 9, rows: 3, cols: 9, dx: 1.9, dz: 2.4, f, speed: 0.08, riderEvery: 3, seed: 1830});
   return {set: 'field', scene: (
-    <Field target={[0, 0, z]} size={10}>
-      <Mounted horse={a.horse_bahlol} rider={a.bahlol} frame={f * 0.55} position={[0, pos.y, z]} />
-      <Army a={a} l={l} />{banners(f, 'mug', -20, 5, 0, 14, 79)}
-      <DustClouds f={f} sources={[[0, pos.y, z - 1.2, 1.5], ...dustRing(20, 0, z - 8, 15, 8, 23)]} per={4} size={1.3} opacity={0.36} />
+    <Field target={[0, y, BZ]} size={10}>
+      <Mounted horse={a.horse_bahlol} rider={a.bahlol} frame={f * 0.55} position={[0, H(0, bz), bz]} />
+      <Mounted horse={a.chetak_gallop} rider={a.pratap_cleave} frame={f * 0.5} riderFrame={0} position={[-1.25, H(-1.25, cz), cz]} ry={Math.PI} />
+      <Army a={a} l={l} />{banners(f, 'mug', BZ - 14, 5, 0, 14, 79)}
+      <DustClouds f={f} sources={[[0, y, bz - 1.3, 1.5], [-1.25, y, cz + 1.3, -1.5], ...dustRing(18, 0, BZ - 12, 15, 8, 23)]} per={4} size={1.2} opacity={0.32} />
     </Field>
-  ), pos: V(lerp(1.6, 0.9, k(f, d)), H(0, end) + 1.05, end + 5.4), look: V(0, pos.y + 1.75, z), fov: 40, near: 0.1, aperture: 8};
+  ), pos: v3([2.5, y + 1.6, BZ + 7.2], [3.1, y + 2.1, BZ + 7.6], t), look: v3([0, y + 1.7, BZ - 3], [-0.3, y + 1.85, BZ - 0.6], t), fov: 40, near: 0.1, aperture: 7};
+};
+// T = frames since the blade lands. One picture across both shots, so the fall carries over the cut.
+const cleave = (a: Assets, f: number, T: number) => {
+  const y = H(0, BZ), l: Lists = {};
+  const bz = BZ + Math.min(0, T * 0.07);
+  const cz = BZ - 0.1 - T * 0.15;
+  const g = fallT(T);
+  const bounce = T > 52 ? 0.09 * Math.abs(Math.sin((T - 52) * 0.33)) * Math.exp(-(T - 52) / 9) : 0;
+  const angle = 1.42 * g - bounce;
+  const slide = 0.08 * clamp((T - 1) / 8) + 0.22 * g;
+  const horseFrame = Math.floor((HIT + T) * 0.55);
+  melee(a, f, l);
+  return (
+    <Field target={[0, y, BZ]} size={9}>
+      {T < 0
+        ? <Mounted horse={a.horse_bahlol} rider={a.bahlol} frame={(HIT + T) * 0.55} position={[0, H(0, bz), bz]} />
+        : <CutInTwo horse={a.horse_bahlol} rider={a.bahlol} frame={Math.floor(HIT * 0.55)} position={[0, y, BZ]} ry={0} angle={angle} slide={slide} />}
+      <Mounted horse={a.chetak_gallop} rider={a.pratap_cleave} frame={horseFrame} riderFrame={T < -6 ? 0 : T < 0 ? 1 : 2} position={[-1.25, H(-1.25, cz), cz]} ry={Math.PI} />
+      <Trail pts={[[-1.05, y + 3.55, BZ], [-0.2, y + 3.35, BZ + 0.2], [0.12, y + 2.5, BZ + 0.45], [0.16, y + 1.6, BZ + 0.75], [-0.05, y + 0.7, BZ + 1.0]]} head={(T + 5) / 7} fade={T < 3 ? 1 : 1 - (T - 3) / 8} width={0.3} />
+      <Burst t={T / 30} at={[0, y + 2.45, BZ + 0.35]} n={10} size={0.55} color={[4, 2.6, 1.2]} seed={7} />
+      {T >= 0 && T < 34 && <DustClouds f={T * 0.8 + 6} sources={[[0, y + 1.9, BZ + 0.2, 0.1], [0, y + 1.2, BZ - 0.1, 0.1], [0, y + 0.6, BZ + 0.4, 0.1]]} per={4} size={0.7} color="#7d0906" opacity={0.75 * clamp(1 - T / 34)} />}
+      <Spray t={T / 30} a={[0, y + 2.6, BZ + 0.2]} b={[0, y + 0.9, BZ - 0.3]} ground={y} n={520} speed={3.0} up={3.4} seed={3} />
+      <Spray t={(T - 9) / 30} a={[0, y + 1.5, BZ + 0.5]} b={[0, y + 0.9, BZ - 0.6]} ground={y} n={220} speed={2.2} up={1.6} seed={811} />
+      <Pool x={0} y={y} z={BZ} r={clamp((T - 6) / 40) * 0.95} seed={5} />
+      <Pool x={1.15} y={H(1.15, BZ)} z={BZ - 0.3} r={clamp((T - 26) / 44) * 0.8} seed={17} />
+      <Pool x={-1.15} y={H(-1.15, BZ)} z={BZ + 0.4} r={clamp((T - 30) / 44) * 0.75} seed={29} />
+      <Army a={a} l={l} />{banners(f, 'mug', BZ - 14, 5, 0, 14, 79)}
+      <DustClouds f={f} sources={[[-1.25, y, cz + 1.2, -1.2], ...dustRing(18, 0, BZ - 12, 15, 8, 23)]} per={4} size={1.2} opacity={0.3} />
+      {T > 46 && <DustClouds f={T * 1.6} sources={[[-2.2, y - 0.2, BZ, 0.3], [2.2, y - 0.2, BZ, 0.3], [2.0, y - 0.2, BZ + 0.9, 0.2], [-2.0, y - 0.2, BZ - 0.9, 0.2]]} per={5} size={0.95} opacity={0.34 * clamp((T - 46) / 6) * (1 - clamp((T - 64) / 24))} />}
+    </Field>
+  );
 };
 const strike: Make = (a, f, d) => {
-  const hit = d * 0.56;
-  const step = f < hit * 0.62 ? 0 : f < hit ? 1 : 2;
-  const px = lerp(-2.4, -1.3, seg(f, 0, hit)), bx = lerp(2.5, 1.45, seg(f, 0, hit));
-  const fall = seg(f, hit + 3, d + 10);
-  const arc = f >= hit && f < hit + 9 ? 1 - (f - hit) / 9 : 0;
-  return {set: 'ember', flat: true, scene: (
-    <>
-      <EmberSky sunY={3.1} /><Ground />
-      <FlatMounted horse={a.chetak_gallop} rider={a.pratap_strike} frame={f < hit ? f * 0.5 : hit * 0.5 + (f - hit) * 0.2} riderFrame={step} position={[px, 0, 0.3]} ry={Math.PI / 2 - 0.12} />
-      <group position={[bx + fall * 0.5, -fall * 0.25, -0.3]} rotation={[0, 0, -fall * 0.55]}>
-        <FlatMounted horse={a.horse_bahlol} rider={a.bahlol} frame={f < hit ? f * 0.5 : 2} position={[0, 0, 0]} ry={-Math.PI / 2 + 0.12} lean={-fall * 0.5} />
-      </group>
-      {arc > 0 && <mesh position={[0.15, 2.0, 1.2]} rotation={[0, 0, -1.15 - (1 - arc) * 0.5]}><ringGeometry args={[1.5, 1.5 + 0.34 * arc, 48, 1, 0, 2.5]} /><meshBasicMaterial color={[6, 5, 3.4] as any} transparent opacity={arc} side={THREE.DoubleSide} fog={false} /></mesh>}
-    </>
-  ), pos: v3([-0.6, 0.16, 13.2], [0.2, 0.2, 11.6], k(f, d)), look: V(0, 2.25, 0), fov: 46, aperture: 0};
+  const y = H(0, BZ), T = f - HIT, t = k(f, d);
+  return {set: 'field', scene: cleave(a, f + 80, T), pos: v3([2.8, y + 2.2, BZ + 6.6], [2.1, y + 2.6, BZ + 5.8], t).add(shake(T, 0.16)), look: V(-0.1, y + 1.65 - 0.4 * fallT(T), BZ), fov: 45, near: 0.1, aperture: 6};
 };
 const halves: Make = (a, f, d) => {
-  const t = k(f, d), y = H(0, -6);
-  return {set: 'field', scene: (
-    <Field target={[0, y, -6]} size={7}>
-      <FallenArms x={0} z={-6} t={lin(f, d * 0.85)} />
-      <DustClouds f={f} sources={[[-0.6, y - 0.1, -6.3, 0.3], [0.6, y - 0.1, -5.6, 0.2], [0, y - 0.2, -7.5, 0.4]]} per={5} size={0.9} opacity={0.34} />
-    </Field>
-  ), pos: v3([0.9, y + 2.5, -2.9], [0.35, y + 1.75, -3.5], t), look: V(0, y + 0.15, -5.85), fov: 46, near: 0.1, aperture: 9};
+  const y = H(0, BZ), T = 51 - HIT + f, t = k(f, d);
+  return {set: 'field', scene: cleave(a, f + 131, T), pos: v3([2.4, y + 3.0, BZ + 8.4], [1.0, y + 4.2, BZ + 7.6], t).add(shake(T - 52, 0.1)), look: v3([0, y + 0.8, BZ], [0, y + 0.15, BZ], t), fov: 52, near: 0.1, aperture: 5};
 };
 // ---------- Chetak and the elephant ----------
-const EZ = 6;
-const leapScene = (a: Assets, f: number, riderFrame: number, cx: number, extra?: React.ReactNode) => {
+const EZ = 6, ES = 0.85;
+// Chetak leaps: k 0 = on the ground short of the elephant, 1 = front hooves planted on its head.
+const leapScene = (a: Assets, f: number, kk: number, riderAsset: string, riderFrame: number, duckK = 0, extra?: React.ReactNode) => {
   const y = H(0, EZ), l: Lists = {};
   formation(a, l, 'mug', {x: -10, z: EZ + 9, rows: 6, cols: 6, dx: 1.8, dz: 2.6, f: 20, speed: 0, moving: false, seed: 1800});
+  const i = cyc(f * 0.15, 12), sad = a.elephant.saddle![i][1], ms = a.mansingh.pelvis!, mh = a.mahout.pelvis!;
+  const cx = lerp(4.9, 1.38, kk), lift = 1.18 * kk + Math.sin(Math.PI * kk) * 0.45, pitch = lerp(-0.05, 0.27, kk);
+  const hi = cyc(f * 0.25, 10), [, sy, sz, sp] = a.chetak_rear.saddle![hi], pel = a[riderAsset].pelvis!;
   return (
     <Field target={[1, y, EZ]} size={10}>
-      <Elephant a={a} f={f * 0.45} pos={V(0, y, EZ)} ry={Math.PI / 2} />
-      <Mounted horse={a.chetak_rear} rider={a.pratap_spear} frame={f * 0.4} riderFrame={riderFrame} position={[cx, y, EZ + 0.15]} ry={-Math.PI / 2} />
+      <group position={[0, y, EZ]} rotation={[0, Math.PI / 2, 0]} scale={ES}>
+        <Model a={a.elephant} frame={i} />
+        <group position={[0, sad + 0.27 - duckK * 0.1, -0.32]} rotation={[duckK * 0.4, 0, -duckK * 0.45]}><Model a={a.mansingh} position={[0, -ms[1], -ms[2]]} /></group>
+        <Model a={a.mahout} position={[0, sad + 0.08 - mh[1], 0.82 - mh[2]]} />
+      </group>
+      <group position={[cx, y + lift, EZ + 0.15]} rotation={[0, -Math.PI / 2, 0]}>
+        <group position={[0, 0, -0.25]} rotation={[-pitch, 0, 0]}>
+          <group position={[0, 0, 0.25]}>
+            <Model a={a.chetak_rear} frame={hi} />
+            <group position={[0, sy - 0.02, sz]} rotation={[(sp * Math.PI) / 360 + pitch + 0.16, 0, 0]}><Model a={a[riderAsset]} frame={riderFrame} position={[0, -pel[1] + 0.09, -pel[2]]} /></group>
+          </group>
+        </group>
+      </group>
       <Army a={a} l={l} />{banners(f, 'mug', EZ - 12, 5, -3, 18, 83)}
-      <DustClouds f={f} sources={dustRing(22, 1, EZ - 1, 11, 5, 25)} per={4} size={1.3} opacity={0.34} />
+      <DustClouds f={f} sources={dustRing(22, 2, EZ - 1, 9, 5, 25)} per={4} size={1.3} opacity={0.34} />
       {extra}
     </Field>
   );
 };
 const leap: Make = (a, f, d) => {
-  const t = k(f, d), y = H(0, EZ);
-  return {set: 'field', scene: leapScene(a, f, 0, lerp(4.6, 3.05, seg(f, 0, d * 0.5))), pos: v3([6.6, y + 0.9, EZ + 9.6], [4.9, y + 1.3, EZ + 7.7], t), look: V(1.6, y + 2.4, EZ), fov: 50, aperture: 4};
+  const t = k(f, d), y = H(0, EZ), land = Math.round(d * 0.5), kk = seg(f, 2, land);
+  const fx = (
+    <>
+      <Burst t={(f - land) / 30} at={[1.15, y + 2.5, EZ + 0.45]} n={12} color={[2.2, 1.7, 1.1]} size={0.9} seed={11} />
+      <DustClouds f={(f - land) * 3} sources={f >= land ? [[1.3, y + 1.7, EZ + 0.6, 0.2]] : []} per={5} size={0.5} opacity={0.4 * (1 - clamp((f - land) / 30))} />
+    </>
+  );
+  return {set: 'field', scene: leapScene(a, f, kk, 'pratap_spear', 0, 0, fx), pos: v3([6.4, y + 1.0, EZ + 10.0], [4.6, y + 2.1, EZ + 8.2], t).add(shake(f - land, 0.18)), look: V(1.35, y + 2.45, EZ), fov: 50, aperture: 4};
 };
+const HAND = (y: number): THREE.Vector3 => V(1.35, y + 4.05, EZ + 0.4);
 const lance: Make = (a, f, d) => {
-  const t = k(f, d), y = H(0, EZ), thrust = f > d * 0.4 ? 1 : 0;
-  return {set: 'field', scene: leapScene(a, f, thrust, 3.05), pos: v3([6.4, y + 3.4, EZ + 6.0], [5.4, y + 3.3, EZ + 5.0], t), look: V(2.35, y + 2.75, EZ), fov: 54, near: 0.1, aperture: 7};
+  const t = k(f, d), y = H(0, EZ), rel = Math.round(d * 0.4);
+  const from = HAND(y), to = V(-0.15, y + 3.55, EZ - 0.05);
+  const p = clamp((f - rel) / (d - rel)) * 0.62;
+  const at = from.clone().lerp(to, p), dir = to.clone().sub(from);
+  const thrown = f >= rel;
+  return {set: 'field', scene: leapScene(a, f, 1, thrown ? 'pratap_throw' : 'pratap_spear', thrown ? 0 : f >= rel - 5 ? 1 : 0, seg(f, d * 0.75, d), thrown ? <Spear at={at} dir={dir} /> : null),
+    pos: v3([3.9, y + 4.1, EZ + 8.0], [3.0, y + 4.0, EZ + 7.0], t).add(shake(f - rel, 0.08)), look: V(1.05, y + 3.15, EZ), fov: 54, near: 0.1, aperture: 6};
 };
 const duck: Make = (a, f, d) => {
   const y = H(0, 22), t = k(f, d), epos = V(0, y, 22);
   const i = cyc(f * 0.35, 12), sad = a.elephant.saddle![i][1], ms = a.mansingh.pelvis!, mh = a.mahout.pelvis!;
-  const dk = seg(f, d * 0.12, d * 0.42);
-  const fly = lin(f, d * 0.45);
+  const arrive = Math.round(d * 0.34);
+  const dk = seg(f, d * 0.08, arrive - 2);
+  const fly = lin(f, arrive);
+  const quiver = f > arrive ? Math.sin((f - arrive) * 2.4) * 0.07 * Math.exp(-(f - arrive) / 8) : 0;
   const tip = local(epos, Math.PI, [0.18, 3.95 + (sad - 2.84), -0.95]);
-  const sp = local(epos, Math.PI, [4.5, 4.6, 2.8]).lerp(tip, fly);
-  const q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), tip.clone().sub(local(epos, Math.PI, [4.5, 4.6, 2.8])).normalize());
+  const start = local(epos, Math.PI, [4.5, 4.6, 2.8]);
+  const dir = tip.clone().sub(start).normalize();
+  const sp = start.clone().lerp(tip, fly).add(V(0, quiver, quiver));
   return {set: 'field', scene: (
     <Field target={[0, y, 22]} size={9}>
       <group position={epos} rotation={[0, Math.PI, 0]}>
@@ -264,30 +346,54 @@ const duck: Make = (a, f, d) => {
         <group position={[0, sad + 0.27 - dk * 0.1, -0.32 + dk * 0.05]} rotation={[dk * 0.4, 0, -dk * 0.5]}><Model a={a.mansingh} position={[0, -ms[1], -ms[2]]} /></group>
         <Model a={a.mahout} position={[0, sad + 0.08 - mh[1], 0.82 - mh[2]]} />
       </group>
-      <group position={sp} quaternion={q}>
-        <mesh position={[0, -1.1, 0]} castShadow><cylinderGeometry args={[0.028, 0.028, 2.3, 8]} /><meshStandardMaterial color="#6e4a2a" /></mesh>
-        <mesh position={[0, 0.17, 0]}><coneGeometry args={[0.07, 0.32, 8]} /><meshStandardMaterial color="#d5d9de" metalness={0.85} roughness={0.25} /></mesh>
-        <mesh position={[0.09, -0.12, 0]}><boxGeometry args={[0.17, 0.3, 0.008]} /><meshStandardMaterial color="#d9621a" side={THREE.DoubleSide} /></mesh>
-      </group>
+      <Spear at={sp} dir={dir.clone().add(V(0, quiver, 0))} />
+      <Burst t={(f - arrive) / 30} at={[tip.x, tip.y, tip.z]} n={34} color={[2.2, 1.3, 0.55]} size={1.3} seed={23} life={0.55} />
       <DustClouds f={f} sources={dustRing(14, 0, 22, 12, 8, 27)} per={3} size={1.5} opacity={0.3} />
     </Field>
-  ), pos: local(epos, Math.PI, [3.5, 4.7, 3.4]).lerp(local(epos, Math.PI, [2.6, 4.4, 2.5]), t), look: local(epos, Math.PI, [0, 3.55, -0.4]), fov: 50, near: 0.1, aperture: 8};
+  ), pos: local(epos, Math.PI, [3.5, 4.7, 3.4]).lerp(local(epos, Math.PI, [2.6, 4.4, 2.5]), t).add(shake(f - arrive, 0.14)), look: local(epos, Math.PI, [0, 3.55, -0.4]), fov: 50, near: 0.1, aperture: 8};
 };
+// The blade tied to the elephant's trunk catches Chetak's hind leg: close on the leg, then wider as he limps off.
 const limp: Make = (a, f, d) => {
-  const t = k(f, d), z = 2 + f * 0.012, y = H(3, z), l: Lists = {};
+  const HITL = 13, CUT = 27, T = f - HITL, l: Lists = {};
+  const gone = Math.max(0, T - 8) * 0.022, z = 2 + Math.min(f, HITL) * 0.012 + gone, y = H(3, z);
+  const stumble = T > 0 && T < 20 ? Math.sin((Math.PI * T) / 20) : 0;
+  const leg: [number, number, number] = [2.84, H(2.84, 1.45) + 0.62, 1.45];
+  const ex = 0.38, ez = 2.12, ey = H(2.5, ez);
+  const grip = V(ex + 2.12, ey + 0.62, ez);
+  const swing = seg(f, HITL - 7, HITL + 4);
+  const dir = V(0.15, 0.98, -0.12).lerp(V(0.5, -0.3, -0.82), swing).normalize();
   formation(a, l, 'mug', {x: -2, z: 22, rows: 3, cols: 10, dx: 1.8, dz: 2.4, f: 10, speed: 0, moving: false, seed: 1900});
+  const close = f < CUT, t = k(f - (close ? 0 : CUT), close ? CUT : d - CUT);
+  const cam = close
+    ? {pos: v3([6.9, y + 0.85, 1.55], [6.1, y + 0.8, 1.5], t).add(shake(T, 0.09)), look: V(2.75, y + 0.85, 1.6), fov: 38, aperture: 7}
+    : {pos: v3([8.8, y + 1.3, 5.2], [8.0, y + 1.5, 4.6], t), look: V(2.8, y + 1.15, 1.85 + gone * 0.5), fov: 50, aperture: 6};
   return {set: 'field', scene: (
     <Field target={[3, y, z]} size={8}>
-      <Mounted horse={a.chetak_limp} rider={a.pratap} frame={f * 0.3} position={[3, y, z]} ry={0.25} />
+      <group position={[3, y - stumble * 0.16, z]} rotation={[0, 0.25, 0]}>
+        <group rotation={[-stumble * 0.13, 0, stumble * 0.1]}>
+          {T < 6
+            ? <Mounted horse={a.chetak_walk} rider={a.pratap} frame={f * 0.6} position={[0, 0, 0]} />
+            : <Mounted horse={a.chetak_limp} rider={a.pratap} frame={(f - HITL) * 0.34} position={[0, 0, 0]} />}
+        </group>
+      </group>
+      <Elephant a={a} f={swing * 9} pos={V(ex, ey, ez)} ry={Math.PI / 2} />
+      <TrunkBlade at={grip} dir={dir} />
+      <Trail pts={[[2.75, leg[1] + 1.35, 1.95], [3.0, leg[1] + 0.85, 1.3], [3.05, leg[1] + 0.2, 1.15], [2.95, leg[1] - 0.3, 1.2]]} head={(T + 5) / 8} fade={T < 2 ? 0.95 : 0.95 - (T - 2) / 9} width={0.2} />
+      <Burst t={T / 30} at={leg} n={10} color={[3.4, 2.0, 1.0]} size={0.5} seed={31} core={false} />
+      <Spray t={T / 30} a={leg} b={[leg[0], leg[1] - 0.18, leg[2]]} ground={H(3, 1.45)} n={260} speed={1.5} up={2.0} size={0.6} seed={57} />
+      {T >= 0 && T < 20 && <DustClouds f={T * 1.1 + 5} sources={[[leg[0] + 0.1, leg[1] - 0.2, leg[2], 0.1]]} per={5} size={0.34} color="#7d0906" opacity={0.7 * (1 - T / 20)} />}
+      {[10, 17, 24, 31, 38].map((s0, n) => { const zz = z - 0.7; return <Spray key={s0} t={(T - s0) / 30} a={[2.86, y + 0.55, zz]} b={[2.86, y + 0.45, zz]} ground={H(2.86, zz)} n={9} speed={0.25} up={0.2} size={0.9} seed={900 + n * 13} />; })}
+      <Pool x={2.86} y={H(2.86, 1.6)} z={1.6} r={clamp((T - 5) / 34) * 0.42} seed={41} />
       <Army a={a} l={l} />
-      <DustClouds f={f} sources={dustRing(16, 1, z + 4, 12, 12, 29, 0.2)} per={3} size={1.5} opacity={0.26} />
+      <DustClouds f={f} sources={dustRing(16, 1, z + 4, 12, 12, 29, 0.2)} per={3} size={1.5} opacity={close ? 0.14 : 0.24} />
     </Field>
-  ), pos: v3([8.4, y + 0.8, z + 2.6], [6.9, y + 1.15, z + 2.1], t), look: V(3.1, y + 1.3, z + 0.35), fov: 52, near: 0.1, aperture: 8, exposure: 0.92, tint: [0.92, 0.96, 1.06]};
+  ), ...cam, near: 0.1, exposure: 0.95, tint: [0.92, 0.96, 1.06]};
 };
 // ---------- Jhala Man ----------
 const closing: Make = (a, f, d) => {
   const l: Lists = {}, t = k(f, d), c = f * 0.05;
-  formation(a, l, 'raj', {z: 2, rows: 5, cols: 6, dx: 1.5, dz: 1.9, f: 10, speed: 0, riderEvery: 3, seed: 2000});
+  formation(a, l, 'raj', {z: 2, rows: 4, cols: 6, dx: 1.5, dz: 1.9, f: 10, speed: 0, riderEvery: 3, seed: 2000});
+  for (let n = 0; n < 16; n++) struck(l, 'raj', 2050 + n, (rnd(n + 55) - 0.5) * 12, 3 + rnd(n + 56) * 3, (rnd(n + 57) - 0.5) * 2, f, 4 + n * 2.6, 0.3);
   for (let n = 0; n < 190; n++) {
     const side = n % 2 ? 1 : -1, u = rnd(n + 51), w = rnd(n + 52);
     const x = side * (16 - c + w * 6 - u * u * 6), z = -12 + u * 30;
@@ -297,6 +403,8 @@ const closing: Make = (a, f, d) => {
   return {set: 'field', scene: (
     <Field target={[0, 0, 4]} size={30} far={420}>
       <Army a={a} l={l} />{banners(f, 'raj', -1, 3, 0, 5, 89)}
+      <Arrows f={f} from={[-13, 3, 14]} to={[0, 1, 1]} n={40} start={-20} />
+      <Arrows f={f} from={[14, 3, -8]} to={[1, 1, -2]} n={40} start={-8} />
       <DustClouds f={f} sources={dustRing(40, 0, 3, 40, 34, 31)} per={3} size={1.8} opacity={0.26} />
     </Field>
   ), pos: v3([0.1, 50, -20], [0.1, 41, -11], t), look: V(0, 0, 5), fov: 52, aperture: 1};
@@ -321,16 +429,50 @@ const lastStand: Make = (a, f, d) => {
     const ang = rnd(n + 61) * 6.283, r = Math.max(3.4, 9 + rnd(n + 62) * 7 - f * 0.05);
     foot(l, 'mug', n + 2800, Math.sin(ang) * r, Math.cos(ang) * r, ang + Math.PI, f);
   }
-  const [, sy] = a.horse_jhala.saddle![cyc(f * 0.3, 12)];
-  const orbit = lerp(0.35, 1.75, t);
+  const fi = cyc(f * 0.3, 12);
+  const [, sy, sz, pitch] = a.horse_jhala.saddle![fi];
+  const pel = a.jhala.pelvis!;
+  const ARROW = 9, BLOW = 21;
+  const jolt = [ARROW, ARROW + 4, BLOW].reduce((v, h) => v + (f >= h ? Math.exp(-(f - h) / 3.5) : 0), 0);
+  const sway = seg(f, BLOW + 1, BLOW + 12), drop = clamp((f - BLOW - 7) / 16) ** 2;
+  const rx0 = -lerp(0, 0.55, clamp(jolt)) * 0.5, rz = sway * 0.55 + drop * 1.0;
+  const orbit = lerp(0.3, 0.85, t);
+  // Mughal rider cutting in from Jhala's left
+  const after = Math.max(0, f - BLOW - 2);
+  const ex = lerp(6.5, 1.45, seg(f, 4, BLOW + 2)) + after * 0.07, ez = lerp(-4.5, -0.5, seg(f, 4, BLOW + 2)) - after * 0.14;
+  const arrow = (key: number, at: Vec, dir: Vec, born: number) => {
+    const fly = clamp((f - born + 5) / 5);
+    if (f < born - 5) return null;
+    const dv = V(...dir).normalize(), pos = V(...at).addScaledVector(dv, (1 - fly) * 5);
+    return (
+      <group key={key} position={pos} quaternion={new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), dv)}>
+        <mesh position={[0, 0.3, 0]}><cylinderGeometry args={[0.016, 0.016, 0.72, 5]} /><meshStandardMaterial color="#5a3a1e" /></mesh>
+        <mesh position={[0, 0.66, 0]}><boxGeometry args={[0.11, 0.16, 0.008]} /><meshStandardMaterial color="#efe3c6" /></mesh>
+      </group>
+    );
+  };
   return {set: 'field', scene: (
-    <Field target={[0, y, 0]} size={13}>
-      <Mounted horse={a.horse_jhala} rider={a.jhala} frame={f * 0.3} riderFrame={Math.floor(f / 8) % 2} position={[0, y, 0]} />
-      <Parasol position={[0.42, y + sy + 0.45, -0.15]} />
+    <Field target={[0, y, 0]} size={11}>
+      <group position={[0, y, 0]}>
+        <Model a={a.horse_jhala} frame={fi} />
+        <group position={[-drop * 1.6, lerp(sy - 0.02, 0.42, drop), sz + drop * 0.55]} rotation={[(pitch * Math.PI) / 360 + rx0, 0, rz]}>
+          <Model a={a.jhala} frame={f > BLOW ? 1 : 0} position={[0, -pel[1] + 0.09, -pel[2]]} />
+          {arrow(1, [0.08, 0.52, 0.16], [0.35, 0.25, 1], ARROW)}
+          {arrow(2, [-0.1, 0.4, 0.15], [-0.45, 0.35, 0.9], ARROW + 4)}
+          {arrow(3, [0.05, 0.55, -0.14], [0.2, 0.3, -1], ARROW + 9)}
+        </group>
+      </group>
+      <group rotation={[0, 0, 0]}><Parasol position={[0.42 + drop * 1.1, y + lerp(sy + 0.45, -0.55, clamp((f - BLOW - 4) / 20) ** 2), -0.15]} tilt={-clamp((f - BLOW - 2) / 20) * 1.35} /></group>
+      <Mounted horse={a.mughorse0} rider={a.mugrider0} frame={f * 0.7} position={[ex, H(ex, ez), ez]} ry={-0.95} />
+      <Trail pts={[[1.3, y + 3.3, -0.35], [0.7, y + 3.0, 0.15], [0.1, y + 2.5, 0.35], [-0.5, y + 1.9, 0.4]]} head={(f - BLOW + 5) / 7} fade={f < BLOW + 2 ? 1 : 1 - (f - BLOW - 2) / 8} width={0.24} />
+      <Burst t={(f - BLOW) / 30} at={[0.05, y + 2.35, 0.25]} n={10} size={0.6} color={[3.2, 2.3, 1.2]} seed={61} />
+      <Spray t={(f - ARROW) / 30} a={[0.1, y + 2.2, 0.2]} b={[-0.1, y + 2.05, 0.2]} ground={y} n={50} speed={1} up={1.2} seed={71} />
+      <Spray t={(f - BLOW) / 30} a={[0.15, y + 2.45, 0.2]} b={[-0.2, y + 1.9, 0.2]} ground={y} n={200} speed={2} up={2} seed={83} />
+      <Pool x={-1.6} y={H(-1.6, 0.55)} z={0.55} r={clamp((f - BLOW - 22) / 30) * 0.6} seed={53} />
       <Army a={a} l={l} />
-      <DustClouds f={f} sources={dustRing(28, 0, 0, 20, 20, 35, 0.3)} per={4} size={1.5} opacity={0.34} />
+      <DustClouds f={f} sources={dustRing(24, 0, 0, 18, 18, 35, 0.3)} per={4} size={1.4} opacity={0.3} />
     </Field>
-  ), pos: V(Math.sin(orbit) * 8.2, y + lerp(3.2, 6.6, t), Math.cos(orbit) * 8.2), look: V(0, y + 1.7, 0), fov: 52, aperture: 5, tint: [1.05, 0.95, 0.88]};
+  ), pos: V(Math.sin(orbit) * 6.8, y + lerp(2.4, 3.2, t), Math.cos(orbit) * 6.8).add(shake(f - BLOW, 0.14)), look: V(-drop * 0.75, y + 1.85 - drop * 0.8, 0), fov: 47, aperture: 5, tint: [1.05, 0.95, 0.88]};
 };
 const rideAway: Make = (a, f, d) => {
   const t = k(f, d), z = -108 - f * 0.19, y = H(1, z);
@@ -445,7 +587,7 @@ export const CUTS: Cut[] = [
   {at: 9.45, make: refuse, fade: 'dip'}, {at: 11.25, make: refuseClose},
   {at: 13.2, make: pass, fade: 'dip'}, {at: 16.5, make: manSingh}, {at: 19.2, make: column}, {at: 21.42, make: bhils}, {at: 24.05, make: hakim},
   {at: 26.6, make: charge, fade: 'flash'}, {at: 28.55, make: scatter},
-  {at: 30.45, make: swordUp}, {at: 33.4, make: bahlol}, {at: 35.75, make: strike, fade: 'flash'}, {at: 37.45, make: halves},
+  {at: 30.45, make: swordUp}, {at: 33.4, make: bahlol}, {at: 35.75, make: strike}, {at: 37.45, make: halves},
   {at: 38.7, make: leap, fade: 'flash'}, {at: 41.4, make: lance}, {at: 43.55, make: duck}, {at: 45.0, make: limp},
   {at: 47.0, make: closing, fade: 'dip'}, {at: 48.6, make: takeParasol}, {at: 51.0, make: lastStand}, {at: 52.65, make: rideAway},
   {at: 55.1, make: holdField, fade: 'dip'}, {at: 57.55, make: campfire}, {at: 60.5, make: winBack, fade: 'dip'}, {at: 61.95, make: 'returnMap'},

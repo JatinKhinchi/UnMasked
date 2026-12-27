@@ -26,7 +26,7 @@ def sdf_mesh(caps, lo, hi, vox, k):
     W = np.zeros((len(V), len(bones)))
     for j, c in enumerate(caps): W[:, bones.index(c[4])] += E[:, j]
     W /= W.sum(1, keepdims=True)
-    return V, F[:, ::-1].astype(int), bones, W
+    return V, F.astype(int), bones, W  # outward-facing winding (the cut relies on it)
 
 def chain_mats(bones, parents, pivots, ang):
     M = {}

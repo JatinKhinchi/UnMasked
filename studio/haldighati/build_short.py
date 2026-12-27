@@ -37,6 +37,13 @@ make('pratap_strike', PRATAP, [ride(PRATAP, {'r': ((-0.45, 0.75, -0.1), (0.05, 1
 P2 = dict(PRATAP, sword=False, spear=True)
 make('pratap_spear', P2, [ride(P2, {'r': ((-0.55, 0.15, -0.8), (-0.1, 0.45, 0.9))}, {'_spear_dir': (0.05, 0.12, 1), 'spine_02': (-6, -14, 0)}, sword=False),
                           ride(P2, {'r': ((-0.4, 0.05, 0.9), (-0.05, -0.05, 1))}, {'_spear_dir': (0.05, -0.08, 1), 'spine_02': (14, 10, 0)}, sword=False)])
+# The cleaving stroke across to his right: frames 0 raised overhead, 1 level with the foe's head, 2 follow-through low.
+make('pratap_cleave', PRATAP, [ride(PRATAP, {'r': ((-0.7, 0.7, 0.0), (-0.15, 1, 0.05))}, {'_sword_dir': (-0.35, 0.92, -0.12)}),
+                               ride(PRATAP, {'r': ((-0.95, 0.25, 0.2), (-0.85, 0.3, 0.42))}, {'_sword_dir': (-0.95, 0.12, 0.28), 'spine_02': (6, -8, 0)}),
+                               ride(PRATAP, {'r': ((-0.75, -0.45, 0.45), (-0.55, -0.65, 0.52))}, {'_sword_dir': (-0.45, -0.8, 0.4), 'spine_02': (14, -12, 0)})])
+# the arm after the lance has left his hand
+P4 = dict(PRATAP, sword=False)
+make('pratap_throw', P4, [ride(P4, {'r': ((-0.35, -0.05, 0.93), (-0.05, -0.2, 1))}, {'spine_02': (16, 12, 0)}, sword=False)])
 P3 = dict(PRATAP, shield=False, sword=True, sword_dir=(0.05, -1.0, 0.12))
 make('pratap_stand', P3, [stand(P3, {'r': ((-0.45, -0.85, 0.1), (-0.1, -0.95, 0.3))}), stand(P3, {'r': ((-0.45, -0.85, 0.1), (-0.1, -0.95, 0.3))}, {'neck_01': (-6, 0, 0)})])
 M3 = dict(MANSINGH, sword=False, shield=False)

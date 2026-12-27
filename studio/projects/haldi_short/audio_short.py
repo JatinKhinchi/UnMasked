@@ -57,6 +57,17 @@ def clang():
     x = tl(1.2); return sum(np.sin(2 * np.pi * f * x + i) * np.exp(-x * (4 + i * 1.5)) for i, f in enumerate((523, 1187, 2093, 3011, 4123))) * np.clip(x / 0.002, 0, 1) / 3
 def whoosh(dur=0.4):
     x = tl(dur); return noise(dur, 400, 3200) * np.sin(np.pi * x / dur) ** 3
+def slash():  # blade going through: sharp hiss on top of a heavy wet thud
+    x = tl(0.55); hiss = noise(0.55, 1500, 7000) * np.exp(-x * 16); wet = noise(0.55, 120, 1100) * np.exp(-x * 7) * (1 + 0.6 * np.sin(2 * np.pi * 23 * x))
+    return norm(hiss * 0.7 + wet) * np.clip(x / 0.004, 0, 1)
+def thunk():  # point biting into wood or a shield
+    x = tl(0.3); return norm(drum(150, 0.3) * 0.8 + noise(0.3, 900, 3500) * np.exp(-x * 45))
+def whinny(dur=1.0):
+    x = tl(dur); f = 1150 - 620 * np.clip(x / dur, 0, 1) + 130 * np.sin(2 * np.pi * 13 * x) * np.clip(x * 4, 0, 1); ph = 2 * np.pi * np.cumsum(f) / sr
+    voice = np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph) + 0.35 * noise(dur, 900, 3000)
+    return voice * np.clip(x / 0.06, 0, 1) * np.clip((dur - x) / 0.35, 0, 1) / 2
+def splatter(a, b, g, count):
+    for _ in range(count): place(fx, a + rng.random() ** 1.6 * (b - a), noise(0.02, 300, 2600) * np.exp(-np.arange(int(0.02 * sr)) / 220), g * (0.4 + rng.random()))
 hoof = lambda: norm(filt(rng.standard_normal(2400), 60, 700)) * np.exp(-np.arange(2400) / 420)
 def gallop(a, b, g, period=0.53):
     at = a
@@ -73,18 +84,31 @@ gallop(13.4, 16.4, 0.07, 0.6); walk(16.6, 19.1, 0.22, 0.55); herd(19.2, 21.3, 0.
 for i in range(16): place(fx, 22.5 + rng.random() * 0.9, whoosh(0.35), 0.09)
 gallop(24.1, 26.5, 0.22); place(fx, 26.55, conch(1.7), 0.11); herd(26.6, 30.4, 0.09); gallop(30.5, 33.3, 0.18); gallop(33.4, 35.7, 0.24, 0.48)
 for at in np.arange(28.6, 30.4, 0.23): place(fx, at + rng.random() * 0.1, clang(), 0.035)
-place(fx, 36.45, whoosh(0.45), 0.45); place(fx, 36.7, clang(), 0.3); place(fx, 36.7, drum(40, 2.0), 0.5)
-place(fx, 37.75, drum(80, 0.6), 0.2); place(fx, 37.78, clang(), 0.1); place(fx, 38.0, drum(95, 0.5), 0.14)
-place(fx, 38.75, trumpet(), 0.12); gallop(38.7, 40.2, 0.2, 0.4); place(fx, 42.0, whoosh(0.5), 0.3); place(fx, 43.55, whoosh(0.55), 0.3); place(fx, 44.45, drum(130, 0.4), 0.3); place(fx, 44.5, clang(), 0.08)
-walk(45.2, 46.9, 0.2, 0.62); herd(47.0, 48.5, 0.06); gallop(48.7, 50.9, 0.08, 0.8)
-for at in np.arange(51.1, 52.6, 0.27): place(fx, at + rng.random() * 0.1, clang(), 0.06)
+# first charge strikes the line
+for at in np.arange(29.1, 30.4, 0.17): place(fx, at + rng.random() * 0.08, drum(95 + rng.random() * 40, 0.3), 0.11)
+# the cleave: blade lands at 36.35, the halves hit the ground at 38.08
+place(fx, 36.12, whoosh(0.45), 0.5); place(fx, 36.35, slash(), 0.55); place(fx, 36.35, clang(), 0.16); place(fx, 36.35, drum(40, 2.0), 0.55)
+splatter(36.4, 37.6, 0.07, 90)
+place(fx, 38.05, drum(78, 0.6), 0.3); place(fx, 38.13, drum(92, 0.5), 0.24); place(fx, 38.11, clang(), 0.07)
+# Chetak leaps, hooves land at 40.07, the elephant screams
+gallop(38.7, 39.3, 0.2, 0.3); place(fx, 39.2, whoosh(0.7), 0.2); place(fx, 40.07, drum(48, 1.2), 0.5); place(fx, 40.07, thunk(), 0.12); place(fx, 40.12, trumpet(), 0.15); place(fx, 40.3, whinny(0.8), 0.07)
+# lance leaves the hand at 42.27 and bites the howdah at 44.05
+place(fx, 42.2, whoosh(0.5), 0.42); place(fx, 42.8, whoosh(0.9), 0.16); place(fx, 43.55, whoosh(0.5), 0.34); place(fx, 44.05, thunk(), 0.45); place(fx, 44.07, drum(110, 0.4), 0.22)
+# the trunk blade catches Chetak's leg at 45.43
+place(fx, 45.24, whoosh(0.4), 0.36); place(fx, 45.43, slash(), 0.42); place(fx, 45.43, clang(), 0.09); place(fx, 45.5, whinny(1.0), 0.2); splatter(45.5, 46.6, 0.045, 36)
+walk(45.9, 46.9, 0.2, 0.62); walk(46.11, 46.9, 0.12, 0.62); herd(47.0, 48.5, 0.06); gallop(48.7, 50.9, 0.08, 0.8)
+for at in np.arange(47.05, 48.5, 0.13): place(fx, at + rng.random() * 0.07, whoosh(0.3), 0.08); place(fx, at + 0.25 + rng.random() * 0.1, thunk(), 0.04)
+# Jhala Man: three arrows, then the sword, then he falls
+for at in (51.3, 51.43, 51.6): place(fx, at - 0.17, whoosh(0.22), 0.24); place(fx, at, thunk(), 0.3)
+place(fx, 51.52, whoosh(0.35), 0.36); place(fx, 51.7, slash(), 0.45); place(fx, 51.7, clang(), 0.2); place(fx, 52.45, drum(62, 0.8), 0.38); place(fx, 52.5, thunk(), 0.12); splatter(51.75, 52.5, 0.04, 26)
+for at in (51.1, 51.95, 52.2, 52.4): place(fx, at + rng.random() * 0.06, clang(), 0.05)
 gallop(52.7, 55.0, 0.2)
 crowd = noise(T, 200, 1100) * (0.7 + 0.3 * noise(T, None, 4))
 fx += crowd * (env(26.6, 36.3, 0.4) * 0.1 + env(38.7, 45, 0.4) * 0.09 + env(47, 52.6, 0.6) * 0.09 + env(60.5, 62, 0.3) * 0.11 + env(70.8, 74.3, 0.5) * 0.06)
 crackle = np.zeros(n)
 for _ in range(240): place(crackle, 57.6 + rng.random() * 2.8, noise(0.012, 1200, 6000), 0.02 + 0.09 * rng.random() ** 3)
 fx += crackle + noise(T, 200, 900) * env(57.55, 60.5, 0.3) * 0.035
-for at in (3.65, 9.45, 13.2, 26.6, 35.75, 38.7, 47.0, 55.1, 60.5, 67.75, 74.3): place(fx, at - 0.22, whoosh(0.5), 0.12)
+for at in (3.65, 9.45, 13.2, 26.6, 38.7, 47.0, 55.1, 60.5, 67.75, 74.3): place(fx, at - 0.22, whoosh(0.5), 0.12)
 for at, g in ((0.02, 0.45), (13.38, 0.35), (26.6, 0.4), (47.2, 0.35), (65.55, 0.4)): place(fx, at, drum(42, 2.2), g)
 for at in (75.5, 77.1): place(fx, at, tone(1400, 0.12, 40, (1, 0.3)), 0.22)
 
@@ -95,7 +119,7 @@ speaking = np.convolve(speaking, np.ones(14400) / 14400, 'same')
 vrms = np.sqrt(np.mean(vo[level > 0.02] ** 2))
 mrms = np.sqrt(np.mean(music ** 2))
 music *= (vrms / mrms) * 10 ** (-17 / 20) * (1 - 0.35 * speaking) * 1.0
-fx *= (vrms / 0.09) * 0.6 * (1 - 0.25 * speaking)
+fx *= (vrms / 0.09) * 0.52 * (1 - 0.25 * speaking)
 fade = np.clip(t / 0.05, 0, 1) * np.clip((T - t) / 1.0, 0, 1)
 bed = (music + fx) * fade
 L = vo + bed; R = vo + 0.85 * bed + 0.15 * np.roll(bed, 410)

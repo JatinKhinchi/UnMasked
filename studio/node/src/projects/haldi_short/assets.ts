@@ -3,7 +3,7 @@ import {continueRender, delayRender, staticFile} from 'remotion';
 import * as THREE from 'three';
 import {Asset, Assets, NAMES} from '../haldighati/assets';
 
-const EXTRA = ['pratap_strike', 'pratap_spear', 'pratap_stand', 'mansingh_stand', 'bhil0', 'bhil1', 'bhil2', 'hakim', 'jhala', 'bahlol', 'chetak_rear', 'horse_hakim', 'horse_jhala', 'horse_bahlol', 'chetak_limp', 'raja0', 'raja1'];
+const EXTRA = ['pratap_strike', 'pratap_spear', 'pratap_stand', 'mansingh_stand', 'bhil0', 'bhil1', 'bhil2', 'hakim', 'jhala', 'bahlol', 'chetak_rear', 'horse_hakim', 'horse_jhala', 'horse_bahlol', 'chetak_limp', 'raja0', 'raja1', 'pratap_cleave', 'pratap_throw'];
 const ALL = [...NAMES, ...EXTRA];
 
 const load = async (name: string): Promise<Asset> => {

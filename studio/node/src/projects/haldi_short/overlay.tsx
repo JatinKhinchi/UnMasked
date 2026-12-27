@@ -16,7 +16,7 @@ export const CAPS: [number, number, string][] = [
   [21.5, 24.05, 'With Pratap: *Bhil* warriors'], [24.05, 26.2, 'and general *Hakim Khan Sur.*'],
   [26.9, 28.55, "Mewar's first charge"], [28.55, 30.3, 'shattered the Mughal lines.'],
   [30.5, 32.15, '*Maharana Pratap,*'], [32.15, 33.45, 'with one stroke of his sword,'], [33.45, 35.6, 'cut Mughal chief *Bahlol Khan*'], [35.75, 37.0, 'and even his horse'], [37.0, 38.55, 'into *two halves.*'],
-  [38.75, 41.35, '*Chetak* leapt at the elephant'], [41.45, 43.45, 'and Pratap hurled his spear.'],
+  [38.75, 40.05, '*Chetak* planted his hooves'], [40.05, 41.35, 'on *Man Singh\'s* elephant'], [41.45, 43.45, 'and Pratap hurled his spear.'],
   [43.6, 45.0, '*Man Singh* survived.'], [45.05, 46.95, '*Chetak* was wounded.'],
   [47.2, 48.6, 'The tide began to turn.'], [48.65, 51.0, 'Then *Jhala Man* took charge,'], [51.05, 52.65, 'gave his life,'], [52.65, 54.7, 'and bought Pratap time to leave.'],
   [55.25, 57.05, 'The Mughals held the field,'], [57.05, 59.9, 'but Pratap: never caught, never *bowed.*'],
@@ -24,13 +24,6 @@ export const CAPS: [number, number, string][] = [
   [63.45, 65.45, 'Now you tell us...'], [65.55, 67.65, 'Who *really* won?'],
   [67.8, 70.75, 'For the full Haldighati story,'], [70.75, 74.1, 'watch our full *long video.*'],
   [74.35, 76.0, '*Like* this video,'], [76.0, 79.2, 'and *subscribe* to the channel!'],
-];
-// name tags / date cards near the top: [start, end, title, sub]
-const TAGS: [number, number, string, string][] = [
-  [3.8, 5.0, 'AKBAR', 'MUGHAL EMPEROR'], [9.6, 13.0, 'MAHARANA PRATAP', 'RULER OF MEWAR'],
-  [13.55, 16.4, '18 JUNE 1576', 'HALDIGHATI PASS'], [16.8, 19.15, 'RAJA MAN SINGH', 'OF AMBER'],
-  [22.0, 24.0, 'BHIL WARRIORS', 'ARCHERS OF THE HILLS'], [24.3, 26.45, 'HAKIM KHAN SUR', "PRATAP'S GENERAL"],
-  [33.55, 35.6, 'BAHLOL KHAN', 'MUGHAL COMMANDER'], [39.0, 41.2, 'CHETAK', "PRATAP'S HORSE"], [48.85, 51.0, 'JHALA MAN', 'THE SHIELD OF MEWAR'], [62.05, 63.4, 'MEWAR', 'WON BACK'],
 ];
 const gold = '#f2c96a', ivory = '#fbf2dd';
 const shadow = '0 3px 6px rgba(0,0,0,0.95), 0 0 22px rgba(0,0,0,0.85), 0 0 3px #000';
@@ -45,19 +38,6 @@ const Caption: React.FC<{t: number}> = ({t}) => {
   return (
     <div style={{position: 'absolute', top: 1385, left: 0, width: 1080, textAlign: 'center', whiteSpace: 'nowrap', font: `700 ${size}px Lora, serif`, color: ivory, textShadow: shadow, opacity: o, transform: `scale(${0.95 + 0.05 * Math.min(1, (t - c[0]) / 0.18)})`}}>
       {c[2].split(/(\*)/).map((p, i) => { if (p === '*') { g = !g; return null; } return <span key={i} style={{color: g ? gold : ivory}}>{p}</span>; })}
-    </div>
-  );
-};
-
-const Tag: React.FC<{t: number}> = ({t}) => {
-  const c = TAGS.find(x => t >= x[0] && t < x[1]);
-  if (!c) return null;
-  const inn = Math.min(1, (t - c[0]) / 0.35), o = Math.min(inn, (c[1] - t) / 0.2);
-  return (
-    <div style={{position: 'absolute', top: 200, width: 1080, textAlign: 'center', opacity: o, transform: `translateY(${(1 - inn) * -24}px)`, textShadow: shadow}}>
-      <div style={{font: `700 ${c[2].length > 13 ? 62 : 74}px Lora, serif`, letterSpacing: 5, color: ivory}}>{c[2]}</div>
-      <div style={{height: 4, width: 340 * inn, background: gold, margin: '12px auto 14px'}} />
-      <div style={{font: '700 30px Lora, serif', letterSpacing: 7, color: gold}}>{c[3]}</div>
     </div>
   );
 };
@@ -84,20 +64,16 @@ export const Overlay: React.FC<{frame: number}> = ({frame: f}) => {
     if (c.fade === 'flash') flash = Math.max(flash, 1 - d / 6);
     if (c.fade === 'dip') dip = Math.max(dip, 1 - d / 5);
   }
-  const hitF = Math.round((35.75 + (37.45 - 35.75) * 0.56) * fps);
-  if (f >= hitF && f < hitF + 8) flash = Math.max(flash, 1 - (f - hitF) / 8);
+  // a short white blink on the frame the blade lands (shots.tsx HIT)
+  const hitF = Math.round(35.75 * fps) + 18;
+  if (f >= hitF && f < hitF + 4) flash = Math.max(flash, 0.5 * (1 - (f - hitF) / 4));
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.34) 0%, transparent 22%, transparent 62%, rgba(0,0,0,0.5) 74%, rgba(0,0,0,0.12) 90%)'}} />
       <AbsoluteFill style={{background: '#fbd9a0', opacity: flash * 0.92}} />
       <AbsoluteFill style={{background: '#000', opacity: Math.max(dip * 0.85, seg(f, durationInFrames - 8, durationInFrames) * 0.9)}} />
-      <Tag t={t} />
-      {t >= 0 && t < 3.55 && <div style={{position: 'absolute', top: 210, width: 1080, textAlign: 'center', font: '700 108px Lora, serif', color: gold, textShadow: shadow, letterSpacing: 4, transform: `scale(${1 + Math.max(0, 1 - t / 0.25) * 0.25})`}}>WHO WON?</div>}
-      {t >= 30.9 && t < 38.55 && <div style={{position: 'absolute', top: t >= 33.4 && t < 35.75 ? 420 : 190, width: 1080, textAlign: 'center', font: '700 32px Lora, serif', letterSpacing: 6, color: ivory, textShadow: shadow, opacity: seg(f, 930, 940)}}>AS FOLKLORE TELLS IT</div>}
-      {t >= 68.0 && t < 74.2 && <div style={{position: 'absolute', top: 220, width: 1080, textAlign: 'center', textShadow: shadow, opacity: seg(f, 2040, 2055)}}><div style={{font: '700 80px Lora, serif', color: ivory, letterSpacing: 4}}>FULL STORY</div><div style={{font: '700 36px Lora, serif', color: gold, letterSpacing: 8, marginTop: 10}}>ON OUR CHANNEL ▶</div></div>}
       <Buttons t={t} />
       <Caption t={t} />
-      <div style={{position: 'absolute', top: 70, width: 1080, textAlign: 'center', font: '400 22px Lora, serif', letterSpacing: 3, color: 'rgba(251,242,221,0.62)', textShadow: '0 1px 4px #000'}}>Illustrative 3D reconstruction</div>
     </AbsoluteFill>
   );
 };

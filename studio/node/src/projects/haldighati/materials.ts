@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 // Fine object-space grain so cloth, skin, hide and metal are not flat single colours.
-const grain = (m: THREE.MeshStandardMaterial, scale: number, amount: number) => {
+export const grain = <T extends THREE.Material>(m: T, scale: number, amount: number) => {
   m.onBeforeCompile = s => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
     s.fragmentShader = s.fragmentShader
