@@ -1,0 +1,29 @@
+name: align-short
+on:
+  workflow_dispatch:
+  push:
+    paths: ['studio/projects/haldi_short/vo.mp3', '.github/workflows/align-short.yml']
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install faster-whisper==1.2.1
+      - run: |
+          cd studio/projects/haldi_short
+          ffmpeg -y -v error -i vo.mp3 -ac 1 -ar 16000 /tmp/vo.wav
+          python ../../align/word_align.py transcribe /tmp/vo.wav words.json --lang hi --model large-v3
+          python ../../align/word_align.py map words.json script_hi.txt sentences.json
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add studio/projects/haldi_short
+          git commit -m "haldi short: VO word timestamps" || true
+          git pull --rebase origin main
+          git push origin HEAD:main
