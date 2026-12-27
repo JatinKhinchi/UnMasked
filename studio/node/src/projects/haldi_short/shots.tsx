@@ -124,7 +124,7 @@ const column: Make = (a, f, d) => {
 };
 const bhils: Make = (a, f, d) => {
   const t = k(f, d), bx = -13, bz = -62, y = H(-13, -62);
-  const men: [string, number, number, number][] = [['bhil0', 0, 0, 1.5], ['bhil1', -1.5, -1.7, 2.3], ['bhil2', -2.6, 1.2, 0.95]];
+  const men: [string, number, number, number][] = [['bhil0', 0.25, 0.2, 1.35], ['bhil1', -0.15, -1.45, 2.3], ['bhil2', -1.9, 0.05, 2.75]];
   return {set: 'field', scene: (
     <Field target={[bx, y + 1.5, bz]} size={9}>
       {men.map(([n, dx, dz, up], i) => (
