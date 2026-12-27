@@ -325,7 +325,7 @@ const lance: Make = (a, f, d) => {
   const p = clamp((f - rel) / (d - rel)) * 0.62;
   const at = from.clone().lerp(to, p), dir = to.clone().sub(from);
   const thrown = f >= rel;
-  return {set: 'field', scene: leapScene(a, f, 1, thrown ? 'pratap_throw' : 'pratap_spear', thrown ? 0 : f >= rel - 5 ? 1 : 0, seg(f, d * 0.75, d), thrown ? <Spear at={at} dir={dir} /> : null),
+  return {set: 'field', scene: leapScene(a, f, 1, thrown ? 'pratap_throw' : 'pratap_spear', thrown ? 0 : f >= rel - 5 ? 1 : 0, 0, thrown ? <Spear at={at} dir={dir} /> : null),
     pos: v3([3.9, y + 4.1, EZ + 8.0], [3.0, y + 4.0, EZ + 7.0], t).add(shake(f - rel, 0.08)), look: V(1.05, y + 3.15, EZ), fov: 54, near: 0.1, aperture: 6};
 };
 const duck: Make = (a, f, d) => {

@@ -151,7 +151,7 @@ export const Spear: React.FC<{at: THREE.Vector3; dir: THREE.Vector3}> = ({at, di
 // Sword lashed to the elephant's trunk: grip at `at`, blade running along `dir`.
 export const TrunkBlade: React.FC<{at: THREE.Vector3; dir: THREE.Vector3}> = ({at, dir}) => (
   <group position={at} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir.clone().normalize())}>
-    <mesh position={[0, 0, 0]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.085, 0.085, 0.34, 10]} /><meshStandardMaterial color="#7a2e16" /></mesh>
+    <mesh position={[0, 0, 0]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.085, 0.085, 0.34, 10]} /><meshStandardMaterial color="#47210f" /></mesh>
     <mesh position={[0, 0, 0.2]}><boxGeometry args={[0.07, 0.32, 0.06]} /><meshStandardMaterial color="#c99b4a" metalness={0.85} roughness={0.3} /></mesh>
     {[0, 1, 2].map(i => <mesh key={i} position={[0, -i * i * 0.025, 0.41 + i * 0.3]} rotation={[i * 0.1, 0, 0]} castShadow><boxGeometry args={[0.024, 0.13 - i * 0.012, 0.33]} /><meshStandardMaterial color="#dfe4ea" metalness={0.9} roughness={0.22} /></mesh>)}
     <mesh position={[0, -0.13, 1.21]} rotation={[Math.PI / 2 + 0.3, 0, 0]} scale={[0.25, 1, 1]}><coneGeometry args={[0.055, 0.22, 8]} /><meshStandardMaterial color="#dfe4ea" metalness={0.9} roughness={0.22} /></mesh>
