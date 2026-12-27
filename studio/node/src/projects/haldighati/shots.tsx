@@ -7,17 +7,17 @@ import {Crowd, Inst, Model, Mounted} from './models';
 import {height, lerp, LOOKOUT, rnd, seg, v3} from './util';
 
 export type Shot = {set: string; scene: React.ReactNode; pos: THREE.Vector3; look: THREE.Vector3; fov: number; near?: number; focus?: number; aperture: number; exposure?: number; tint?: [number, number, number]};
-type Lists = Record<string, Inst[]>;
-const push = (l: Lists, k: string, i: Inst) => (l[k] ??= []).push(i);
-const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-const local = (p: THREE.Vector3, ry: number, o: number[]) => V(o[0], o[1], o[2]).applyAxisAngle(V(0, 1, 0), ry).add(p);
+export type Lists = Record<string, Inst[]>;
+export const push = (l: Lists, k: string, i: Inst) => (l[k] ??= []).push(i);
+export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+export const local = (p: THREE.Vector3, ry: number, o: number[]) => V(o[0], o[1], o[2]).applyAxisAngle(V(0, 1, 0), ry).add(p);
 
-type Side = 'raj' | 'mug';
-const foot = (l: Lists, side: Side, n: number, x: number, z: number, ry: number, f: number, moving = true) => {
+export type Side = 'raj' | 'mug';
+export const foot = (l: Lists, side: Side, n: number, x: number, z: number, ry: number, f: number, moving = true) => {
   const k = Math.floor(rnd(n * 7 + (side === 'raj' ? 1 : 2)) * 6);
   push(l, `${side}foot${k}`, {x, y: height(x, z) - 0.02, z, ry: ry + (rnd(n) - 0.5) * 0.25, s: 0.95 + rnd(n + 5) * 0.1, frame: (moving ? f * 0.25 : 1) + rnd(n + 9) * 8});
 };
-const rider = (a: Assets, l: Lists, side: Side, n: number, x: number, z: number, ry: number, f: number, rate = 0.6) => {
+export const rider = (a: Assets, l: Lists, side: Side, n: number, x: number, z: number, ry: number, f: number, rate = 0.6) => {
   const h = Math.floor(rnd(n * 3 + 1) * 3), r = Math.floor(rnd(n * 5 + 2) * 3);
   const horse = a[`${side}horse${h}`];
   const frame = Math.floor(f * rate + rnd(n + 3) * 12) % 12;
@@ -29,7 +29,7 @@ const rider = (a: Assets, l: Lists, side: Side, n: number, x: number, z: number,
   push(l, `${side}rider${r}`, {x: x + Math.sin(ry) * off, y: y + (sy + 0.07 - pel[1]) * s, z: z + Math.cos(ry) * off, ry, s, frame: 0});
 };
 // Block formation: infantry with riders mixed through it.
-const formation = (a: Assets, l: Lists, side: Side, o: {x?: number; z: number; rows: number; cols: number; dx?: number; dz?: number; f: number; speed?: number; seed?: number; riderEvery?: number; moving?: boolean}) => {
+export const formation = (a: Assets, l: Lists, side: Side, o: {x?: number; z: number; rows: number; cols: number; dx?: number; dz?: number; f: number; speed?: number; seed?: number; riderEvery?: number; moving?: boolean}) => {
   const dir = side === 'raj' ? 1 : -1, ry = side === 'raj' ? 0 : Math.PI;
   for (let r = 0; r < o.rows; r++) for (let c = 0; c < o.cols; c++) {
     const n = (o.seed ?? 0) + r * 100 + c;
@@ -39,16 +39,16 @@ const formation = (a: Assets, l: Lists, side: Side, o: {x?: number; z: number; r
     else foot(l, side, n, x, z, ry, o.f, o.moving ?? true);
   }
 };
-const Army: React.FC<{a: Assets; l: Lists}> = ({a, l}) => (
+export const Army: React.FC<{a: Assets; l: Lists}> = ({a, l}) => (
   <>{Object.keys(a).filter(k => /^(raj|mug)(foot|rider|horse)/.test(k)).map(k => <Crowd key={k} a={a[k]} list={l[k] ?? []} />)}</>
 );
-const banners = (f: number, side: Side, z: number, n: number, x0 = 0, spread = 26, seed = 0) =>
+export const banners = (f: number, side: Side, z: number, n: number, x0 = 0, spread = 26, seed = 0) =>
   Array.from({length: n}).map((_, i) => {
     const x = x0 + (i / Math.max(1, n - 1) - 0.5) * spread + (rnd(i + seed) - 0.5) * 2, zz = z + (rnd(i + seed + 4) - 0.5) * 6;
     return <Banner key={`${side}${seed}${i}`} f={f} position={[x, height(x, zz), zz]} kind={side === 'raj' ? 'mewar' : i % 2 ? 'mughal' : 'mughal2'} ry={-0.25 + rnd(i) * 0.5} h={3.6 + rnd(i + 2) * 1.6} seed={i * 2} />;
   });
 
-const Field: React.FC<{target: [number, number, number]; size?: number; sun?: THREE.Vector3; children: React.ReactNode; near?: number; far?: number}> = ({target, size = 30, sun = SUN, children, near = 70, far = 330}) => (
+export const Field: React.FC<{target: [number, number, number]; size?: number; sun?: THREE.Vector3; children: React.ReactNode; near?: number; far?: number}> = ({target, size = 30, sun = SUN, children, near = 70, far = 330}) => (
   <>
     <fog attach="fog" args={['#dca56a', near, far]} />
     <EnvLight top="#51688f" mid="#eab37a" low="#7a5230" />
@@ -61,7 +61,7 @@ const Field: React.FC<{target: [number, number, number]; size?: number; sun?: TH
   </>
 );
 
-const Elephant: React.FC<{a: Assets; f: number; pos: THREE.Vector3; ry: number}> = ({a, f, pos, ry}) => {
+export const Elephant: React.FC<{a: Assets; f: number; pos: THREE.Vector3; ry: number}> = ({a, f, pos, ry}) => {
   const i = Math.floor(f * 0.35) % 12;
   const y = a.elephant.saddle![i][1];
   const ms = a.mansingh.pelvis!, mh = a.mahout.pelvis!;

@@ -3,7 +3,7 @@ import {useFrame, useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {W, H} from './const';
 
-const frag = `
+const frag = (W: number, H: number) => `
 uniform sampler2D tColor; uniform sampler2D tDepth; uniform float near; uniform float far; uniform float focus; uniform float aperture; uniform float exposure; uniform vec3 tint;
 varying vec2 vUv;
 float dist(vec2 uv){float d=texture2D(tDepth,uv).x; return (near*far)/(far-d*(far-near));}
@@ -32,15 +32,15 @@ void main(){
   gl_FragColor=vec4(col,1.0);
 }`;
 
-export const Post: React.FC<{focus: number; aperture: number; exposure?: number; tint?: [number, number, number]}> = ({focus, aperture, exposure = 1, tint = [1, 1, 1]}) => {
+export const Post: React.FC<{focus: number; aperture: number; exposure?: number; tint?: [number, number, number]; w?: number; h?: number}> = ({focus, aperture, exposure = 1, tint = [1, 1, 1], w: pw = W, h: ph = H}) => {
   const {gl, scene, camera} = useThree();
   const res = useMemo(() => {
-    const rt = new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, samples: 4});
-    rt.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedIntType);
+    const rt = new THREE.WebGLRenderTarget(pw, ph, {type: THREE.HalfFloatType, samples: 4});
+    rt.depthTexture = new THREE.DepthTexture(pw, ph, THREE.UnsignedIntType);
     const mat = new THREE.ShaderMaterial({
       uniforms: {tColor: {value: rt.texture}, tDepth: {value: rt.depthTexture}, near: {value: 0.1}, far: {value: 1000}, focus: {value: 10}, aperture: {value: 4}, exposure: {value: 1}, tint: {value: new THREE.Vector3(1, 1, 1)}},
       vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=vec4(position.xy,0.0,1.0);}',
-      fragmentShader: frag, depthTest: false, depthWrite: false,
+      fragmentShader: frag(pw, ph), depthTest: false, depthWrite: false,
     });
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
     quad.frustumCulled = false;

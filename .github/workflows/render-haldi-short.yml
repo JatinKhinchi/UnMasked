@@ -1,0 +1,67 @@
+name: render-haldi-short
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.* scikit-image==0.26.0
+      - run: |
+          python studio/haldighati/build_assets.py studio/node/public/haldighati
+          python studio/haldighati/build_short.py studio/node/public/haldighati
+      - name: render frame range
+        working-directory: studio/node
+        run: |
+          npm ci --legacy-peer-deps
+          npx remotion browser ensure
+          a=$(( ${{ matrix.shard }} * 119 ))
+          b=$(( a + 118 ))
+          if [ $b -gt 2375 ]; then b=2375; fi
+          npx remotion render src/index.ts HaldiShort part_$(printf %02d ${{ matrix.shard }}).mp4 --frames=$a-$b --gl=swangle --concurrency=1 --crf=17 --muted --timeout=300000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: studio/node/part_*.mp4
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install numpy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          merge-multiple: true
+      - name: join, mix, check
+        run: |
+          for f in parts/part_*.mp4; do echo "file '$f'"; done > list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy video.mp4
+          python studio/projects/haldi_short/audio_short.py studio/projects/haldi_short/vo.mp3 audio.wav | tee qc.txt
+          ffmpeg -y -v error -i video.mp4 -i audio.wav -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart UnMasked_Haldighati_Short.mp4
+          python studio/qc/qc_video.py UnMasked_Haldighati_Short.mp4 --duration 79.2 --cuts 1.75,3.65,5,6.62,9.45,11.25,13.2,16.5,19.2,21.42,24.05,26.6,28.55,30.45,33.4,35.75,37.45,38.7,41.4,43.55,45,47,48.6,51,52.65,55.1,57.55,60.5,61.95,63.45,65.45,67.75,70.75,74.3 --out qc | tee -a qc.txt
+          python studio/qc/tile_check.py UnMasked_Haldighati_Short.mp4 | tee -a qc.txt
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create haldishort-run${{ github.run_number }} UnMasked_Haldighati_Short.mp4 qc.txt qc/contact.png --title "Haldighati Short run ${{ github.run_number }}" --notes "9:16, 1080x1920, 30 fps"

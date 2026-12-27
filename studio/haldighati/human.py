@@ -64,7 +64,7 @@ def bones_matrices(V, pose):
         P = get(p) if p else np.eye(4)
         L = np.eye(4)
         if n in pose:
-            R = rot(*pose[n]); h = heads[n]
+            R = pose[n] if isinstance(pose[n], np.ndarray) else rot(*pose[n]); h = heads[n]
             L[:3, :3] = R; L[:3, 3] = h - R @ h
         M[n] = P @ L; return M[n]
     for n in NAMES: get(n)
@@ -96,6 +96,18 @@ def pose_walk(ph):
 
 def pose_point():
     return {'upperarm_l': (0, 0, -34), 'lowerarm_l': (-20, 0, 0), 'upperarm_r': (-38, 0, 30), 'lowerarm_r': (-42, 0, 0), 'neck_01': (8, -6, 0), 'thigh_l': (0, 0, 3), 'thigh_r': (0, 0, -3)}
+
+def _between(a, b):
+    a = a / np.linalg.norm(a); b = b / np.linalg.norm(b); v = np.cross(a, b); c = float(a @ b)
+    K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + K + K @ K / (1 + c + 1e-9)
+
+def aim(V, side, upper, fore):
+    """Arm pose from world directions (x = character's left, y up, z forward) for upper arm and forearm."""
+    sh, el, ha = (joint(V, f'joint-{side}-{j}') for j in ('shoulder', 'elbow', 'hand'))
+    R1 = _between(el - sh, np.asarray(upper, float))
+    R2 = _between(ha - el, R1.T @ np.asarray(fore, float))
+    return {f'upperarm_{side}': R1, f'lowerarm_{side}': R2}
 
 # ---------------- clothing ----------------
 BODY_F = np.array(F['body'])
@@ -331,7 +343,7 @@ def build_human(look, poses, lod=0.0):
 
     frames = []
     for fi, pose in enumerate(poses):
-        M, heads = bones_matrices(V, grip(pose, 64, 76) if look.get('sword') or look.get('spear') or look.get('shield') else grip(pose, 16, 16))
+        M, heads = bones_matrices(V, grip(pose, 64, 76) if look.get('sword') or look.get('spear') or look.get('shield') or look.get('bow') else grip(pose, 16, 16))
         P = skin(Vc, WM, M)
         base_m = Mesh(); base_m.V = P; base_m.C = C; base_m.F = allf[~ismetal]
         metal_m = Mesh(); metal_m.V = P; metal_m.C = C; metal_m.F = allf[ismetal]; metal_m.metal = True
@@ -343,7 +355,7 @@ def build_human(look, poses, lod=0.0):
             h = M[f'hand_{side}']; p = joint(V, f'joint-{side}-hand'); p2 = joint(V, f'joint-{side}-hand-2') if f'joint-{side}-hand-2' in G else p
             return (h[:3, :3] @ ((p + p2) / 2) + h[:3, 3])
         if look.get('sword'):
-            h = hand('r'); d = np.array(look.get('sword_dir', (0.05, 0.75, 0.66)), float); d /= np.linalg.norm(d)
+            h = hand('r'); d = np.array(pose.get('_sword_dir', look.get('sword_dir', (0.05, 0.75, 0.66))), float); d /= np.linalg.norm(d)
             side = np.cross(d, (1, 0, 0)); side /= np.linalg.norm(side)
             parts.append(tube([h - d * 0.7, h + d * 0.55], 0.13, (72, 40, 26), 8))
             for q in (tube([h - d * 0.8, h - d * 0.68], [0.24, 0.2], gold, 10), tube([h + d * 0.55 - side * 0.45, h + d * 0.55 + side * 0.45], 0.09, gold, 8),
@@ -351,12 +363,23 @@ def build_human(look, poses, lod=0.0):
                 q.metal = True; parts.append(q)
         if look.get('spear'):
             h = hand('r')
-            parts.append(tube([h + (0, -5.5, -0.3), h + (0, 13, 0.7)], 0.11, (112, 78, 44), 6))
-            q = tube([h + (0, 13, 0.7), h + (0, 13.6, 0.72), h + (0, 14.6, 0.76)], [0.09, 0.26, 0.005], (190, 192, 196), 5, flat=0.3); q.metal = True; parts.append(q)
+            sd = np.array(pose.get('_spear_dir', (0.0, 1.0, 0.054)), float); sd /= np.linalg.norm(sd)
+            parts.append(tube([h - sd * 5.5, h + sd * 13], 0.11, (112, 78, 44), 6))
+            q = tube([h + sd * 13, h + sd * 13.6, h + sd * 14.6], [0.09, 0.26, 0.005], (190, 192, 196), 5, flat=0.3); q.metal = True; parts.append(q)
             if look.get('pennon'):
-                top = h + (0, 12.8, 0.68)
+                top = h + sd * 12.8
                 P2 = np.array([[top + (0, -v * (2.2 - 1.6 * u), -u * 3.4) + np.array((0.25 * np.sin(u * 7 + fi * 0.8), 0, 0)) for u in np.linspace(0, 1, 9)] for v in np.linspace(0, 1, 4)])
                 parts.append(Mesh.grid(P2, np.array(look['pennon']), double=True))
+        if look.get('bow'):
+            h = hand('l'); pull = hand('r')
+            tips = [h + np.array((0, 5.2, -1.3)), h + np.array((0, -5.2, -1.3))]
+            parts.append(tube([tips[0], h + np.array((0, 3.0, 0.1)), h + np.array((0, 0, 0.45)), h + np.array((0, -3.0, 0.1)), tips[1]], [0.05, 0.13, 0.17, 0.13, 0.05], (104, 68, 34), 8))
+            nock = pull if look.get('drawn') else h + np.array((0, 0, -1.3))
+            parts.append(tube([tips[0], nock, tips[1]], 0.035, (226, 220, 205), 4))
+            if look.get('drawn'):
+                d = h - nock; d /= np.linalg.norm(d)
+                parts.append(tube([nock, h + d * 1.6], 0.06, (150, 110, 70), 5))
+                q = tube([h + d * 1.6, h + d * 2.3], [0.16, 0.005], (190, 192, 196), 5, flat=0.35); q.metal = True; parts.append(q)
         if look.get('shield'):
             h = (hand('l') * 0.7 + (M['lowerarm_l'][:3, :3] @ joint(V, 'joint-l-elbow') + M['lowerarm_l'][:3, 3]) * 0.3)
             nrm = np.array(look.get('shield_n', (0.82, 0.0, 0.57)), float); nrm /= np.linalg.norm(nrm)

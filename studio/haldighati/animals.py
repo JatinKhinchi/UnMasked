@@ -73,6 +73,17 @@ for s, sx in (('l', 1), ('r', -1)):
 
 def horse_pose(gait, p):
     ang = {}; bob = 0.0; pitch = 0.0
+    if gait == 'rear':  # front end raised, forelegs folded and pawing, hind legs under the body
+        k = np.sin(2 * np.pi * p)
+        ang = {'body': (-36 - 3 * k, 0, 0), 'neck': (12 + 4 * k, 0, 0), 'head': (8, 0, 0),
+               'hl1': (30, 0, 0), 'hl2': (-22, 0, 0), 'hl3': (20, 0, 0), 'hr1': (36, 0, 0), 'hr2': (-26, 0, 0), 'hr3': (22, 0, 0),
+               'fl1': (-42 - 14 * k, 0, 0), 'fl2': (92 + 14 * k, 0, 0), 'fl3': (30, 0, 0), 'fr1': (-30 + 14 * k, 0, 0), 'fr2': (100 - 14 * k, 0, 0), 'fr3': (30, 0, 0)}
+        return ang, 0.0
+    if gait == 'limp':  # slow, head low, left foreleg held up
+        w = 2 * np.pi * p
+        ang = {'neck': (34 + 3 * np.sin(w), 0, 0), 'head': (-6, 0, 0), 'fl1': (-10 + 5 * np.sin(w), 0, 0), 'fl2': (58 + 8 * np.sin(w), 0, 0), 'fl3': (26, 0, 0),
+               'fr1': (6 * np.sin(w), 0, 0), 'hl1': (-7 * np.sin(w), 0, 0), 'hr1': (7 * np.sin(w), 0, 0), 'body': (2 + np.sin(w), 0, 2)}
+        return ang, 0.012 * np.sin(2 * w)
     if gait == 'stand':
         ang = {'neck': (np.sin(2 * np.pi * p) * 2.0, 0, 0), 'head': (np.sin(2 * np.pi * p + 1) * 3.0, 0, 0)}
     else:
@@ -176,12 +187,18 @@ def build_horse(coat, mane, gait, nframes, tack='rajput', vox=0.022, lod=0.0, ar
         for metal in (False, True):
             mm = Mesh.merge([p for p in parts if p.metal == metal]); mm.metal = metal; mm.V = mm.V + (0, bob, 0); pair.append(mm)
         frames.append(pair)
+    lift = []
+    for i in range(nframes):
+        lift.append(0.0 if gait != 'rear' else -min(f[0].V[:, 1].min() for f in [frames[i]]))
+        if lift[-1]:
+            for mm in frames[i]:
+                if len(mm.V): mm.V = mm.V + (0, lift[-1], 0)
     if lod: frames = cluster(frames, lod)
     saddle_path = []
     for i in range(nframes):
         ang, bob = horse_pose(gait, i / nframes); M = chain_mats(bones, PAR, PIV, ang)['body']
         p = M[:3, :3] @ np.array((0, 1.56, -0.03)) + M[:3, 3]
-        saddle_path.append([float(p[0]), float(p[1] + bob), float(p[2]), float(ang['body'][0])])
+        saddle_path.append([float(p[0]), float(p[1] + bob + lift[i]), float(p[2]), float(ang['body'][0])])
     return frames, saddle_path
 
 # ------------------------------------------------ elephant
