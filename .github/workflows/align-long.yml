@@ -22,7 +22,9 @@ jobs:
           ffmpeg -y -v error -i studio/projects/haldi_long/vo${{ matrix.part }}.mp3 -ac 1 -ar 16000 /tmp/vo.wav
           python studio/align/word_align.py transcribe /tmp/vo.wav words${{ matrix.part }}.json --lang hi --model large-v3
       - uses: actions/upload-artifact@v4
-        with: { name: words${{ matrix.part }}, path: words${{ matrix.part }}.json }
+        with:
+          name: words${{ matrix.part }}
+          path: words${{ matrix.part }}.json
   merge:
     needs: transcribe
     runs-on: ubuntu-latest
