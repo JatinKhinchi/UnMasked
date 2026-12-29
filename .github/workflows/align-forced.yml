@@ -1,0 +1,28 @@
+name: align-forced
+on:
+  workflow_dispatch:
+  push:
+    paths: ['studio/align/forced_align.py', '.github/workflows/align-forced.yml']
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install uroman numpy
+      - run: python studio/align/forced_align.py studio/projects/haldi_long
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add studio/projects/haldi_long
+          git commit -m "haldi long: forced-aligned word times" || true
+          git pull --rebase origin main
+          git push origin HEAD:main

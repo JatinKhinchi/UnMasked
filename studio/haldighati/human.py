@@ -198,7 +198,7 @@ def build_human(look, poses, lod=0.0):
     stub = sk & (y < nose[1] - 0.2) & (y > 5.9) & (z > 0.55) & ~lips
     C[stub] *= (1 - look.get('stubble', 0.22))
     scalp = sk & (((y > ey + 0.55) & (z < lm['zf'] - 0.25)) | ((y > ey - 0.55) & (z < 0.45)))
-    C[scalp] = (32, 22, 18)
+    C[scalp] = look.get('hair', (32, 22, 18))
     lid = sk & (np.abs(y - ey) < 0.2) & (np.abs(np.abs(x) - abs(lm['eL'][0])) < 0.25) & (z > 0.9)
     C[lid] *= 0.94
     for e in (lm['eL'], lm['eR']):
@@ -218,6 +218,7 @@ def build_human(look, poses, lod=0.0):
         w = np.zeros((len(mesh.V), len(NAMES))); w[:, NAMES.index(bone)] = 1; extra.append((mesh, w))
     body = V[list(G['body'])]
     hair = look.get('hair', (26, 18, 14))
+    dy = lm['top'] - V0[list(G['body'])][:, 1].max()  # shorter / taller body shapes shift the fixed heights
     # eyebrows
     for sgn in (-1, 1):
         pts = []
@@ -226,7 +227,7 @@ def build_human(look, poses, lod=0.0):
             pts.append((bx, by, surf_z(body, bx, by, 0.05) + 0.012))
         bind(tube(pts, [0.028, 0.04, 0.042, 0.038, 0.03, 0.022, 0.01], hair, 6), 'head')
     # moustache
-    ms = look.get('moustache', 1.0)
+    ms = 0 if look.get('female') else look.get('moustache', 1.0)
     if ms:
         for sgn in (-1, 1):
             pts = []
@@ -238,11 +239,13 @@ def build_human(look, poses, lod=0.0):
             rad = np.array([0.055, 0.082, 0.072, 0.055, 0.038, 0.024, 0.008])[:len(pts)] * (0.7 + 0.3 * ms)
             bind(tube(pts, rad, hair, 8), 'head')
     if look.get('beard'):
-        for i in range(70):
-            a = (i / 69 - 0.5) * 2.4
+        blen, bn = look.get('beard_len', 1.0), look.get('beard_n', 70)
+        for i in range(bn):
+            a = (i / (bn - 1) - 0.5) * look.get('beard_w', 2.4)
             bx = 0.62 * np.sin(a); by = nose[1] - 0.62 - 0.14 * np.cos(a) + 0.28 * abs(np.sin(a)) ** 2
             bz = surf_z(body, bx, by, 0.09)
-            bind(tube([(bx, by + 0.12, bz - 0.02), (bx * 1.02, by - 0.06, bz + 0.03), (bx * 0.98, by - 0.2, bz - 0.04)], [0.06, 0.05, 0.008], look['beard'], 5), 'head')
+            dl = blen * (1 - 0.5 * abs(a) / 1.4) if blen > 1 else blen
+            bind(tube([(bx, by + 0.12, bz - 0.02), (bx * 1.02, by - 0.06 * dl, bz + 0.03), (bx * 0.98 * max(0.3, 1 - 0.25 * (dl - 1)), by - 0.2 * dl, bz - 0.04)], [0.06, 0.05, 0.008], look['beard'], 5), 'head')
     cz = (lm['zf'] + lm['zb']) / 2; rx = lm['rx']; rz = (lm['zf'] - lm['zb']) / 2
     hat = look.get('turban')
     if hat:
@@ -271,6 +274,58 @@ def build_human(look, poses, lod=0.0):
             for sgn in (-1, 1):
                 pts = [(sgn * rx * 1.14 * np.sin(a), base + 0.22, cz + rz * 1.2 * np.cos(a)) for a in np.linspace(0, 1.5, 12)]
                 bind(tube(pts, 0.045, gold, 6), 'head')
+    if look.get('cone'):  # tall cap rising out of the turban (Timurid / Safavid styles)
+        base = ey + 1.25 * look.get('tsize', 1.0)
+        bind(tube([(0, base, cz), (0, base + look.get('cone_h', 1.0) * 0.6, cz - 0.02), (0, base + look.get('cone_h', 1.0), cz - 0.05)], [rx * 0.55, rx * 0.32, 0.02], look['cone'], 16), 'head')
+        if look.get('baton'): bind(tube([(0, base + look.get('cone_h', 1.0), cz - 0.05), (0, base + look.get('cone_h', 1.0) + 0.8, cz - 0.1)], [0.09, 0.07], (150, 30, 30), 10), 'head')
+    if look.get('cap'):  # fur-edged or cloth cap
+        base = ey + 0.55
+        bind(ellipsoid((0, base, cz), (rx + 0.1, 0.95, rz + 0.1), look['cap'], 24, 12, hemi=True), 'head')
+        rng = np.random.default_rng(9)
+        for i in range(160):
+            a = rng.random() * 6.283; yy = base + rng.random() * 0.28 - 0.1
+            bind(ellipsoid((np.sin(a) * (rx + 0.16), yy, cz + np.cos(a) * (rz + 0.16)), (0.13, 0.11, 0.13), np.array(look.get('fur', (80, 56, 36))) * (0.7 + 0.6 * rng.random()), 6, 4), 'head')
+    if look.get('longhair') or look.get('female'):
+        rng = np.random.default_rng(look.get('seed', 3) + 1)
+        base = ey + 0.55
+        bind(ellipsoid((0, base + 0.05, cz - 0.12), (rx + 0.06, 0.95, rz + 0.02), np.array(hair), 24, 12, hemi=True), 'head')
+        drop = look.get('longhair', 2.6)
+        for i in range(90):
+            a = np.pi * (0.55 + 0.9 * rng.random()); px, pz = np.sin(a) * (rx + 0.04), cz + np.cos(a) * (rz + 0.04)
+            bind(tube([(px * 0.8, base + 0.5, pz * 0.9), (px * 1.04, base - 0.4, pz - 0.05), (px * 0.95, base - drop * (0.7 + 0.3 * rng.random()), pz - 0.25)], [0.09, 0.1, 0.02], np.array(hair) * (0.8 + 0.4 * rng.random()), 5), 'head')
+    if look.get('female'):
+        bind(ellipsoid((0, ey - 0.35, cz - rz - 0.15), (0.62, 0.55, 0.45), hair, 16, 10), 'head')  # bun
+        for sgn in (-1, 1): bind(ellipsoid((sgn * rx * 0.98, ey - 0.75, cz + 0.02), (0.13, 0.17, 0.1), gold, 10, 6), 'head')
+        bind(ellipsoid((0, ey + 0.5, lm['zf'] + 0.03), (0.07, 0.07, 0.03), (150, 20, 26), 8, 6), 'head')  # bindi
+        bind(tube([(np.sin(a) * (rx + 0.08), ey + 0.62 + 0.25 * abs(np.sin(a)), cz + np.cos(a) * (rz + 0.1)) for a in np.linspace(-1.5, 1.5, 24)], 0.035, gold, 6), 'head')
+    if look.get('topknot'):
+        bind(ellipsoid((0, lm['top'] + 0.35, cz - 0.15), (0.5, 0.55, 0.5), hair, 16, 10), 'head')
+    if look.get('band_head'):  # cloth head band, optionally with feathers
+        for yy in (ey + 0.62, ey + 0.8):
+            bind(torus_arc((0, yy, cz), rx + 0.07, rz + 0.09, 0.09, look['band_head'], 0, 2 * np.pi), 'head')
+        for k in range(look.get('feathers', 0)):
+            a = 2.0 + k * 0.35
+            px, pz = np.sin(a) * (rx + 0.1), cz + np.cos(a) * (rz + 0.1)
+            bind(tube([(px, ey + 0.8, pz), (px * 1.25, ey + 1.9, pz - 0.2), (px * 1.4, ey + 2.6, pz - 0.5)], [0.05, 0.16, 0.01], (228, 220, 200) if k % 2 else (60, 46, 36), 6, flat=0.25), 'head')
+    if look.get('odhni'):  # veil over the head falling down the back
+        col = np.array(look['odhni'], float)
+        a = np.linspace(np.pi * 0.36, np.pi * 1.64, 34)
+        rows = [(lm['top'] + 0.25, 0.35, 0.05), (ey + 0.85, 1.12, 0.14), (ey - 0.4, 1.22, 0.2), (ey - 1.7, 1.75, 0.3), (ey - 3.4, 2.3, 0.45), (ey - 5.6, 2.2, 0.6)]
+        P = np.array([[(np.sin(t) * rx * k * (1 + 0.03 * np.sin(t * 16)), yy, cz - off + np.cos(t) * rz * min(k, 1.35)) for t in a] for yy, k, off in rows])
+        C_ = np.zeros((len(rows), len(a), 3)) + col; C_[:, :2] = gold; C_[:, -2:] = gold; C_[-1] = gold
+        m = Mesh.grid(P, C_.reshape(-1, 3), double=True)
+        w = np.zeros((len(m.V), len(NAMES)))
+        for vi, p_ in enumerate(m.V):
+            t = np.clip((ey - 1.2 - p_[1]) / 2.0, 0, 1)
+            w[vi, NAMES.index('head')] = 1 - t; w[vi, NAMES.index('spine_02')] = t
+        extra.append((m, w))
+    if look.get('shawl'):  # cloth crossing from the left shoulder to the right hip and back
+        for sh_off in np.linspace(-0.28, 0.28, 5):
+            pts = []
+            for t, (px, py) in enumerate([(1.05, 5.25), (0.55, 4.3), (-0.1, 3.3), (-0.75, 2.3), (-1.1, 1.5)]):
+                pts.append((px + sh_off, py + dy + sh_off * 0.5, surf_z(body, px + sh_off, py + dy, 0.3) + 0.3))
+            bind(tube(pts, 0.14, look['shawl'], 6), 'spine_02')
+        bind(tube([(1.1, 5.3 + dy, 0.2), (1.25, 4.0 + dy, -0.95), (1.3, 2.2 + dy, -1.05), (1.35, 0.6 + dy, -1.0)], [0.25, 0.3, 0.33, 0.3], look['shawl'], 6, flat=0.3), 'spine_02')
     if look.get('helmet'):
         base = ey + 0.5; hc = look['helmet']
         m = ellipsoid((0, base, cz), (rx + 0.13, 1.05, rz + 0.13), hc, 28, 14, hemi=True); m.metal = True; bind(m, 'head')
@@ -286,7 +341,7 @@ def build_human(look, poses, lod=0.0):
         for r, drop, col, sz in ((0.78, 0.9, (232, 224, 205), 0.075), (0.9, 1.7, gold, 0.085)):
             for a in np.linspace(0, 2 * np.pi, 60):
                 px = np.sin(a) * r; front = max(0, np.cos(a))
-                py = 5.75 - drop * front ** 2
+                py = 5.75 + dy - drop * front ** 2
                 pz = surf_z(body, px * 0.9, py, 0.2) + 0.25 if np.cos(a) > 0 else -0.2
                 bind(ellipsoid((px, py, pz), (sz, sz, sz), col, 6, 4), 'spine_03')
     if look.get('engrave'):
@@ -305,7 +360,7 @@ def build_human(look, poses, lod=0.0):
                 m.metal = True; bind(m, f'upperarm_{side_}')
                 m = torus_arc(c_, 0.67 - 0.07 * k, 0.73 - 0.06 * k, 0.05, gold, 0, 2 * np.pi, 28); m.metal = True; bind(m, f'upperarm_{side_}')
     if look.get('medallion'):
-        my_ = 3.75; mz = surf_z(body, 0, my_, 0.3) + 0.3
+        my_ = 3.75 + dy; mz = surf_z(body, 0, my_, 0.3) + 0.3
         for r, th in ((0.85, 0.075), (0.6, 0.05), (0.3, 0.05)):
             pts = [(r * np.cos(a), my_ + r * np.sin(a), mz - r * r * 0.22) for a in np.linspace(0, 2 * np.pi, 40)]
             m = tube(pts, th, gold, 7, cap=False); m.metal = True; bind(m, 'spine_03')
@@ -313,7 +368,7 @@ def build_human(look, poses, lod=0.0):
         for a in np.linspace(0, 2 * np.pi, 17)[:-1]:
             m = ellipsoid((0.73 * np.cos(a), my_ + 0.73 * np.sin(a), mz - 0.1), (0.06, 0.06, 0.05), gold, 6, 4); m.metal = True; bind(m, 'spine_03')
     # waist sash and skirted coat
-    waist_y = 1.55
+    waist_y = 1.55 + dy * 0.6
     ring = body[(np.abs(body[:, 1] - waist_y) < 0.2) & (np.abs(body[:, 0]) < 1.9)]
     wx = np.abs(ring[:, 0]).max() + 0.22; wz = (ring[:, 2].max() - ring[:, 2].min()) / 2 + 0.2; wc = (ring[:, 2].max() + ring[:, 2].min()) / 2
     belt = look.get('belt', (150, 40, 30))
@@ -380,6 +435,10 @@ def build_human(look, poses, lod=0.0):
                 d = h - nock; d /= np.linalg.norm(d)
                 parts.append(tube([nock, h + d * 1.6], 0.06, (150, 110, 70), 5))
                 q = tube([h + d * 1.6, h + d * 2.3], [0.16, 0.005], (190, 192, 196), 5, flat=0.35); q.metal = True; parts.append(q)
+        if look.get('hammer'):
+            h = hand('r'); d = np.array(pose.get('_sword_dir', (0, 0.6, 0.8)), float); d /= np.linalg.norm(d)
+            parts.append(tube([h - d * 0.8, h + d * 2.6], 0.1, (96, 64, 38), 7))
+            q = tube([h + d * 2.6 + np.array((-0.55, 0, 0)), h + d * 2.6 + np.array((0.55, 0, 0))], 0.36, (80, 80, 86), 10); q.metal = True; parts.append(q)
         if look.get('shield'):
             h = (hand('l') * 0.7 + (M['lowerarm_l'][:3, :3] @ joint(V, 'joint-l-elbow') + M['lowerarm_l'][:3, 3]) * 0.3)
             nrm = np.array(look.get('shield_n', (0.82, 0.0, 0.57)), float); nrm /= np.linalg.norm(nrm)
@@ -395,8 +454,20 @@ def build_human(look, poses, lod=0.0):
     # merge into two materials and convert to metres with feet at y=0
     ground = joint(V, 'joint-ground')[1]
     scale = 0.1 * look.get('height', 1.0)
+    if look.get('child'):  # bigger head on a small frame
+        nk = joint(V, 'joint-neck')
+        for fi, (parts, pose) in enumerate(zip(frames, poses)):
+            M, _ = bones_matrices(V, pose)
+            c_ = M['neck_01'][:3, :3] @ nk + M['neck_01'][:3, 3]
+            for q in parts:
+                k_ = np.clip((q.V[:, 1] - c_[1] + 0.25) / 0.6, 0, 1)[:, None]
+                q.V = q.V + (q.V - c_) * 0.22 * k_
     out = []
-    for parts in frames:
+    for parts, pose in zip(frames, poses):
+        if pose.get('_ground'):
+            low = parts[0].V[:, 1].min() if len(parts[0].V) else ground
+            for q in parts:
+                if len(q.V): q.V = q.V + (0, ground - low, 0); q.V[:, 1] = np.maximum(q.V[:, 1], ground + 0.05)
         pair = []
         for metal in (False, True):
             m = Mesh.merge([p for p in parts if p.metal == metal]); m.metal = metal
