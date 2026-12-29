@@ -36,6 +36,17 @@ const Canvas: React.FC<{d: MapDef; f: number; dur: number}> = ({d, f, dur}) => {
   const perKm = Math.abs(proj([ll(d.center)[0], ll(d.center)[1] + 1])![1] - proj(ll(d.center))![1]) / 111;
   // the Aravalli range as a band of small drawn peaks
   const peaks = d.hills === false ? [] : Array.from({length: 130}).map((_, i) => { const t = rnd(i + seed); return [lerp(72.6, 76.6, t) + (rnd(i + 2) - 0.5) * 0.75, lerp(23.9, 28.2, t) + (rnd(i + 3) - 0.5) * 0.45] as LL; }).filter(() => d.scale > 2500);
+  // the big ranges and rivers that give the parchment something to read
+  const bands: [LL, LL, number, number][] = [[[73.5, 35.6], [92, 28.2], 190, 1.1], [[65.5, 33.6], [75, 37.2], 110, 2.2], [[67.2, 27.5], [70.4, 33.8], 60, 0.9], [[64, 39.6], [76, 41.8], 90, 1.6], [[74, 22.2], [82, 23.2], 60, 0.5]];
+  const ranges = d.hills === false && d.scale > 5000 ? [] : bands.flatMap(([a, b, n, w], j) => Array.from({length: n}).map((_, i) => { const t = rnd(i * 3 + j * 77 + seed); return [lerp(a[0], b[0], t) + (rnd(i + j + 2) - 0.5) * w * 1.6, lerp(a[1], b[1], t) + (rnd(i + j + 3) - 0.5) * w] as LL; }));
+  const rivers: LL[][] = [
+    [[77.8, 34.6], [74.6, 35.6], [72.8, 34.0], [71.5, 32.5], [70.8, 30.2], [69.4, 28.2], [68.3, 26.0], [68.0, 24.2], [67.5, 23.9]],
+    [[78.9, 30.9], [78.0, 29.6], [78.6, 28.2], [79.9, 27.0], [80.9, 25.9], [83.0, 25.4], [85.2, 25.6], [87.9, 24.6], [89.6, 23.4]],
+    [[78.4, 31.0], [77.3, 29.6], [77.3, 28.4], [78.0, 27.2], [79.5, 26.5], [81.8, 25.45]],
+    [[75.9, 23.0], [75.5, 24.4], [75.9, 25.3], [76.7, 26.1], [78.2, 26.8], [79.2, 26.4]],
+    [[71.4, 41.0], [69.0, 40.6], [67.0, 41.6], [63.5, 43.8], [61.0, 46.0]],
+    [[74.6, 37.0], [70.5, 37.2], [67.5, 37.3], [64.5, 38.6], [61.0, 41.6], [59.5, 43.6]],
+  ];
   return (
     <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 46%, ${bg[0]} 0%, ${bg[1]} 62%, ${bg[2]} 100%)`}}>
       <svg width={1920} height={1080}>
@@ -43,6 +54,8 @@ const Canvas: React.FC<{d: MapDef; f: number; dur: number}> = ({d, f, dur}) => {
         {Array.from({length: 380}).map((_, i) => <circle key={i} cx={rnd(i + seed) * 1920} cy={rnd(i + 1 + seed) * 1080} r={rnd(i + 2) * 34} fill="#6b4520" opacity={rnd(i + 3) * 0.085} />)}
         <g transform={`translate(960,540) scale(${zoom}) translate(${-960 - px},${-540 - py})`}>
           <path d={coast} fill="#e8d2a0" stroke="#5a381a" strokeWidth={2.6 / zoom} opacity={0.72} />
+          {d.scale < 9000 && rivers.map((r, i) => <polyline key={i} points={r.map(p => P(p).join(',')).join(' ')} fill="none" stroke="#5d7f8c" strokeWidth={4.2 / zoom} strokeLinecap="round" strokeLinejoin="round" opacity={0.55} />)}
+          {ranges.map((p, i) => { const q = P(p), h = (10 + rnd(i + 5) * 14) * Math.min(1.3, Math.max(0.6, d.scale / 2600)); return <path key={i} d={`M${q[0] - h},${q[1] + h * 0.55} L${q[0]},${q[1] - h * 0.7} L${q[0] + h},${q[1] + h * 0.55}`} fill="#c8a870" stroke="#6a4522" strokeWidth={2 / zoom} opacity={0.45} />; })}
           {peaks.map((p, i) => { const q = P(p), h = 9 + rnd(i) * 9; return <path key={i} d={`M${q[0] - 13},${q[1] + 7} L${q[0]},${q[1] - h} L${q[0] + 13},${q[1] + 7}`} fill="#c8a870" stroke="#6a4522" strokeWidth={2.2 / zoom} opacity={0.6} />; })}
           {(d.areas ?? []).map((a, i) => {
             const q = P(a.at), t = seg(u, a.t0 ?? 0, a.t1 ?? 1);
@@ -66,7 +79,7 @@ const Canvas: React.FC<{d: MapDef; f: number; dur: number}> = ({d, f, dur}) => {
             );
           })}
           {(d.pins ?? []).map((p, i) => {
-            const q = P(p.at), o = seg(u, p.t ?? 0.05 + i * 0.08, (p.t ?? 0.05 + i * 0.08) + 0.08), col = p.col ?? '#3a1d0c', s = (p.size ?? 1) / zoom;
+            const q = P(p.at), o = seg(u, p.t ?? 0.05 + i * 0.08, (p.t ?? 0.05 + i * 0.08) + 0.08), col = p.col ?? '#3a1d0c', s = (p.size ?? 1.35) / zoom;
             if (o <= 0) return null;
             return (
               <g key={i} opacity={o}>

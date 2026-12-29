@@ -1,7 +1,7 @@
 // Objects and structures placed inside shots.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
-import {canvasTex, clamp, rnd} from '../haldighati/util';
+import {canvasTex, clamp, fbm, rnd} from '../haldighati/util';
 
 type P = [number, number, number];
 export const GOLD = '#c99b4a';
@@ -40,7 +40,7 @@ export const Cushion: React.FC<{p: P; c?: string; s?: number}> = ({p, c = '#7a1a
   </group>
 );
 // A royal turban with jewel and plume, resting on its own (the crown of Mewar).
-export const TurbanProp: React.FC<{p: P; c?: string; c2?: string; s?: number; ry?: number; tilt?: number}> = ({p, c = '#e0761e', c2 = '#b8361a', s = 1, ry = 0, tilt = 0}) => (
+export const TurbanProp: React.FC<{p: P; c?: string; c2?: string; s?: number; ry?: number; tilt?: number}> = ({p, c = '#e0761e', c2 = '#b8361a', s = 0.5, ry = 0, tilt = 0}) => (
   <group position={p} scale={s} rotation={[tilt, ry, 0]}>
     <Ball p={[0, 0.16, 0]} s={[0.3, 0.2, 0.31]} c={c} />
     {Array.from({length: 9}).map((_, i) => <mesh key={i} position={[0, 0.07 + i * 0.026, 0]} rotation={[Math.PI / 2 + ((i % 2) * 2 - 1) * 0.13, (rnd(i) - 0.5) * 0.12, 0]} castShadow><torusGeometry args={[0.31 - i * i * 0.0022, 0.038, 8, 44]} /><Std c={i % 3 ? c : c2} /></mesh>)}
@@ -52,8 +52,16 @@ export const TurbanProp: React.FC<{p: P; c?: string; c2?: string; s?: number; ry
 );
 export const Crown: React.FC<{p: P; s?: number}> = ({p, s = 1}) => (
   <group position={p} scale={s}>
-    <mesh position={[0, 0.1, 0]} castShadow><cylinderGeometry args={[0.28, 0.26, 0.18, 32, 1, true]} /><meshStandardMaterial color={GOLD} metalness={0.9} roughness={0.25} side={THREE.DoubleSide} /></mesh>
-    {Array.from({length: 10}).map((_, i) => { const a = i / 10 * 6.283; return <group key={i} position={[Math.sin(a) * 0.27, 0.27, Math.cos(a) * 0.27]}><mesh><coneGeometry args={[0.05, 0.18, 8]} />{gold}</mesh><mesh position={[0, -0.16, 0.01]}><sphereGeometry args={[0.028, 8, 6]} /><Std c={i % 2 ? '#a01020' : '#106a40'} r={0.2} /></mesh></group>; })}
+    <mesh position={[0, 0.09, 0]} castShadow><cylinderGeometry args={[0.27, 0.25, 0.14, 40, 1, true]} /><meshStandardMaterial color={GOLD} metalness={0.9} roughness={0.25} side={THREE.DoubleSide} /></mesh>
+    {[0.025, 0.16].map(y => <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow><torusGeometry args={[y < 0.1 ? 0.252 : 0.27, 0.02, 10, 48]} />{gold}</mesh>)}
+    <mesh position={[0, 0.14, 0]} scale={[1, 0.85, 1]} castShadow><sphereGeometry args={[0.245, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#8a1424" roughness={0.85} /></mesh>
+    {Array.from({length: 8}).map((_, i) => { const a = i / 8 * 6.283; return <group key={i} rotation={[0, a, 0]}>
+      <mesh position={[0, 0.23, 0.265]} scale={[1, 1.5, 0.3]} castShadow><octahedronGeometry args={[0.058]} />{gold}</mesh>
+      <mesh position={[0, 0.34, 0.265]}><sphereGeometry args={[0.022, 10, 8]} /><Std c="#f4efe2" r={0.25} /></mesh>
+      <mesh position={[0, 0.09, 0.265]}><sphereGeometry args={[0.03, 10, 8]} /><Std c={i % 2 ? '#a01020' : '#106a40'} r={0.2} /></mesh>
+      <mesh position={[0.1, 0.19, 0.245]}><sphereGeometry args={[0.018, 8, 6]} /><Std c="#f4efe2" r={0.25} /></mesh></group>; })}
+    <mesh position={[0, 0.37, 0]} castShadow><sphereGeometry args={[0.055, 16, 12]} />{gold}</mesh>
+    <mesh position={[0.02, 0.52, 0]} rotation={[0, 0, -0.18]} castShadow><coneGeometry args={[0.04, 0.26, 8]} /><Std c="#f2e6c8" /></mesh>
   </group>
 );
 
@@ -322,7 +330,28 @@ export const Chhatri: React.FC<{p: P; s?: number; c?: string}> = ({p, s = 1, c =
   </group>
 );
 // A hill fort: long walls with merlons and round towers, palaces and chhatris behind.
-export const Fort: React.FC<{p: P; w?: number; ry?: number; h?: number; c?: string; seed?: number; breach?: number; tower?: boolean; lit?: boolean}> = ({p, w = 60, ry = 0, h = 6, c = '#b4885a', seed = 0, breach = 0, tower, lit}) => {
+// A craggy hill: a lumpy half-ball with darker gullies, so no hill reads as a smooth dome.
+const hills = new Map<number, THREE.BufferGeometry>();
+const hillGeo = (seed: number) => {
+  let g = hills.get(seed);
+  if (g) return g;
+  g = new THREE.SphereGeometry(1, 96, 30, 0, Math.PI * 2, 0, Math.PI / 2);
+  const p = g.attributes.position, v = new THREE.Vector3(), col: number[] = [];
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    const n = fbm(v.x * 4.5 + seed, v.z * 4.5 + v.y * 3), m = fbm(v.x * 13 + v.y * 7 + seed, v.z * 13);
+    const k = 1 + (n - 0.5) * 0.55 + (m - 0.5) * 0.2, up = Math.min(1, (1 - v.y) * 3);
+    p.setXYZ(i, v.x * (1 + (k - 1) * (0.35 + up * 0.65)), v.y * (1 + (k - 1) * 0.3), v.z * (1 + (k - 1) * (0.35 + up * 0.65)));
+    const shade = 0.72 + (m - 0.3) * 0.7 + (n - 0.5) * 0.4, green = fbm(v.x * 7 + 9, v.z * 7) > 0.56;
+    col.push(shade * (green ? 0.72 : 1), shade * (green ? 0.86 : 1), shade * (green ? 0.6 : 1));
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals(); hills.set(seed, g);
+  return g;
+};
+export const Hill: React.FC<{p: P; s: P; c?: string; seed?: number}> = ({p, s, c = '#8a6440', seed = 3}) => <mesh position={p} scale={s} geometry={hillGeo(seed % 7)} receiveShadow castShadow><meshStandardMaterial color={c} vertexColors flatShading roughness={1} /></mesh>;
+
+export const Fort: React.FC<{p: P; w?: number; ry?: number; h?: number; c?: string; seed?: number; breach?: number; tower?: boolean; lit?: boolean; base?: boolean}> = ({p, w = 60, ry = 0, h = 6, c = '#b4885a', seed = 0, breach = 0, tower, lit, base = true}) => {
   const tex = useMemo(() => canvasTex(512, 256, g => {
     g.fillStyle = c; g.fillRect(0, 0, 512, 256);
     for (let r = 0; r < 10; r++) for (let k = -1; k < 11; k++) { const x = k * 52 + (r % 2) * 26, y = r * 26; const v = rnd(r * 13 + k + seed); g.fillStyle = v > 0.5 ? `rgba(255,230,190,${(v - 0.5) * 0.45})` : `rgba(40,20,5,${(0.5 - v) * 0.45})`; g.fillRect(x + 2, y + 2, 48, 22); }
@@ -331,12 +360,12 @@ export const Fort: React.FC<{p: P; w?: number; ry?: number; h?: number; c?: stri
   const seg = 8, sw = w / seg;
   return (
     <group position={p} rotation={[0, ry, 0]}>
-      <mesh position={[0, -h * 0.9, -4]} scale={[w * 0.62, h * 1.5, w * 0.24]} receiveShadow><sphereGeometry args={[1, 28, 16, 0, 6.283, 0, Math.PI / 2]} /><Std c="#8a6440" flat /></mesh>
+      {base && <Hill p={[0, -h * 0.9, -4]} s={[w * 0.62, h * 1.5, w * 0.24]} seed={seed} />}
       {Array.from({length: seg}).map((_, i) => {
         const x = -w / 2 + sw * (i + 0.5), z = Math.sin(i * 1.3 + seed) * 2.2, broken = i === 3 ? breach : 0;
         const hh = h * (1 - broken * 0.82);
         return (
-          <group key={i} position={[x, h * 0.55, z]}>
+          <group key={i} position={[x, base ? h * 0.55 : 0, z]}>
             <mesh position={[0, hh / 2 - 0.5, 0]} castShadow receiveShadow><boxGeometry args={[sw + 0.3, hh, 1.6]} />{mat}</mesh>
             {!broken && Array.from({length: Math.floor(sw / 1.1)}).map((_, k) => <mesh key={k} position={[-sw / 2 + 0.55 + k * 1.1, h - 0.15, 0.55]} castShadow><boxGeometry args={[0.65, 0.7, 0.4]} />{mat}</mesh>)}
             <mesh position={[sw / 2, h / 2 - 0.2, 0.4]} castShadow receiveShadow><cylinderGeometry args={[1.5, 1.9, h + 1, 16]} />{mat}</mesh>
@@ -345,12 +374,12 @@ export const Fort: React.FC<{p: P; w?: number; ry?: number; h?: number; c?: stri
           </group>
         );
       })}
-      {[-0.28, -0.08, 0.16, 0.34].map((k, i) => <group key={i} position={[k * w, h * 1.5, -5 - (i % 2) * 3]}>
+      {[-0.28, -0.08, 0.16, 0.34].map((k, i) => <group key={i} position={[k * w, h * (base ? 1.5 : 0.95), -5 - (i % 2) * 3]}>
         <Box p={[0, 0, 0]} s={[6 + (i % 2) * 3, h * 0.7 + (i % 3), 4]} c="#c89c6c" />
         {[-2, -0.7, 0.7, 2].map(x => <mesh key={x} position={[x, 0, 2.02]}><planeGeometry args={[0.6, 1.1]} />{lit ? <meshBasicMaterial color={[2.4, 1.3, 0.4] as any} /> : <Std c="#3a2414" />}</mesh>)}
         <Chhatri p={[-2, h * 0.35 + (i % 3) * 0.5, 0]} s={1} /><Chhatri p={[2, h * 0.35 + (i % 3) * 0.5, 0]} s={1.15} />
       </group>)}
-      {tower && <group position={[w * 0.04, h * 0.55, -2]}>{Array.from({length: 8}).map((_, i) => <group key={i}><Box p={[0, 1.5 + i * 1.6, 0]} s={[2.6 - i * 0.14 + (i === 7 ? 0.8 : 0), 1.3, 2.6 - i * 0.14 + (i === 7 ? 0.8 : 0)]} c="#d4ae7a" /><Box p={[0, 2.25 + i * 1.6, 0]} s={[3.1 - i * 0.14, 0.2, 3.1 - i * 0.14]} c="#a8825a" /></group>)}<mesh position={[0, 14.5, 0]}><sphereGeometry args={[1.2, 16, 10, 0, 6.283, 0, Math.PI / 2]} /><Std c="#d4ae7a" /></mesh></group>}
+      {tower && <group position={[w * 0.04, base ? h * 0.55 : 0, -2]}>{Array.from({length: 8}).map((_, i) => <group key={i}><Box p={[0, 1.5 + i * 1.6, 0]} s={[2.6 - i * 0.14 + (i === 7 ? 0.8 : 0), 1.3, 2.6 - i * 0.14 + (i === 7 ? 0.8 : 0)]} c="#d4ae7a" /><Box p={[0, 2.25 + i * 1.6, 0]} s={[3.1 - i * 0.14, 0.2, 3.1 - i * 0.14]} c="#a8825a" /></group>)}<mesh position={[0, 14.5, 0]}><sphereGeometry args={[1.2, 16, 10, 0, 6.283, 0, Math.PI / 2]} /><Std c="#d4ae7a" /></mesh></group>}
     </group>
   );
 };

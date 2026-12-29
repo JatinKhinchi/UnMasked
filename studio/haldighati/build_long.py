@@ -85,6 +85,16 @@ CHARS = {
     'bharmal': royal(mix=M(0.1, 0.4, co=0.5), height=1.01, skin=(172, 118, 84), tunic=(226, 196, 120), skirt=(150, 44, 90), turban=(232, 110, 140), turban2=(230, 196, 90), moustache=1.0, hair=GREY, beard=(196, 190, 180), beard_len=1.2, seed=92),
     'bhagwant': royal(mix=M(0.3, 0.5, ao=0.3, vol=0.3), broad=0.09, height=1.04, skin=(166, 112, 78), tunic=(70, 106, 130), turban=(216, 132, 150), turban2=(70, 106, 130), moustache=1.0, hair=(80, 70, 62), seed=93),
     'bhim': warrior(mix=M(0.6, 0.4), broad=0.1, height=1.04, skin=(160, 106, 72), tunic=(94, 44, 110), turban=(230, 200, 90), moustache=1.0, stubble=0.2, seed=94),
+    # ---- ancestors, pupils and the young Tomars ----
+    'bappa': warrior(mix=M(0.1, 0.5, af=0.25, long=0.3), broad=0.2, height=1.12, skin=(150, 98, 62), tunic=(206, 120, 40), turban=(150, 40, 30), tail=True, moustache=1.0, beard=(30, 22, 16), beard_len=1.9, beard_w=1.4, seed=141, medallion=True, metal=(150, 122, 70)),
+    'sanga': warrior(mix=M(0.15, 0.45, ao=0.35, conv=0.6), broad=0.14, height=1.07, skin=(142, 92, 60), tunic=(128, 26, 30), turban=(234, 196, 90), turban2=(128, 26, 30), tsize=1.14, tail=True, moustache=1.0, hair=GREY, beard=(120, 112, 100), beard_len=1.0, seed=142, medallion=True),
+    'ajja': warrior(mix=M(0.5, 0.3, co=0.2, vol=0.4), broad=0.09, height=1.06, skin=(158, 102, 68), tunic=(214, 190, 150), turban=(222, 150, 36), turban2=(100, 30, 40), moustache=1.0, beard=(36, 26, 20), beard_len=0.9, seed=143, jewel=True),
+    'ramdas': warrior(mix=M(0.7, 0.2, af=0.1), broad=0.06, height=1.05, skin=(140, 90, 60), tunic=(30, 74, 110), turban=(236, 220, 180), turban2=(190, 60, 30), tail=True, moustache=0.95, stubble=0.35, seed=144),
+    'tomar1': warrior(mix=M(0.2, 0.6, conv=0.3), broad=0.05, height=1.07, skin=(174, 120, 86), tunic=(180, 70, 30), turban=(204, 184, 150), turban2=(150, 40, 36), moustache=0.9, stubble=0.2, seed=145),
+    'tomar2': warrior(mix=M(0.45, 0.55, long=0.4), broad=0.01, height=1.03, skin=(170, 116, 82), tunic=(72, 96, 60), turban=(150, 40, 36), turban2=(206, 190, 160), moustache=0.6, stubble=0.1, seed=146),
+    'tomar3': warrior(mix=M(0.65, 0.35, vol=0.3), broad=-0.01, height=0.99, skin=(178, 122, 86), tunic=(110, 56, 110), turban=(226, 130, 40), moustache=0.35, seed=147),
+    'bachcha1': royal(mix=M(0.3, 0.7, vol=0.4), child=True, height=0.64, skin=(178, 124, 90), tunic=(70, 100, 130), skirt_len=3.0, turban=(222, 200, 150), tsize=0.72, moustache=0, stubble=0, seed=148, jewel=False, necklace=False),
+    'bachcha2': royal(mix=M(0.75, 0.25, long=0.3), child=True, height=0.71, skin=(146, 96, 66), tunic=(110, 120, 60), skirt_len=3.0, turban=(170, 70, 40), tsize=0.76, moustache=0, stubble=0, seed=149, jewel=False, necklace=False),
     # ---- the Mughal side ----
     'akbar': royal(mix=M(0.6, 0.4), broad=0.03, height=1.02, skin=(184, 128, 90), tunic=(128, 22, 30), trouser=(206, 176, 110), boot=(132, 38, 30), brocade=True, moustache=0.75, stubble=0.1, seed=5, turban=(150, 30, 34),
                    turban2=(192, 146, 60), tsize=0.82, tilt=2, skirt=(122, 20, 28), skirt_len=7.6, flare=1.1, band=(192, 146, 60), belt=(184, 140, 56)),

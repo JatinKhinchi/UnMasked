@@ -142,7 +142,7 @@ type Item = {p: number[]; s: number[]; r: number; c: string};
 const Scatter: React.FC<{geo: THREE.BufferGeometry; mat: THREE.Material; items: Item[]; shadow?: boolean}> = ({geo, mat, items, shadow = true}) => {
   const ref = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
-    const m = ref.current!; const o = new THREE.Object3D(); const c = new THREE.Color();
+    const m = ref.current; if (!m) return; const o = new THREE.Object3D(); const c = new THREE.Color();
     items.forEach((it, i) => {
       o.position.set(it.p[0], it.p[1], it.p[2]); o.rotation.set(0, it.r, 0); o.scale.set(it.s[0], it.s[1], it.s[2]); o.updateMatrix();
       m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.set(it.c));
