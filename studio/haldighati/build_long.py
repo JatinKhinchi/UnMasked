@@ -6,6 +6,7 @@ import numpy as np
 from multiprocessing import Pool
 from kit import export, rot
 from human import build_human, pose_stand, pose_ride, pose_walk, aim, shape
+from animals import build_elephant
 
 INDIAN = {'asian-male-young': 0.45, 'caucasian-male-young': 0.55}
 def M(a=0.45, c=0.55, ao=0.0, co=0.0, af=0.0, **nose):
@@ -112,6 +113,12 @@ CHARS = {
     'jahangir': royal(mix=M(0.55, 0.45, long=0.3), height=1.04, skin=(196, 144, 106), tunic=(224, 214, 186), skirt=(224, 214, 186), brocade=True, turban=(200, 120, 40), turban2=(40, 100, 80), tsize=0.8, tilt=6, moustache=1.0, stubble=0.05, seed=117, belt=(40, 100, 80)),
     'darbari': royal(mix=M(0.25, 0.75), height=1.0, skin=(188, 136, 100), tunic=(62, 76, 56), turban=(226, 214, 188), tsize=0.85, moustache=0.9, beard=(60, 48, 38), seed=118, jewel=False, necklace=False),
     'darbari2': royal(mix=M(0.6, 0.4, ao=0.3), broad=0.1, height=0.98, skin=(168, 114, 80), tunic=(70, 62, 96), turban=(214, 196, 150), tsize=0.88, moustache=1.0, seed=119, jewel=False, necklace=False),
+    'archer': warrior(mix=M(0.3, 0.7), height=0.99, skin=(170, 118, 82), tunic=(56, 84, 54), turban=(150, 120, 58), moustache=0.8, seed=130, armor=False, sword=False, shield=False, bow=True),
+    'gunner': warrior(mix=M(0.6, 0.2, af=0.2), height=0.99, skin=(156, 104, 72), tunic=(120, 46, 36), helmet=(120, 118, 116), moustache=0.9, beard=(30, 22, 18), seed=131, sword=False, shield=False),
+    'sipahi': warrior(mix=M(0.5, 0.5), height=1.0, skin=(150, 100, 68), tunic=(204, 104, 30), turban=(170, 40, 30), moustache=0.9, stubble=0.25, seed=132),
+    'sipahi2': warrior(mix=M(0.2, 0.6, af=0.2), height=0.98, skin=(136, 88, 58), tunic=(176, 60, 30), turban=(226, 150, 40), moustache=1.0, beard=(30, 22, 16), seed=133),
+    'mughal': warrior(mix=M(0.6, 0.4, vol=0.2), height=1.0, skin=(178, 126, 90), tunic=(62, 76, 58), helmet=(132, 130, 126), moustache=0.8, beard=(36, 28, 20), seed=134),
+    'mughal2': warrior(mix=M(0.2, 0.8), height=1.02, skin=(188, 134, 98), tunic=(108, 76, 48), turban=(96, 36, 36), moustache=0.7, stubble=0.3, seed=135),
 }
 
 # ---------------- poses ----------------
@@ -157,11 +164,26 @@ def make_pose(look, name):
         if name == 'hammer0': arm(look, p, 'r', (-0.5, 0.45, 0.25), (-0.1, 0.9, -0.1)); p['_sword_dir'] = (0, 0.7, -0.7); p['spine_02'] = (-4, 0, 0)
         else: arm(look, p, 'r', (-0.35, -0.6, 0.72), (0.2, -0.3, 0.93)); p['_sword_dir'] = (0.1, -0.35, 0.93); p['spine_02'] = (20, 0, 0)
         arm(look, p, 'l', (0.3, -0.7, 0.65), (-0.25, -0.2, 0.95))
+    elif name == 'fire': arm(look, p, 'r', (-0.5, -0.5, 0.45), (0.45, 0.45, 0.75)); arm(look, p, 'l', (0.12, -0.3, 0.95), (-0.3, 0.12, 0.95)); p.update(spine_02=(4, -12, 0), neck_01=(6, 6, 0), thigh_l=(-14, 0, 6), thigh_r=(10, 0, -8)); no_weapon = True
+    elif name == 'lie': arm(look, p, 'r', (-0.2, -0.97, 0.05), (0.7, -0.5, 0.5)); p['neck_01'] = (14, 0, 0); no_weapon = True
     else: raise ValueError(name)
     return p, no_weapon
 
+# named war elephants: caparison, line colour, hide tint, howdah
+ELEPHANTS = {
+    'lona': dict(cloth_c=(150, 36, 30), line_c=(230, 190, 90), skin_c=(98, 88, 82), howdah=False),
+    'gajmukta': dict(cloth_c=(26, 52, 104), line_c=(226, 222, 208), skin_c=(122, 110, 100), howdah=False, face_c=(30, 56, 110)),
+    'ramprasad': dict(cloth_c=(170, 92, 22), line_c=(128, 22, 22), skin_c=(84, 76, 72), howdah=False, face_c=(178, 100, 24)),
+    'gajraj': dict(cloth_c=(96, 30, 80), line_c=(218, 176, 80), skin_c=(116, 104, 94), howdah=True),
+    'ranmadar': dict(cloth_c=(36, 36, 40), line_c=(176, 44, 34), skin_c=(104, 96, 92), howdah=True, face_c=(40, 40, 46)),
+}
+
 def build_one(job):
     out, char, pose = job
+    if char == 'elephant':
+        fr, path = build_elephant(12, 0.04, False, **ELEPHANTS[pose])
+        export(os.path.join(out, f'elephant__{pose}'), fr, {'saddle': path})
+        return f'elephant__{pose}'
     look = dict(CHARS[char]); name = f'{char}__{pose}'; lod = 0.012
     hero = char.startswith('pratap') or char in ('akbar', 'mansingh', 'jhala', 'jaivanta')
     if hero: lod = 0.0
@@ -178,6 +200,8 @@ def build_one(job):
         p, noweap = make_pose(look, pose)
         if noweap: look['sword'] = look['spear'] = look['bow'] = look['shield'] = False
         if pose in ('hammer0', 'hammer1'): look['hammer'] = True
+        if pose in ('throne', 'thronepoint', 'sit', 'sittalk', 'kneel', 'mourn', 'crouch'):  # a long coat must fold short when the legs bend
+            look['skirt_len'] = min(look.get('skirt_len', 3.9), 1.25); look['flare'] = 0.3
         if pose == 'aim': look['bow'] = look['drawn'] = True; look['shield'] = look['sword'] = False
         if pose in ('stand', 'talk', 'point', 'think', 'sit', 'throne', 'walk'): look['shield'] = False
         if pose in ('stand', 'talk', 'point') and char != 'dodiya': look['sword'] = False; look['spear'] = False
@@ -189,9 +213,10 @@ def build_one(job):
 
 def wanted(src):
     names = set()
-    for f in glob.glob(os.path.join(src, '**', '*.ts*'), recursive=True):
+    files = [src] if os.path.isfile(src) else glob.glob(os.path.join(src, '**', '*.ts*'), recursive=True)
+    for f in files:
         names |= set(re.findall(r'\b([a-z][a-z0-9]*)__([a-z][a-z0-9]*)\b', open(f).read()))
-    return sorted((c, p) for c, p in names if c in CHARS), sorted({c for c, p in names if c not in CHARS})
+    return sorted((c, p) for c, p in names if c in CHARS or (c == 'elephant' and p in ELEPHANTS)), sorted({c for c, p in names if c not in CHARS and c != 'elephant'})
 
 if __name__ == '__main__':
     out, src = sys.argv[1], sys.argv[2]; only = sys.argv[3:]

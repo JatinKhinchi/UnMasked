@@ -219,10 +219,10 @@ for s, sx in (('l', 1), ('r', -1)):
     for a, z in (('f', 0.55), ('h', -0.95)):
         EPIV.update({f'{a}{s}1': (sx * 0.47, 1.8, z), f'{a}{s}2': (sx * 0.47, 0.95, z + 0.04)}); EPAR.update({f'{a}{s}1': 'body', f'{a}{s}2': f'{a}{s}1'})
 
-def build_elephant(nframes=8, vox=0.045, commander=True):
+def build_elephant(nframes=8, vox=0.045, commander=True, cloth_c=(34, 70, 48), line_c=(138, 34, 30), skin_c=(112, 101, 93), howdah=True, face_c=(140, 34, 30)):
     V, F, bones, W = sdf_mesh(elephant_caps(), (-1.2, -0.05, -1.95), (1.2, 3.15, 2.5), vox, 0.14)
     nz = noise3(V * 4.0); nz2 = noise3(V * 16.0)
-    C = np.array((112, 101, 93), float)[None] * (0.8 + 0.3 * nz[:, None] + 0.18 * nz2[:, None])
+    C = np.array(skin_c, float)[None] * (0.8 + 0.3 * nz[:, None] + 0.18 * nz2[:, None])
     C[(V[:, 2] > 1.5) & (np.sin(V[:, 1] * 55) > 0.7)] *= 0.82
     extra = []
     def bind(m, b):
@@ -248,23 +248,24 @@ def build_elephant(nframes=8, vox=0.045, commander=True):
         fm = F[mask[F].all(1)]
         u, inv = np.unique(fm, return_inverse=True); q = Mesh.make((V + N * offset)[u], inv.reshape(-1, 3), col[u], metal); extra.append((q, W[u]))
     cloth = (z > -1.05) & (z < 0.55) & (y > 1.6)
-    cc = np.tile(np.array((34, 70, 48), float), (len(V), 1))
+    cc = np.tile(np.array(cloth_c, float), (len(V), 1))
     border = (y < 1.76) | (z < -0.93) | (z > 0.43); cc[border] = GOLD
-    cc[(np.abs(y - 1.86) < 0.035) | (np.abs(z + 0.25) < 0.02)] = (138, 34, 30)
+    cc[(np.abs(y - 1.86) < 0.035) | (np.abs(z + 0.25) < 0.02)] = line_c
     cc[(np.sin(z * 24) * np.sin(y * 24) > 0.6) & ~border] = GOLD
     overlay(cloth, 0.035, cc)
     face = (z > 1.3) & (y > 2.15) & (y < 2.95) & (np.abs(x) < 0.26) & (N[:, 2] > 0.3)
-    fc = np.tile(np.array((140, 34, 30), float), (len(V), 1)); fc[(np.abs(x) > 0.2) | (y < 2.24)] = GOLD; fc[(np.sin(x * 50) * np.sin(y * 34) > 0.7)] = GOLD
+    fc = np.tile(np.array(face_c, float), (len(V), 1)); fc[(np.abs(x) > 0.2) | (y < 2.24)] = GOLD; fc[(np.sin(x * 50) * np.sin(y * 34) > 0.7)] = GOLD
     overlay(face, 0.03, fc, True)
     # howdah
-    for yy, r, col in ((2.83, 0.62, (120, 62, 30)), (2.95, 0.66, GOLD), (3.28, 0.68, GOLD)):
-        m = tube([(r * np.sin(a), yy, -0.3 + r * 0.95 * np.cos(a)) for a in np.linspace(0, 2 * np.pi, 9)], 0.05, col, 8, cap=False); m.metal = True; bind(m, 'body')
-    P = np.array([[(r * np.sin(a), yy, -0.3 + r * 0.95 * np.cos(a)) for a in np.linspace(0, 2 * np.pi, 9)] for yy, r in ((2.82, 0.6), (2.95, 0.66), (3.26, 0.68))])
-    bind(Mesh.grid(P, np.array((124, 40, 30)), double=True), 'body')
-    bind(Mesh.grid(np.array([[(r * np.sin(a), 2.83, -0.3 + r * np.cos(a)) for a in np.linspace(0, 2 * np.pi, 9)] for r in (0.01, 0.6)]), np.array((90, 50, 30)), double=True), 'body')
-    for a in np.linspace(0, 2 * np.pi, 9)[:-1]:
-        m = ellipsoid((0.68 * np.sin(a), 3.33, -0.3 + 0.65 * np.cos(a)), (0.05, 0.075, 0.05), GOLD, 8, 6); m.metal = True; bind(m, 'body')
-    bind(tube([(np.sin(a) * 0.87, 2.0 + np.cos(a) * 0.87, -0.25) for a in np.linspace(0, 2 * np.pi, 40)], 0.035, (70, 40, 24), 6, cap=False), 'body')
+    if howdah:
+        for yy, r, col in ((2.83, 0.62, (120, 62, 30)), (2.95, 0.66, GOLD), (3.28, 0.68, GOLD)):
+            m = tube([(r * np.sin(a), yy, -0.3 + r * 0.95 * np.cos(a)) for a in np.linspace(0, 2 * np.pi, 9)], 0.05, col, 8, cap=False); m.metal = True; bind(m, 'body')
+        P = np.array([[(r * np.sin(a), yy, -0.3 + r * 0.95 * np.cos(a)) for a in np.linspace(0, 2 * np.pi, 9)] for yy, r in ((2.82, 0.6), (2.95, 0.66), (3.26, 0.68))])
+        bind(Mesh.grid(P, np.array((124, 40, 30)), double=True), 'body')
+        bind(Mesh.grid(np.array([[(r * np.sin(a), 2.83, -0.3 + r * np.cos(a)) for a in np.linspace(0, 2 * np.pi, 9)] for r in (0.01, 0.6)]), np.array((90, 50, 30)), double=True), 'body')
+        for a in np.linspace(0, 2 * np.pi, 9)[:-1]:
+            m = ellipsoid((0.68 * np.sin(a), 3.33, -0.3 + 0.65 * np.cos(a)), (0.05, 0.075, 0.05), GOLD, 8, 6); m.metal = True; bind(m, 'body')
+        bind(tube([(np.sin(a) * 0.87, 2.0 + np.cos(a) * 0.87, -0.25) for a in np.linspace(0, 2 * np.pi, 40)], 0.035, (70, 40, 24), 6, cap=False), 'body')
     if commander:  # parasol above the commander
         bind(tube([(0.35, 2.85, -0.75), (0.2, 4.55, -0.55)], 0.03, GOLD, 8), 'body')
         P = np.array([[(0.2 + r * np.sin(a), 4.75 - (r / 0.8) ** 2 * 0.28, -0.5 + r * np.cos(a)) for a in np.linspace(0, 2 * np.pi, 25)] for r in (0.01, 0.3, 0.55, 0.8)])

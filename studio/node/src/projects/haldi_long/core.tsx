@@ -171,4 +171,5 @@ export const tusker = (c: C, env: Env, x: number, z: number, ry: number, o: {mod
     </group>
   );
 };
-export {seg, lerp, clamp, rnd};
+export {seg, lerp, clamp, rnd, Model};
+export {DustClouds} from '../haldighati/env';
