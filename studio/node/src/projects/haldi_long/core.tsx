@@ -1,5 +1,5 @@
 // The shot kit of the long film: lazy model loading, cameras and actors. Every shot builds on these.
-import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
+import React, {useLayoutEffect, useRef, useState} from 'react';
 import {continueRender, delayRender, staticFile} from 'remotion';
 import * as THREE from 'three';
 import {Asset, Assets} from '../haldighati/assets';
@@ -52,7 +52,8 @@ export const useLazy = () => {
   };
   return {a, missing, request, Done};
 };
-export const Loader: React.FC<{request: () => void}> = ({request}) => { useEffect(request); return null; };
+// a layout effect, so the render is held back in the same commit that found a model missing (never a black frame)
+export const Loader: React.FC<{request: () => void}> = ({request}) => { useLayoutEffect(request); return null; };
 
 // ---------------- camera ----------------
 export type CamOpts = {from: P3; to?: P3; at: P3; at2?: P3; fov?: number; fov2?: number; ap?: number; focus?: number; exp?: number; tint?: [number, number, number]; lin?: boolean; shake?: [number, number]; near?: number; fade?: 'dip' | 'flash' | 'none'; layer?: React.ReactNode};

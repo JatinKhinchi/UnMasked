@@ -1,0 +1,118 @@
+name: render-haldi-long
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.* scikit-image==0.26.0
+      - run: npm ci --legacy-peer-deps
+        working-directory: studio/node
+      - name: build every model the film asks for
+        run: |
+          (cd studio/node && node names_long.mjs > /tmp/names.txt)
+          python studio/haldighati/build_assets.py studio/node/public/haldighati
+          python studio/haldighati/build_short.py studio/node/public/haldighati
+          python studio/haldighati/build_long.py studio/node/public/haldighati /tmp/names.txt
+          for n in $(grep -E '__' /tmp/names.txt); do test -f studio/node/public/haldighati/$n.json || { echo "MISSING $n"; exit 1; }; done
+          tar -C studio/node/public -cf models.tar haldighati
+      - uses: actions/upload-artifact@v4
+        with:
+          name: models
+          path: models.tar
+          compression-level: 3
+          retention-days: 3
+      - id: plan
+        run: echo "shards=$(python3 -c 'import json;print(json.dumps(list(range(128))))')" >> "$GITHUB_OUTPUT"
+  render:
+    needs: assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.assets.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: models
+      - name: render frame range
+        run: |
+          mkdir -p studio/node/public && tar -C studio/node/public -xf models.tar && rm models.tar
+          cd studio/node
+          npm ci --legacy-peer-deps
+          npx remotion browser ensure
+          a=$(( ${{ matrix.shard }} * 477 ))
+          b=$(( a + 476 ))
+          if [ $b -gt 61020 ]; then b=61020; fi
+          out=part_$(printf %03d ${{ matrix.shard }}).mp4
+          for try in 1 2 3; do
+            npx remotion render src/index.ts HaldiLong $out --frames=$a-$b --gl=swangle --concurrency=1 --crf=18 --muted --timeout=300000 && break
+            echo "retry $try"; rm -f $out
+          done
+          test -s $out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: studio/node/part_*.mp4
+          retention-days: 3
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install numpy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          pattern: part-*
+          merge-multiple: true
+      - name: join and mix
+        run: |
+          test $(ls parts/part_*.mp4 | wc -l) -eq 128
+          for f in parts/part_*.mp4; do echo "file '$f'"; done > list.txt
+          python studio/projects/haldi_long/audio_long.py mix.wav | tee qc.txt
+          ffmpeg -hide_banner -i mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=14:print_format=json -f null - 2> ln.txt
+          F=$(python3 -c "import json,re;j=json.loads(re.findall(r'\{[^{}]*\}',open('ln.txt').read())[-1]);print(f\"loudnorm=I=-14:TP=-1.5:LRA=14:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true\")")
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -crf 21 -maxrate 6500k -bufsize 13000k -pix_fmt yuv420p -af "$F" -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart UnMasked_Haldighati.mp4
+          rm -rf parts mix.wav
+          ls -l UnMasked_Haldighati.mp4 | tee -a qc.txt
+          test $(stat -c %s UnMasked_Haldighati.mp4) -lt 2100000000
+      - name: check
+        run: |
+          python studio/qc/qc_video.py UnMasked_Haldighati.mp4 --duration 2034.05 --out qc | tee -a qc.txt || true
+          python studio/qc/tile_check.py UnMasked_Haldighati.mp4 | tee -a qc.txt
+          python studio/projects/haldi_long/check_long.py UnMasked_Haldighati.mp4 qc | tee -a qc.txt
+          ffmpeg -y -v error -ss 1300 -t 75 -i UnMasked_Haldighati.mp4 -vf scale=1280:720 -c:v libx264 -crf 27 -preset medium -c:a aac -b:a 128k -movflags +faststart preview.mp4
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files="UnMasked_Haldighati.mp4 preview.mp4 qc.txt qc/contact.png"
+          if [ -f qc/alike.jpg ]; then files="$files qc/alike.jpg"; fi
+          gh release create haldilong-run${{ github.run_number }} $files --title "Battle Of Haldighati, run ${{ github.run_number }}" --notes "1920x1080, 30 fps"

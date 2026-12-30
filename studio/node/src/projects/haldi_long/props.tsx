@@ -351,7 +351,7 @@ const hillGeo = (seed: number) => {
 };
 export const Hill: React.FC<{p: P; s: P; c?: string; seed?: number}> = ({p, s, c = '#8a6440', seed = 3}) => <mesh position={p} scale={s} geometry={hillGeo(seed % 7)} receiveShadow castShadow><meshStandardMaterial color={c} vertexColors flatShading roughness={1} /></mesh>;
 
-export const Fort: React.FC<{p: P; w?: number; ry?: number; h?: number; c?: string; seed?: number; breach?: number; tower?: boolean; lit?: boolean; base?: boolean}> = ({p, w = 60, ry = 0, h = 6, c = '#b4885a', seed = 0, breach = 0, tower, lit, base = true}) => {
+export const Fort: React.FC<{p: P; w?: number; ry?: number; h?: number; c?: string; seed?: number; breach?: number; tower?: boolean; lit?: boolean; base?: boolean; inner?: boolean}> = ({p, inner = true, w = 60, ry = 0, h = 6, c = '#b4885a', seed = 0, breach = 0, tower, lit, base = true}) => {
   const tex = useMemo(() => canvasTex(512, 256, g => {
     g.fillStyle = c; g.fillRect(0, 0, 512, 256);
     for (let r = 0; r < 10; r++) for (let k = -1; k < 11; k++) { const x = k * 52 + (r % 2) * 26, y = r * 26; const v = rnd(r * 13 + k + seed); g.fillStyle = v > 0.5 ? `rgba(255,230,190,${(v - 0.5) * 0.45})` : `rgba(40,20,5,${(0.5 - v) * 0.45})`; g.fillRect(x + 2, y + 2, 48, 22); }
@@ -363,18 +363,18 @@ export const Fort: React.FC<{p: P; w?: number; ry?: number; h?: number; c?: stri
       {base && <Hill p={[0, -h * 0.9, -4]} s={[w * 0.62, h * 1.5, w * 0.24]} seed={seed} />}
       {Array.from({length: seg}).map((_, i) => {
         const x = -w / 2 + sw * (i + 0.5), z = Math.sin(i * 1.3 + seed) * 2.2, broken = i === 3 ? breach : 0;
-        const hh = h * (1 - broken * 0.82);
+        const hh = h * (1 - broken * 0.82), th = h * (1 - (i === 2 || i === 3 ? breach * 0.62 : 0)); // the towers beside a breach come down too
         return (
           <group key={i} position={[x, base ? h * 0.55 : 0, z]}>
             <mesh position={[0, hh / 2 - 0.5, 0]} castShadow receiveShadow><boxGeometry args={[sw + 0.3, hh, 1.6]} />{mat}</mesh>
             {!broken && Array.from({length: Math.floor(sw / 1.1)}).map((_, k) => <mesh key={k} position={[-sw / 2 + 0.55 + k * 1.1, h - 0.15, 0.55]} castShadow><boxGeometry args={[0.65, 0.7, 0.4]} />{mat}</mesh>)}
-            <mesh position={[sw / 2, h / 2 - 0.2, 0.4]} castShadow receiveShadow><cylinderGeometry args={[1.5, 1.9, h + 1, 16]} />{mat}</mesh>
-            <mesh position={[sw / 2, h + 0.5, 0.4]} scale={[1, 0.6, 1]}><sphereGeometry args={[1.3, 16, 10, 0, 6.283, 0, Math.PI / 2]} /><Std c="#d0ac7c" /></mesh>
+            <mesh position={[sw / 2, th / 2 - 0.2, 0.4]} castShadow receiveShadow><cylinderGeometry args={[1.5, 1.9, th + 1, 16]} />{mat}</mesh>
+            <mesh visible={th > h * 0.9} position={[sw / 2, th + 0.5, 0.4]} scale={[1, 0.6, 1]}><sphereGeometry args={[1.3, 16, 10, 0, 6.283, 0, Math.PI / 2]} /><Std c="#d0ac7c" /></mesh>
             {broken > 0.5 && Array.from({length: 40}).map((_, k) => <mesh key={'r' + k} position={[(rnd(k) - 0.5) * sw, -0.4 + rnd(k + 1) * 1.4, 0.6 + rnd(k + 2) * 2.6]} rotation={[rnd(k) * 3, rnd(k + 3) * 3, 0]} scale={0.25 + rnd(k + 4) * 0.55} castShadow><dodecahedronGeometry args={[1, 0]} /><Std c={c} flat /></mesh>)}
           </group>
         );
       })}
-      {[-0.28, -0.08, 0.16, 0.34].map((k, i) => <group key={i} position={[k * w, h * (base ? 1.5 : 0.95), -5 - (i % 2) * 3]}>
+      {inner && [-0.28, -0.08, 0.16, 0.34].map((k, i) => <group key={i} position={[k * w, h * (base ? 1.5 : 0.95), -5 - (i % 2) * 3]}>
         <Box p={[0, 0, 0]} s={[6 + (i % 2) * 3, h * 0.7 + (i % 3), 4]} c="#c89c6c" />
         {[-2, -0.7, 0.7, 2].map(x => <mesh key={x} position={[x, 0, 2.02]}><planeGeometry args={[0.6, 1.1]} />{lit ? <meshBasicMaterial color={[2.4, 1.3, 0.4] as any} /> : <Std c="#3a2414" />}</mesh>)}
         <Chhatri p={[-2, h * 0.35 + (i % 3) * 0.5, 0]} s={1} /><Chhatri p={[2, h * 0.35 + (i % 3) * 0.5, 0]} s={1.15} />

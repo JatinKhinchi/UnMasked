@@ -24,7 +24,7 @@ export const c04: K.Cut[] = [
     return shot(c, E, {from: [3, 0.8, -8], to: [1.5, 1.2, -5], at: [0, 14, 20], fov: 60, ap: 0}, <>
       <Chittor z={22} f={c.f} />{[[-6, 2, 3], [5, 1, 4], [-2, 6, 7], [8, 4, 8], [-9, 8, 10]].map(([x, y, z], i) => <K.Rock key={i} p={[x, y, z]} s={[3, 4, 2.6]} ry={i} c="#8c6240" />)}</>); }],
   [67, c => { const E = field({sky: 'smoke', land: 'flat', seed: 83, ground: 'earth', veg: 'sparse', fog: [40, 260]});
-    return shot(c, E, {from: [-3, 22, -27], to: [2, 19, -24], at: [0, 0, 30], fov: 48, ap: 0}, <>
+    return shot(c, E, {from: [-22, 31, -42], to: [-14, 28, -37], at: [2, 2, 22], fov: 48, ap: 0}, <>
       <K.Fort p={[0, 7, -12]} w={34} h={4} seed={671} />      {troops(c, E, {side: 'mug', z: 40, rows: 12, cols: 22, dx: 2, dz: 2.4, speed: 0.04, riders: 3, seed: 670})}
       {[-20, -7, 8, 21].map(x => <K.Flag key={x} f={c.f} kind="mughal" p={[x, E.h(x, 40), 40]} h={6} s={1.6} />)}</>); }],
   [67.34, c => { const E = hall(c.f, 'stone', 67, {w: 11, depth: 10});
@@ -78,15 +78,18 @@ export const c04: K.Cut[] = [
       <K.Lamp f={c.f} position={[1.6, 1.0, -6.4]} power={20} seed={72} shadow /><K.Scroll p={[0.4, 0.02, -5.6]} w={0.7} l={0.5} lines={5} /></>); }],
   [73, c => { const E = field({sky: 'smoke', land: 'flat', seed: 92, ground: 'ash', veg: 'none'});
     return shot(c, E, {from: [-10, 3, -12], to: [-7, 2.6, -9], at: [0, 3, 10], fov: 46, ap: 0, shake: [Math.floor(c.d * 0.45), 0.35]}, <>
-      <K.Fort p={[0, 0, 10]} w={40} h={7} seed={74} base={false} breach={seg(c.f, c.d * 0.45, c.d * 0.75)} />
+      <K.Fort p={[0, 0, 10]} w={40} h={7} seed={74} base={false} inner={false} breach={seg(c.f, c.d * 0.45, c.d * 0.75)} />
       <K.Blast p={[0, 2.4, 9]} t={(c.f - c.d * 0.45) / 30} s={4} seed={73} debris={60} />
       {troops(c, E, {side: 'mug', z: -2, rows: 3, cols: 12, ry: 0, seed: 730})}</>); }],
   [73.55, c => { const E = field({sky: 'overcast', land: 'flat', seed: 93, ground: 'ash', veg: 'none'});
-    return shot(c, E, {from: [0, 1.4, -8], to: [0, 1.7, -3.6], at: [0, 2.2, 14], fov: 52, ap: 1}, <>
-      <K.Fort p={[0, 0, 6]} w={30} h={7} seed={75} base={false} breach={1} />
-      {Array.from({length: 40}).map((_, i) => <K.Rock key={i} p={[(rnd(i + 735) - 0.5) * 8, rnd(i + 736) * 0.5, 4 + (rnd(i + 737) - 0.5) * 4]} s={[0.3 + rnd(i) * 0.5, 0.25, 0.35]} ry={i} c="#a87e54" />)}
+    return shot(c, E, {from: [3.5, 2.0, 25], to: [0.5, 2.6, 19], at: [-1.6, 3.0, 6], fov: 50, ap: 1}, <>
+      <K.Fort p={[0, 0, 6]} w={30} h={7} seed={75} base={false} inner={false} breach={seg(c.u, 0.06, 0.5)} />
+      <K.Burst t={(c.f - c.d * 0.2) / 30} at={[-1.9, 2.2, 8.4]} n={26} size={2.4} color={[1.3, 1.0, 0.7]} seed={736} core={false} />
+      <K.DustClouds f={c.f} sources={[[-3.6, 0, 8], [-1.2, 0, 8.5], [0.6, 0, 8]]} per={9} size={1.9} opacity={0.5 * seg(c.u, 0.05, 0.3)} />
+      {Array.from({length: 40}).map((_, i) => <K.Rock key={i} p={[(rnd(i + 735) - 0.5) * 8, rnd(i + 736) * 0.5, 9 + (rnd(i + 737) - 0.5) * 4]} s={[0.3 + rnd(i) * 0.5, 0.25, 0.35]} ry={i} c="#a87e54" />)}
       <K.SmokeColumn p={[-3, 0.5, 7]} f={c.f} seed={73} rise={9} /><K.SmokeColumn p={[3.4, 0.5, 8]} f={c.f} seed={74} rise={8} />
-      <K.Flag f={c.f} p={[0, 0, 16]} h={5} s={1.3} /></>); }],
+      <K.Flag f={c.f} kind="mughal" p={[6.5, E.h(6.5, 12), 12]} h={5} s={1.3} />
+      {troops(c, E, {side: 'mug', x: -1.8, z: 17, rows: 3, cols: 6, ry: Math.PI, speed: 0.05, seed: 935})}</>); }],
   [74, c => { const E = field({sky: 'smoke', land: 'flat', seed: 94, ground: 'ash', veg: 'none'});
     return shot(c, E, {from: [0.7, 1.7, 1.9], to: [0.35, 1.75, 1.4], at: [0, 1.62, 0], fov: 34, ap: 8}, <>
       {man(c, E, 'jaimal__fist', 0, 0, 0.15)}<K.Fire p={[-2.6, E.h(-2.6, -3), -3]} f={c.f} s={1.4} light={20} /></>); }],
@@ -115,7 +118,7 @@ export const c04: K.Cut[] = [
   [77, c => { const E = field({sky: 'smoke', land: 'flat', seed: 98, ground: 'ash', veg: 'none'});
     const sw = Math.floor(c.f / 7) % 3;
     return shot(c, E, {from: [-3.6, 1.5, 3], to: [-1.4, 1.3, 4], at: [0, 1.2, 0], fov: 46, ap: 4, shake: [1, 0.05]}, <>
-      <K.Fort p={[0, 0, -9]} w={28} h={7} seed={771} base={false} breach={1} />
+      <K.Fort p={[0, 0, -9]} w={28} h={7} seed={771} base={false} inner={false} breach={1} />
       {man(c, E, `jaimal__slash${sw}`, -0.6, 0, 1.55)}{man(c, E, `mughal__slash${(sw + 1) % 3}`, 0.65, 0.05, -1.55)}
       {man(c, E, `patta__slash${(sw + 2) % 3}`, -1.5, -2.2, 0.9)}{man(c, E, 'mughal2__guard', -0.3, -1.7, -2.2)}{man(c, E, 'mughal__slash1', 2.2, -2.4, -0.8)}{man(c, E, 'ramdas__guard', 1.1, -3.2, 0.9)}
       {sw === 2 && <K.Burst t={(c.f % 7) / 30} at={[0.02, E.h(0, 0) + 1.4, 0.05]} size={0.7} seed={c.f} />}
