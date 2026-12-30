@@ -7,15 +7,22 @@ type P = [number, number, number];
 
 // A flock or herd walking: n animals from z moving by `go`.
 export const Flock: React.FC<{p: P; n?: number; go?: number; seed?: number; cattle?: boolean}> = ({p, n = 8, go = 0, seed = 0, cattle}) => (
-  <group position={p} scale={cattle ? 2.2 : 1}>
-    {Array.from({length: n}).map((_, i) => (
-      <group key={i} position={[rnd(i + seed) * 3 - 1.5, Math.abs(Math.sin(go * 9 + i)) * 0.02, rnd(i + seed + 1) * 4 - 2 + go]}>
-        <K.Ball p={[0, 0.5, 0]} s={[0.24, 0.23, 0.38]} c={cattle ? ['#d8d0c0', '#8a6a4a', '#4a382a'][i % 3] : i % 2 ? '#e8e0d0' : '#8a6a4a'} />
-        <K.Ball p={[0, 0.7, 0.4]} s={0.13} c="#4a3626" />
-        {cattle && [-0.08, 0.08].map(x => <K.Cyl key={x} p={[x, 0.86, 0.42]} r={0.018} h={0.18} c="#d8ccb0" rz={x * 6} />)}
-        {[-0.12, 0.12].map(x => [-0.2, 0.2].map(z => <K.Cyl key={`${x}${z}`} p={[x, 0.18, z]} r={0.035} h={0.38} c="#3a2a1c" />))}
-      </group>
-    ))}
+  <group position={p} scale={cattle ? 1.7 : 1}>
+    {Array.from({length: n}).map((_, i) => {
+      const hide = cattle ? ['#cfc4b0', '#8a6244', '#5a4636'][i % 3] : i % 2 ? '#e8e0d0' : '#8a6a4a';
+      return (
+        <group key={i} position={[cattle ? (i - (n - 1) / 2) * 1.0 + rnd(i + seed) * 0.3 : rnd(i + seed) * 3 - 1.5, Math.abs(Math.sin(go * 9 + i)) * 0.02, (cattle ? rnd(i + seed + 1) * 0.8 - 0.4 : rnd(i + seed + 1) * 4 - 2) + go]}>
+          <K.Ball p={[0, 0.5, 0]} s={cattle ? [0.2, 0.21, 0.42] : [0.24, 0.23, 0.38]} c={hide} />
+          {cattle ? <>
+            <K.Ball p={[0, 0.69, 0.2]} s={[0.11, 0.1, 0.14]} c={hide} />
+            <group position={[0, 0.64, 0.42]} rotation={[0.85, 0, 0]}><K.Cyl p={[0, 0, 0]} r={0.085} h={0.3} c={hide} /></group>
+            <group position={[0, 0.7, 0.55]} rotation={[0.55, 0, 0]}><K.Ball p={[0, 0, 0]} s={[0.085, 0.09, 0.17]} c={hide} /><K.Ball p={[0, -0.01, 0.14]} s={[0.055, 0.055, 0.06]} c="#3a2a22" />{[-0.05, 0.05].map(x => <K.Ball key={x} p={[x * 1.4, 0.03, 0.05]} s={0.014} c="#140c08" />)}</group>
+            {[-1, 1].map(k => <React.Fragment key={k}><K.Cyl p={[k * 0.09, 0.85, 0.5]} r={0.014} h={0.2} c="#d8ccb0" rz={-k * 0.65} /><K.Ball p={[k * 0.12, 0.75, 0.48]} s={[0.07, 0.028, 0.035]} c={hide} /></React.Fragment>)}
+            <K.Cyl p={[0, 0.42, -0.43]} r={0.012} h={0.36} c={hide} rx={0.2} /><K.Ball p={[0, 0.22, -0.47]} s={[0.03, 0.06, 0.03]} c="#2a1c14" />
+          </> : <K.Ball p={[0, 0.7, 0.4]} s={0.13} c="#4a3626" />}
+          {[-0.12, 0.12].map(x => [-0.24, 0.24].map(z => <K.Cyl key={`${x}${z}`} p={[x, 0.18 + (cattle ? 0.02 : 0), z + Math.sin(go * 9 + i + z * 7 + x * 9) * 0.02]} r={cattle ? 0.045 : 0.035} h={0.38} c={cattle ? hide : '#3a2a1c'} />))}
+        </group>);
+    })}
   </group>
 );
 
@@ -115,7 +122,7 @@ export const Cage: React.FC<{p: P; open?: number}> = ({p, open = 1}) => (
 );
 
 // Two-wheeled war chariot with a pair of horses, for the epic the young prince is told.
-export const Chariot: React.FC<{c: K.C; E: K.Env; p: [number, number]; ry?: number; rider?: string; driver?: string}> = ({c, E, p, ry = 0, rider = 'kavi__point', driver = 'guru__talk'}) => (
+export const chariot = ({c, E, p, ry = 0, rider = 'kavi__point', driver = 'guru__talk'}: {c: K.C; E: K.Env; p: [number, number]; ry?: number; rider?: string; driver?: string}) => (
   <group position={[p[0], E.h(p[0], p[1]), p[1]]} rotation={[0, ry, 0]}>
     <K.Box p={[0, 0.82, -0.3]} s={[1.3, 0.14, 1.3]} c="#8a2a20" />
     {[-0.66, 0.66].map(x => <group key={x} position={[x, 1.1, -0.3]}><K.Box p={[0, 0, 0]} s={[0.07, 0.5, 1.3]} c="#c99b4a" m={0.6} r={0.4} /></group>)}
@@ -179,3 +186,11 @@ const Silhouette: React.FC<{children: React.ReactNode}> = ({children}) => {
 export const flat = (kids: React.ReactNode) => <Silhouette>{kids}</Silhouette>;
 export const vec = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 export const mix = lerp;
+// paints everything inside as one weathered bronze, for a statue
+const BRONZE = new THREE.MeshStandardMaterial({color: '#7a5426', metalness: 0.65, roughness: 0.42, side: THREE.DoubleSide});
+const Bronze: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const ref = React.useRef<THREE.Group>(null);
+  React.useLayoutEffect(() => { ref.current?.traverse(o => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).material = BRONZE; }); });
+  return <group ref={ref}>{children}</group>;
+};
+export const bronze = (kids: React.ReactNode) => <Bronze>{kids}</Bronze>;

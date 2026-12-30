@@ -82,7 +82,7 @@ export const c02: K.Cut[] = [
       {man(c, E, 'jaivanta__sittalk', -0.6, -5.4, 1.35)}{man(c, E, 'kika__sit', 0.6, -5.3, -1.4)}
       <K.Lamp f={c.f} position={[0, 1.15, -6.3]} seed={35} /><K.Cushion p={[-1.6, 0.14, -5.6]} /></>); }],
   [35.35, c => H.ember(c, '35', {from: [-1, 0.35, 12], to: [1, 0.4, 9.5], at: [0, 2.6, 0], fov: 38, sunX: -4, sunY: 6},
-    H.flat(<H.Chariot c={c} E={{key: '', h: () => 0, node: k => k}} p={[-2 + c.u * 3.5, 0]} ry={1.45} />))],
+    H.flat(H.chariot({c, E: {key: '', h: () => 0, node: k => k}, p: [-2 + c.u * 3.5, 0], ry: 1.45})))],
   [35.68, c => { const E = hall(c.f, 'dim', 36, {w: 9, depth: 8});
     return shot(c, E, {from: [1.5, 0.85, -3.7], to: [0.8, 0.95, -3.4], at: [0.35, 0.8, -5.2], fov: 34, ap: 7}, <>
       {man(c, E, 'kika__sit', 0.35, -5.2, -0.2)}<K.Lamp f={c.f} position={[-0.8, 1.0, -5]} power={14} seed={2} /></>); }],

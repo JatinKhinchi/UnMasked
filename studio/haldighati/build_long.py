@@ -85,6 +85,8 @@ CHARS = {
     'bharmal': royal(mix=M(0.1, 0.4, co=0.5), height=1.01, skin=(172, 118, 84), tunic=(226, 196, 120), skirt=(150, 44, 90), turban=(232, 110, 140), turban2=(230, 196, 90), moustache=1.0, hair=GREY, beard=(196, 190, 180), beard_len=1.2, seed=92),
     'bhagwant': royal(mix=M(0.3, 0.5, ao=0.3, vol=0.3), broad=0.09, height=1.04, skin=(166, 112, 78), tunic=(70, 106, 130), turban=(216, 132, 150), turban2=(70, 106, 130), moustache=1.0, hair=(80, 70, 62), seed=93),
     'bhim': warrior(mix=M(0.6, 0.4), broad=0.1, height=1.04, skin=(160, 106, 72), tunic=(94, 44, 110), turban=(230, 200, 90), moustache=1.0, stubble=0.2, seed=94),
+    'mahout': dict(mix=M(0.45, 0.35, af=0.2), broad=0.02, height=0.98, skin=(136, 90, 60), tunic=(108, 76, 48), trouser=(206, 190, 154), boot=(100, 66, 44), moustache=0.8, stubble=0.3, seed=145,
+                   turban=(130, 40, 32), tsize=0.85, skirt=(108, 76, 48), skirt_len=3.4, flare=0.5, band=(196, 152, 66), belt=(90, 44, 28), bracer=True, metal=(128, 124, 116)),
     # ---- ancestors, pupils and the young Tomars ----
     'bappa': warrior(mix=M(0.1, 0.5, af=0.25, long=0.3), broad=0.2, height=1.12, skin=(150, 98, 62), tunic=(206, 120, 40), turban=(150, 40, 30), tail=True, moustache=1.0, beard=(30, 22, 16), beard_len=1.9, beard_w=1.4, seed=141, medallion=True, metal=(150, 122, 70)),
     'sanga': warrior(mix=M(0.15, 0.45, ao=0.35, conv=0.6), broad=0.14, height=1.07, skin=(142, 92, 60), tunic=(128, 26, 30), turban=(234, 196, 90), turban2=(128, 26, 30), tsize=1.14, tail=True, moustache=1.0, hair=GREY, beard=(120, 112, 100), beard_len=1.0, seed=142, medallion=True),
