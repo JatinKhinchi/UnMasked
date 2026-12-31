@@ -9,7 +9,7 @@ export const c02: K.Cut[] = [
     return shot(c, E, {from: [-1.2, 1.7, 1.9], to: [-0.5, 1.4, 1.5], at: [0, 0.05, -0.1], fov: 40, ap: 4, fade: 'dip'}, <>
       <K.Scroll p={[0, 0.02, 0]} w={1.5} l={1.1} lines={6} seed={41} reveal={seg(c.u, 0, 0.6)} /><K.Diya p={[1.05, 0, -0.55]} f={c.f} s={1.4} />
       <K.Sword p={[-1.15, 0.03, 0.3]} rz={1.57} ry={0.5} /><K.Coins p={[1.0, 0, 0.5]} n={40} r={0.22} seed={3} h={0.08} /></>); }],
-  [25, c => mapShot(c, {center: [72.4, 35.5], scale: 2400, zoom: [1, 1.12], hills: false, seed: 25, pins: [{at: 'fergana', name: 'Fergana', t: 0.05, icon: 'flag'}, {at: 'kabul', name: 'Kabul', t: 0.45, icon: 'fort', dx: -46}, {at: 'panipat', name: 'Panipat', t: 0.85, icon: 'swords'}], routes: [{pts: ['fergana', 'kabul', [72.3, 33.8], 'lahore', 'panipat'], t0: 0.12, t1: 0.9}]})],
+  [25, c => mapShot(c, {center: [72.4, 35.5], scale: 2400, zoom: [1, 1.18], pan: [60, 40], hills: false, seed: 25, tone: 'dusk', pins: [{at: 'fergana', name: 'Fergana', t: 0.05, icon: 'flag'}, {at: 'kabul', name: 'Kabul', t: 0.45, icon: 'fort', dx: -46}, {at: 'panipat', name: 'Panipat', t: 0.85, icon: 'swords'}], routes: [{pts: ['fergana', 'kabul', [72.3, 33.8], 'lahore', 'panipat'], t0: 0.12, t1: 0.9}]})],
   [25.55, c => { const E = field({sky: 'morning', land: 'valley', seed: 12, ground: 'green', veg: 'scrub'});
     return shot(c, E, {from: [3.4, 1.9, 8], to: [2.6, 1.7, 6], at: [0, 1.7, -2], at2: [0, 1.7, 2], fov: 40, ap: 4}, <>
       {ride(c, E, 'mughorse0', 'babur__ride', [0, -6], [0, 3], {rate: 0.25})}

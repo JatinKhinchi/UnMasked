@@ -2,7 +2,7 @@
 import React from 'react';
 import * as K from './kit';
 import * as H from './h';
-const {shot, man, walk, mounted, ride, troops, field, hall, table, mapShot, faceTo, rnd, seg} = K;
+const {shot, man, walk, mounted, ride, troops, field, hall, table, mapShot, faceTo, rnd, seg, lerp} = K;
 
 // the chess board Akbar thinks over
 const Chess: React.FC<{p: [number, number, number]; move?: number}> = ({p, move = 0}) => (
@@ -131,9 +131,15 @@ export const c06: K.Cut[] = [
       {man(c, E, 'bharmal__sad', -2.6, -2, 0.7)}<K.Fort p={[0, 0, -24]} w={46} h={5} seed={128} base={false} />
       <K.Flag f={c.f} kind="mughal" p={[3, E.h(3, 4), 4]} h={4} /></>); }],
   [129, c => { const E = field({sky: 'dawn', land: 'rise', seed: 148, ground: 'ochre', veg: 'sparse'});
-    return shot(c, E, {from: [1.8, 2.2, -3.4], to: [1.1, 2.0, -2.6], at: [-0.5, 1.8, 6], fov: 42, ap: 4}, <>
-      {man(c, E, 'pratapraj__behind', 0, 0, 0.1)}{man(c, E, 'jalal__offer', -2.4, 0.6, 2.2)}<K.Scroll p={[-1.95, E.h(-2, 0.3) + 1.2, 0.3]} w={0.2} l={0.35} lines={5} seal /></>); }],
-  [130, c => mapShot(c, {center: [71.5, 34.5], scale: 2100, zoom: [1.1, 1.22], pan: [0, 40], hills: false, seed: 130, tone: 'dusk', pins: [{at: [67.0, 39.7], name: 'Samarkand', t: 0.05, icon: 'fort', dx: -30}, {at: 'fergana', name: 'Fergana', t: 0.2}, {at: 'agra', name: 'Agra', t: 0.75, icon: 'fort'}], routes: [{pts: [[67.0, 39.7], 'kabul', 'lahore', 'agra'], t0: 0.2, t1: 0.85, col: '#1f4a30'}]})],
+    return shot(c, E, {from: [1.5, 1.45, 3.5], to: [0.7, 1.65, 2.5], at: [-0.35, 1.45, -0.4], fov: 40, ap: 5}, <>
+      {man(c, E, 'pratapraj__behind', 0.1, 0, 0.3)}{man(c, E, 'jalal__offer', -1.35, -1.6, 0.75)}<K.Scroll p={[-1.02, E.h(-1.35, -1.6) + 1.2, -1.22]} w={0.2} l={0.35} lines={5} seal />
+      <K.Flag f={c.f} p={[2.1, E.h(2.1, -2.4), -2.4]} h={3.8} /></>); }],
+  [130, c => { const E = hall(c.f, 'night', 6130, {w: 8, depth: 9, open: 2});
+    const k = seg(c.u, 0.18, 0.55);
+    return shot(c, E, {from: [2.0, 0.7, -2.8], to: [0.9, 1.3, -3.7], at: [-0.1, 1.35, -5.6], at2: [0, 1.62, -5.6], fov: 40, ap: 6}, <>
+      {man(c, E, c.u < 0.45 ? 'pratapraj__fist' : 'pratapraj__point', 0, -5.6, 0.45)}
+      <group position={[0.75, lerp(1.05, 0.03, k * k), -4.9 + k * 0.4]} rotation={[k * 1.1, k * 2.4, k * 0.7]}><K.Scroll p={[0, 0, 0]} w={0.32} l={0.46} lines={6} seed={130} seal /></group>
+      <K.Flag f={c.f} p={[-2.0, 0, -7.4]} h={3.4} /><K.Lamp f={c.f} position={[1.9, 1.2, -6.2]} power={14} /></>); }],
   [131, c => { const E = feast(c, 149);
     return shot(c, E, {from: [-2.2, 1.7, 3.2], to: [-1.4, 2.2, 3.4], at: [0, 0.9, -0.4], fov: 44, ap: 3}, <>
       <Spread y={E.h(0, 0)} />{walk(c, E, 'mansingh__walk', [0.5, -0.9], [3.4, -4.6], {t0: 0.3, stride: 1.2, still: 'mansingh__stand'})}

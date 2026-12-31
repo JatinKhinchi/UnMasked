@@ -90,7 +90,14 @@ export const c12: K.Cut[] = [
     return shot(c, E, {from: [2.6, 2.6, -2.8], to: [1.4, 2.1, -3.6], at: [0, 0.8, -5.6], fov: 42, ap: 4}, <>
       <K.LowTable p={[0, 0, -5.3]} w={2.6} d={1.8} /><H.SandTable p={[0, 0.48, -5.3]} a={[[0, 0]]} b={[[-0.95, -0.5], [-0.95, 0.5], [0.95, -0.5], [0.95, 0.5]]} />
       {man(c, E, 'akbar__point', 0, -6.8, 0)}{man(c, E, 'mansingh__stand', -1.9, -5.6, 1.4)}{man(c, E, 'asaf__stand', 1.9, -5.8, -1.4)}</>); }],
-  [272.52, c => mapShot(c, {center: [74.2, 25.0], scale: 14000, zoom: [1.0, 1.14], seed: 272, pins: [{at: 'gogunda', name: 'Mewar', t: 0.02, icon: 'flag', col: '#9a3010'}, {at: 'ajmer', name: 'Ajmer', t: 0.15, icon: 'fort', col: '#1f4a30'}, {at: 'agra', name: 'Agra', t: 0.3, icon: 'fort', col: '#1f4a30'}], areas: [{at: 'gogunda', km: 90, col: '#c0641e', t0: 0.05, t1: 0.3}, {at: 'gogunda', km: 100, col: '#2e6a3c', t0: 0.35, t1: 0.95, ring: true, shrink: true}], routes: [{pts: ['ajmer', 'gogunda'], t0: 0.3, t1: 0.8, col: '#1f4a30'}, {pts: ['chittor', 'gogunda'], t0: 0.45, t1: 0.9, col: '#1f4a30'}]})],
+  [272.52, c => { const E = field({sky: 'night', land: 'hills', seed: 621, ground: 'earth', veg: 'forest', clear: 7});
+    return shot(c, E, {from: [-6.6, 5.0, 8.4], to: [-3.4, 2.6, 6.8], at: [0, 1.0, -0.4], fov: 46, ap: 4, fade: 'dip'}, <>
+      {['mughal__walk', 'mughal2__walk', 'mughal__walk', 'mughal2__walk', 'mughal__walk'].map((n, i) => { const x = -4 + i * 2.1, z = -4.5 + (i % 2) * 1.3 + c.u * 4.2; return <React.Fragment key={i}>
+        {walk(c, E, n, [x, -4.5 + (i % 2) * 1.3], [x, -0.3 + (i % 2) * 1.3], {stride: 0.9})}
+        <group position={[x + 0.36, E.h(x, z), z + 0.2]}><K.Cyl p={[0, 1.35, 0]} r={0.025} h={0.8} c="#5a3a20" /><K.Fire p={[0, 1.78, 0]} f={c.f + i * 7} s={0.6} light={i % 2 ? 0 : 14} seed={i} /></group>
+      </React.Fragment>; })}
+      <K.Rock p={[-2.2, E.h(-2.2, 3.6) + 0.5, 3.6]} s={[1.1, 0.9, 0.8]} c="#4a4038" /><K.Rock p={[2.8, E.h(2.8, 2.8) + 0.3, 2.8]} s={[0.9, 0.6, 0.7]} c="#4a4038" />
+      <K.Flag f={c.f} kind="mughal2" p={[5.6, E.h(5.6, -2), -2]} h={4} /></>); }],
   [273, c => { const E = field({sky: 'gold', land: 'rise', seed: 369, ground: 'earth', veg: 'scrub'});
     return shot(c, E, {from: [3.8, 0.9, 6.2], to: [2.6, 1.3, 5.2], at: [0, 2.4, 0], fov: 42, ap: 4}, <>
       {mounted(c, E, 'rajhorse1', 'pratap__ride', 0, 0, 0.55, {rate: 0.04})}<K.Flag f={c.f} p={[-2.0, E.h(-2, -1), -1]} h={4.8} s={1.3} />

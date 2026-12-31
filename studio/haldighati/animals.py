@@ -129,12 +129,17 @@ def build_horse(coat, mane, gait, nframes, tack='rajput', vox=0.022, lod=0.0, ar
         side = 1 if rng.random() < 0.8 else -1; L = 0.16 + 0.2 * rng.random()
         pts = [p, p + (side * 0.09, -0.02, -0.06), p + (side * 0.15, -L * 0.6, -0.11), p + (side * 0.15, -L, -0.17)]
         bind(tube(pts, [0.012, 0.012, 0.008, 0.001], np.array(mane) * (0.75 + 0.5 * rng.random()), 4), 'neck')
-    for i in range(130):
-        a = rng.random() * 6.28; r = rng.random() * 0.06
-        p0 = np.array((np.cos(a) * r, 1.40 + np.sin(a) * r, -0.83))
-        L = 0.75 + 0.3 * rng.random(); sx = np.cos(a) * r * 2.2
-        pts = [p0, p0 + (sx * 0.5, 0.02, -0.17), p0 + (sx, -0.22, -0.29), p0 + (sx * 1.4, -L * 0.65, -0.31), p0 + (sx * 1.7, -L, -0.28)]
-        bind(tube(pts, [0.012, 0.014, 0.012, 0.008, 0.001], np.array(mane) * (0.75 + 0.5 * rng.random()), 4), 'body')
+    # a full tail: a soft core that leaves the croup, arches and falls, clothed in long wavy hair
+    core = [(0, 1.38, -0.78), (0, 1.42, -0.93), (0, 1.31, -1.05), (0, 1.08, -1.11), (0, 0.86, -1.12), (0, 0.68, -1.10)]
+    bind(tube(core, [0.06, 0.08, 0.088, 0.07, 0.042, 0.008], np.array(mane), 10), 'body')
+    for i in range(340):
+        a = rng.random() * 6.28; r = 0.025 + rng.random() ** 0.6 * 0.09
+        dx, dz = np.cos(a) * r, np.sin(a) * r
+        end = 0.26 + 0.52 * rng.random(); w = rng.random() * 6.28
+        wave = lambda q: 0.018 * np.sin(w + q)
+        pts = [(dx * 0.3, 1.39 + dz * 0.3, -0.82), (dx * 0.7, 1.43 + dz * 0.5, -0.96), (dx * 1.05 + wave(1), 1.29 + dz * 0.5, -1.09 + dz * 0.6),
+               (dx * 1.2 + wave(2.5), 1.02 + wave(0), -1.15 + dz), (dx * 0.85 + wave(4), 0.5 * (1.02 + end), -1.14 + dz * 0.8 + wave(3)), (dx * 0.2 + wave(5.5), end, -1.08 + dz * 0.3)]
+        bind(tube(pts, [0.009, 0.013, 0.014, 0.012, 0.007, 0.0005], np.array(mane) * (0.86 + 0.3 * rng.random()), 3), 'body')
     # tack
     main, trim = ((168, 40, 30), (214, 126, 30)) if tack == 'rajput' else ((44, 82, 56), (150, 116, 52))
     N = np.zeros_like(V); fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
@@ -168,7 +173,7 @@ def build_horse(coat, mane, gait, nframes, tack='rajput', vox=0.022, lod=0.0, ar
         bind(tube([(sx * 0.27, 1.38, 0.02), (sx * 0.37, 1.02, 0.10), (sx * 0.37, 0.90, 0.12)], 0.012, (60, 34, 20), 6), 'body')
         m = ellipsoid((sx * 0.37, 0.87, 0.12), (0.055, 0.035, 0.07), GOLD, 10, 6); m.metal = True; bind(m, 'body')
         bind(tube([(sx * 0.07, 1.64, 1.25), (sx * 0.12, 1.82, 1.02), (sx * 0.09, 2.0, 0.90)], 0.014, main, 6), 'head')
-        bind(tube([(sx * 0.07, 1.64, 1.25), (sx * 0.2, 1.62, 0.86), (sx * 0.17, 1.66, 0.34)], 0.011, (60, 34, 20), 5), 'neck')
+        bind(tube([(sx * 0.07, 1.64, 1.25), (sx * 0.17, 1.54, 1.03), (sx * 0.2, 1.47, 0.77), (sx * 0.17, 1.51, 0.5), (sx * 0.08, 1.61, 0.27)], 0.008, (60, 34, 20), 5), 'neck')
         for t in np.linspace(0, 1, 7):
             p = np.array((sx * (0.2 + 0.06 * np.sin(np.pi * t)), 1.33 - 0.22 * np.sin(np.pi * t * 0.5), 0.45 + 0.38 * t * (1 - t) + 0.28 * t))
     collar = [(np.sin(a) * 0.245, 1.34 - 0.2 * np.cos(a), 0.50 + 0.25 * np.cos(a)) for a in np.linspace(-2.2, 2.2, 30)]

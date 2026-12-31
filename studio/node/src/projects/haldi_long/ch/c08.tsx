@@ -2,7 +2,7 @@
 import React from 'react';
 import * as K from './kit';
 import * as H from './h';
-const {shot, man, walk, mounted, ride, troops, field, hall, table, mapShot, faceTo, rnd, seg, clamp} = K;
+const {shot, man, walk, mounted, ride, troops, field, hall, table, mapShot, faceTo, rnd, seg, clamp, tusker} = K;
 
 // x of the middle of the pass at depth z
 const mid = (seed: number, z: number) => -3 * Math.sin(z * 0.018 + seed);
@@ -173,7 +173,13 @@ export const c08: K.Cut[] = [
       {ride(c, E, 'mughorse2', 'mugrider2', [2.2, 0], [3.2, 17], {rate: 0.75, phase: 4})}
       {troops(c, E, {side: 'mug', x: -2.5, z: 1, rows: 4, cols: 4, ry: 0, speed: 0.08, seed: 2290})}
       <K.DustClouds f={c.f} sources={[[0, 0, 3], [1, 0, 8]]} per={10} size={1.9} opacity={0.5} /></>); }],
-  [182, c => mapShot(c, {center: [73.71, 24.92], scale: 150000, zoom: [1.0, 1.18], seed: 182, hills: true, pins: [{at: 'haldighati', name: 'Haldighati', t: 0.02, icon: 'swords', col: '#9a3010', dx: -40}, {at: 'khamnor', name: 'Khamnor', t: 0.6, icon: 'flag', col: '#9a3010'}], routes: [{pts: ['haldighati', 'khamnor'], t0: 0.12, t1: 0.75, col: '#a81a10', w: 14}]})],
+  [182, c => { const E = field({sky: 'gold', land: 'mouth', seed: 182, ground: 'turmeric', veg: 'sparse', clear: 5, shadow: 60, fog: [80, 330]});
+    return shot(c, E, {from: [14, 36, -46], to: [3, 24, -30], at: [0, 1, 6], at2: [0, 0, 16], fov: 50, ap: 0}, <>
+      {troops(c, E, {side: 'raj', x: 0, z: -12, rows: 12, cols: 4, dx: 1.5, ry: 0, speed: 0.075, riders: 3, seed: 1820},
+        {side: 'raj', x: -3, z: 2, rows: 4, cols: 6, ry: -0.75, speed: 0.07, riders: 3, seed: 1821}, {side: 'raj', x: 3, z: 2, rows: 4, cols: 6, ry: 0.75, speed: 0.07, riders: 3, seed: 1822},
+        {side: 'mug', x: 0, z: 36, rows: 6, cols: 10, ry: Math.PI, speed: 0.05, riders: 4, seed: 1823}, {side: 'mug', x: -17, z: 26, rows: 5, cols: 7, ry: 2.4, speed: 0.045, riders: 3, seed: 1824}, {side: 'mug', x: 17, z: 26, rows: 5, cols: 7, ry: -2.4, speed: 0.045, riders: 3, seed: 1825})}
+      {tusker(c, E, -8, 30, Math.PI, {rate: 0.25, howdah: 'mugrider0'})}
+      <K.DustClouds f={c.f} sources={[[0, 0, 12], [-7, 0, 18], [7, 0, 18], [0, 0, 24], [-12, 0, 24], [12, 0, 24]]} per={9} size={3} opacity={0.45} /></>); }],
   [183, c => { const E = field({sky: 'smoke', land: 'flat', seed: 230, ground: 'earth', veg: 'none', clear: 60});
     return shot(c, E, {from: [-14, 9, -6], to: [-4, 11, -13], at: [2, 0, 6], fov: 50, ap: 1}, <>
       {troops(c, E, {side: 'raj', x: -7, z: 3, rows: 6, cols: 9, speed: 0.018, riders: 4, seed: 2300}, {side: 'mug', x: -5, z: 12, rows: 6, cols: 9, speed: 0.018, riders: 4, seed: 2301}, {side: 'raj', x: 9, z: -1, rows: 5, cols: 8, speed: 0.022, riders: 3, seed: 2302}, {side: 'mug', x: 11, z: 9, rows: 6, cols: 8, speed: 0.022, riders: 3, seed: 2303})}

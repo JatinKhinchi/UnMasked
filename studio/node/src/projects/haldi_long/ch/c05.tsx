@@ -85,7 +85,15 @@ export const c05: K.Cut[] = [
     return shot(c, E, {from: [1.3, 2.0, -3.2], to: [0.6, 1.5, -3.8], at: [0, 0.35, -5.4], fov: 40, ap: 4}, <>
       <K.Chest p={[0, 0, -5.4]} open={seg(c.u, 0, 0.4)} full={false} s={1.3} /><K.Coins p={[0.9, 0.02, -4.9]} n={5} r={0.25} seed={98} h={0.02} />
       <K.Sack p={[-1.3, 0, -5.8]} open seed={98} s={0.8} />{man(c, E, 'bhama__think', -1.7, -6.6, 0.6)}<K.Lamp f={c.f} position={[1.6, 1.0, -5.6]} power={13} seed={98} shadow /></>); }],
-  [99, c => mapShot(c, {center: [74.6, 25.0], scale: 14000, zoom: [1, 1.12], seed: 99, pins: [{at: 'chittor', name: 'Chittor', t: 0.05, icon: 'fort', col: '#1f4a30'}, {at: 'mandalgarh', name: 'Mandalgarh', t: 0.3, icon: 'fort', col: '#1f4a30'}, {at: 'jahazpur', name: 'Jahazpur', t: 0.5, col: '#1f4a30'}, {at: 'gogunda', name: 'Gogunda', t: 0.7, icon: 'flag', col: '#9a3010', dx: -30}], areas: [{at: 'chittor', km: 45, col: '#2e6a3c', t0: 0.05, t1: 0.5}, {at: 'mandalgarh', km: 42, col: '#2e6a3c', t0: 0.3, t1: 0.7}, {at: 'jahazpur', km: 40, col: '#2e6a3c', t0: 0.5, t1: 0.9}]})],
+  [99, c => { const E = field({sky: 'hot', land: 'flat', seed: 616, ground: 'turmeric', veg: 'sparse', clear: 30});
+    return shot(c, E, {from: [-8.5, 4.6, 8.5], to: [-4.2, 2.6, 7.4], at: [0.4, 0.9, -0.6], fov: 44, ap: 3}, <>
+      {Array.from({length: 520}).map((_, i) => { const x = -13 + (i % 26) * 0.55 + rnd(i) * 0.2, z = -14 + Math.floor(i / 26) * 0.55 + rnd(i + 1) * 0.2; if (z > -2.2 && x > -2.4 && x < 3.4) return null;
+        return <group key={i} position={[x, E.h(x, z), z]} rotation={[Math.sin(c.f * 0.07 + i) * 0.09, 0, 0]}><K.Cyl p={[0, 0.28, 0]} r={0.012} h={0.56} c="#8a9440" seg={4} /><K.Ball p={[0, 0.62, 0]} s={[0.04, 0.11, 0.04]} c="#d8a83a" /></group>; })}
+      <group position={[1.6 + c.u * 2.4, E.h(1.6, 0.4), 0.4]}><H.Cart p={[0, 0, 0]} ry={Math.PI / 2} load="grain" roll={c.f * 0.04} seed={99} /></group>
+      {walk(c, E, 'mughal__walk', [-0.4, 1.0], [1.8, 1.4], {stride: 0.9})}
+      {man(c, E, 'mughal2__point', -1.6, -0.2, 1.9)}{man(c, E, 'kisan__heart', -0.4, -1.4, -0.4)}{man(c, E, 'gaon__mourn', 0.8, -1.7, -0.2)}
+      <K.Sack p={[-1.0, E.h(-1, 1.3), 1.3]} open seed={99} /><K.Sack p={[-1.8, E.h(-1.8, 1.7), 1.7]} seed={100} />
+      <K.Flag f={c.f} kind="mughal" p={[-2.6, E.h(-2.6, -1.2), -1.2]} h={4.4} s={1.3} /></>); }],
   [100, c => { const E = table(c.f, 100, {cloth: '#1a2430', light: 'lamp'});
     return shot(c, E, {from: [-1.4, 1.7, 1.6], to: [0.2, 1.6, 1.7], at: [0, 0, -0.1], fov: 42, ap: 3}, <>
       <K.Scroll p={[0, 0.02, -0.1]} w={2.0} l={1.3} lines={0} seed={100} />
@@ -140,7 +148,15 @@ export const c05: K.Cut[] = [
       {walk(c, E, 'pratapraj__walk', [0, -2.4], [0, 4], {stride: 1.3})}{walk(c, E, 'jhala__walk', [-1.2, -3.4], [-1.2, 3], {stride: 1.3})}
       <K.Tent p={[-6, E.h(-6, 0), 0]} c2="#c8641e" /><K.Tent p={[-5, E.h(-5, 7), 7]} c2="#c8641e" />
       {man(c, E, 'lohar__hammer1', -2.8, 1.4, 1.2)}<K.Anvil p={[-2.2, E.h(-2.2, 1.6), 1.6]} />{man(c, E, 'sipahi__slash0', -3.6, 4, 0.8)}</>); }],
-  [107, c => mapShot(c, {center: [73.6, 24.7], scale: 17000, zoom: [1.05, 1.18], seed: 107, pins: [{at: 'gogunda', name: 'Gogunda', t: 0.02, icon: 'flag', col: '#9a3010'}, {at: 'godwar', name: 'Godwar', t: 0.55}, {at: 'chhappan', name: 'Chhappan', t: 0.2}], areas: [{at: 'chhappan', km: 34, col: '#c06020', t0: 0.15, t1: 0.55}, {at: 'godwar', km: 36, col: '#c06020', t0: 0.5, t1: 0.9}], routes: [{pts: ['gogunda', 'chhappan'], t0: 0.1, t1: 0.45, dash: true}, {pts: ['gogunda', 'godwar'], t0: 0.45, t1: 0.85, dash: true}]})],
+  [107, c => { const E = field({sky: 'hot', land: 'hills', seed: 617, ground: 'red', veg: 'forest', clear: 10});
+    const z = -5 + c.u * 6.5;
+    return shot(c, E, {from: [-6.4, 5.2, 11], to: [-3.2, 3.0, 9.4], at: [0.2, 1.3, -1], at2: [0.2, 1.3, 1], fov: 42, ap: 3}, <>
+      {mounted(c, E, 'chetak_walk', 'pratapraj__ride', 0, z, 0, {rate: 0.25})}
+      {[[-1.5, -2.2], [1.6, -2.8], [-0.6, -4.8]].map(([x, dz], i) => <React.Fragment key={i}>{mounted(c, E, `rajhorse${i}`, `rajrider${i}`, x, z + dz, 0, {rate: 0.25, phase: i * 4})}</React.Fragment>)}
+      {[[-5.2, -3, 0.9], [4.8, -1, -1.2], [5.4, -7, -0.6], [-6, -9, 0.5]].map(([x, hz, ry], i) => <K.Hut key={i} p={[x, E.h(x, hz), hz]} ry={ry} seed={617 + i} />)}
+      {man(c, E, 'gaon__raise', -2.6, 1.6, 1.4)}{man(c, E, 'bhil0', -3.0, -0.2, 1.3)}{man(c, E, 'kisan__raise', 2.6, 2.0, -1.4)}{man(c, E, 'gaon__namaste', 2.7, 0.2, -1.4)}{man(c, E, 'bhil1', 3.1, -1.6, -1.3)}
+      <H.Petals p={[0, E.h(0, z + 1.6) + 0.02, z + 1.6]} n={70} r={1.4} seed={107} />
+      <K.Flag f={c.f} p={[3.6, E.h(3.6, 2.6), 2.6]} h={1.2 + 3.6 * seg(c.u, 0.3, 0.8)} /></>); }],
   [108, c => { const E = field({sky: 'gold', land: 'valley', seed: 128, ground: 'green', veg: 'forest', clear: 9});
     return shot(c, E, {from: [2.8, 1.8, 4.2], to: [1.5, 1.55, 3.1], at: [0, 1.15, 0], fov: 40, ap: 5}, <>
       {man(c, E, 'pratapraj__namaste', -0.6, 0, 1.4)}{man(c, E, 'punja__namaste', 0.6, 0, -1.4)}

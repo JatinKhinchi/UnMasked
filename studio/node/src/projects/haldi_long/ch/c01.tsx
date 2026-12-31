@@ -1,7 +1,8 @@
 // Chapter 1: the hook (sentences 1-23)
 import React from 'react';
 import * as K from './kit';
-const {shot, man, mounted, ride, troops, tusker, field, hall, table, mapShot, faceTo, rnd} = K;
+import * as H from './h';
+const {shot, man, mounted, ride, troops, tusker, field, hall, table, mapShot, faceTo, rnd, seg} = K;
 
 // boulders lining a pass along z
 export const crags = (E: K.Env, z0: number, z1: number, gap: number, seed: number, n = 90) => Array.from({length: n}).map((_, i) => {
@@ -31,7 +32,7 @@ export const c01: K.Cut[] = [
     return shot(c, E, {from: [0.75, 1.55, 1.2], to: [0.4, 1.25, 0.9], at: [0.05, 0, 0.05], at2: [0.2, 0, 0.18], fov: 36, ap: 9, near: 0.05}, <>
       <K.Scroll p={[0, 0, 0]} w={1.0} l={1.35} seed={4} />
       <K.Quill p={[0.12, 0.08, 0.2]} f={c.f} write /><K.Inkpot p={[0.72, 0, -0.25]} /><K.Diya p={[-0.8, 0, -0.45]} f={c.f} /></>); }],
-  [3, c => mapShot(c, {center: [76, 25.3], scale: 4300, zoom: [0.86, 1.75], pan: [-250, -10], seed: 3,
+  [3, c => mapShot(c, {center: [76, 25.3], scale: 4300, zoom: [0.8, 2.15], pan: [-270, 0], seed: 3, tone: 'day',
     areas: [{at: 'rajsamand', km: 40, col: '#c2561a', t0: 0.25, t1: 0.6}],
     pins: [{at: [74.3, 26.6], name: 'RAJASTHAN', t: 0.02, col: 'transparent', size: 1.5}, {at: 'rajsamand', name: 'Rajsamand', t: 0.3, dy: -18}, {at: 'haldighati', name: 'Haldighati', t: 0.62, icon: 'swords', dx: -34, dy: 40}]})],
   [4, c => { const E = hall(c.f, 'mughal', 4, {w: 11});
@@ -75,8 +76,11 @@ export const c01: K.Cut[] = [
   [7, c => { const E = field({sky: 'dusk', land: 'flat', seed: 18, ground: 'earth', shadow: 55, veg: 'sparse'});
     return shot(c, E, {from: [-6, 34, -48], to: [-2, 46, -58], at: [0, 0, 8], fov: 50, ap: 0}, <>
       {troops(c, E, {side: 'raj', z: -10, rows: 4, cols: 9, riders: 3, speed: 0.012, seed: 701}, {side: 'mug', z: 14, x: -24, rows: 14, cols: 17, dx: 1.5, speed: 0.012, seed: 702}, {side: 'mug', z: 14, x: 2, rows: 14, cols: 17, dx: 1.5, riders: 5, speed: 0.012, seed: 703}, {side: 'mug', z: 14, x: 28, rows: 14, cols: 16, dx: 1.5, speed: 0.012, seed: 704})}</>); }],
-  [7.45, c => shot(c, {key: 'ember:7', h: () => 0, node: kids => <><K.EmberSky sunY={3.2} sunX={1} />{kids}</>}, {from: [1.6, 0.35, 9.5], to: [0.5, 0.5, 7.4], at: [0, 2.0, 0], fov: 36, ap: 0, exp: 1}, <>
-      <K.Ground /><K.FlatMounted horse={c.a.chetak_stand} rider={c.a.pratap__ridespear} frame={c.f / 5} position={[0, 0, 0]} ry={-1.35} /></>)],
+  [7.45, c => { const E0 = {key: 'bow', h: () => 0, node: (k: React.ReactNode) => k} as K.Env;
+    return H.ember(c, '7', {from: [2.2, 0.55, 8.4], to: [0.8, 0.75, 6.4], at: [0, 1.75, 0], fov: 40, sunX: 0.6, sunY: 3.6}, H.flat(<>
+      {man(c, E0, 'pratapraj__stand', 0, 0, 0.25, {s: 1.25})}
+      {[-4.2, -2.7, 2.6, 4.1].map((x, i) => <React.Fragment key={x}>{man(c, E0, 'raja__bow', x, -0.4 - (i % 2) * 0.6, x < 0 ? 1.45 : -1.45, {rx: seg(c.u, 0.1, 0.55) * 0.22})}</React.Fragment>)}
+    </>)); }],
   [7.74, c => { const E = field({sky: 'dawn', land: 'hills', seed: 7});
     return shot(c, E, {from: [0.55, 1.68, 1.3], to: [0.3, 1.72, 0.95], at: [0, 1.66, 0], fov: 32, ap: 14, near: 0.05}, <>{man(c, E, 'pratap__stand', 0, 0, 0.12)}</>); }],
   [8, c => { const E = field({sky: 'gold', land: 'rise', seed: 8, ground: 'ochre'});

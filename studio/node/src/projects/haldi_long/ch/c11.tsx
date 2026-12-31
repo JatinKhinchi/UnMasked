@@ -2,6 +2,7 @@
 import React from 'react';
 import * as K from './kit';
 import * as H from './h';
+import {heightOf} from '../envs';
 const {shot, man, walk, mounted, ride, troops, field, hall, mapShot, faceTo, rnd, seg, clamp, lerp} = K;
 const PI = Math.PI;
 const SEPIA: [number, number, number] = [1.14, 0.94, 0.72];
@@ -20,6 +21,14 @@ const royal = (c: K.C, E: K.Env, horse: string, rider: string, a: [number, numbe
   );
 };
 
+// The place of Chetak's leap, seen in four shots. Riders and camera are placed by the level of the lips,
+// so that a camera held out over the chasm does not fall into it.
+const chetakGorge = (c: K.C): K.Env => {
+  const E = field({sky: 'gold', land: 'gorge', seed: 336, ground: 'earth', veg: 'scrub', f: c.f, clear: 5});
+  const lip = heightOf('flat', 336);
+  return {...E, h: (x: number, z: number) => lip(x, z) * 0.6};
+};
+
 export const c11: K.Cut[] = [
   [235, c => { const E = field({sky: 'smoke', land: 'valley', seed: 310, ground: 'earth', veg: 'scrub', clear: 9});
     return shot(c, E, {from: [-2.0, 1.4, 4.0], to: [-1.1, 1.8, 3.2], at: [0, 2.0, 0], fov: 40, ap: 5}, <>
@@ -35,7 +44,15 @@ export const c11: K.Cut[] = [
       {['mughal__raise', 'mughal2__raise', 'mughal__point', 'ghazi__raise', 'mughal2__raise'].map((n, i) => <React.Fragment key={i}>{man(c, E, n, -3.0 + i * 1.45, -(i % 2) * 0.9, (i - 2) * -0.12, {y: Math.abs(Math.sin(c.f * 0.22 + i * 1.3)) * 0.1})}</React.Fragment>)}
       <K.Flag f={c.f} kind="mughal2" p={[0.4, E.h(0.4, -2.4) + Math.abs(Math.sin(c.f * 0.2)) * 0.25, -2.4]} h={4.6} s={1.4} />
       {troops(c, E, {side: 'mug', x: 0, z: -5, rows: 3, cols: 10, ry: 0, seed: 3120})}</>); }],
-  [237, c => mapShot(c, {center: [75.9, 26.0], scale: 6200, zoom: [1.0, 1.1], seed: 237, pins: [{at: 'haldighati', name: 'Haldighati', t: 0.02, icon: 'swords', col: '#9a3010', dx: -40}, {at: 'agra', name: 'Agra: Akbar', t: 0.18, icon: 'fort', col: '#1f4a30'}], routes: [{pts: ['agra', 'ajmer', 'haldighati'], t0: 0.25, t1: 0.9, dash: true, head: false, col: '#6a5a44'}]})],
+  [237, c => { const E = field({sky: 'hot', land: 'hills', seed: 620, ground: 'turmeric', veg: 'sparse', clear: 16});
+    const z = c.u < 0.38 ? lerp(9, 1.6, c.u / 0.38) : c.u < 0.62 ? 1.6 : lerp(1.6, 9.5, (c.u - 0.62) / 0.38);
+    const turn = seg(c.u, 0.4, 0.6), moving = c.u < 0.36 || c.u > 0.64;
+    return shot(c, E, {from: [5.2, 1.3, -3.6], to: [3.4, 2.0, -2.6], at: [0, 1.9, 4], fov: 46, ap: 3}, <>
+      {[[-2.1, 0.8], [0.1, 0], [2.3, 1.5]].map(([x, dz], i) => <React.Fragment key={i}>{mounted(c, E, `mughorse${i}`, `mugrider${i}`, x, z + dz, Math.PI * (1 - turn), {rate: moving ? 0.6 : 0.08, phase: i * 4})}</React.Fragment>)}
+      {man(c, E, 'mughal__raise', -4.0, 4.5, 0.4, {y: Math.abs(Math.sin(c.f * 0.25)) * 0.12 * turn})}{man(c, E, 'mughal2__raise', 4.4, 5.5, -0.4, {y: Math.abs(Math.sin(c.f * 0.25 + 2)) * 0.12 * turn})}
+      {troops(c, E, {side: 'mug', x: 0, z: 17, rows: 3, cols: 9, ry: Math.PI, seed: 6200})}
+      <K.Flag f={c.f} kind="mughal" p={[-2.8, E.h(-2.8, 9), 9]} h={5} s={1.4} />
+      <K.DustClouds f={c.f} sources={[[0, 0, z + 1], [-2, 0, z + 2], [2, 0, z + 2]]} per={7} size={1.3} opacity={0.45} /></>); }],
   [238, c => { const E = arena(c, 313, 'smoke', 24);
     const turn = seg(c.u, 0.25, 0.5), back = seg(c.u, 0.45, 1) * 5;
     return shot(c, E, {from: [6.4, 2.4, -1.0], to: [5.6, 2.2, -2.4], at: [0, 1.2, 2], fov: 46, ap: 3}, <>
@@ -158,35 +175,35 @@ export const c11: K.Cut[] = [
     return shot(c, E, {from: [-3.8, 1.2, -5], to: [-3.2, 1.6, 7], at: [0, 1.7, -7], at2: [0, 1.9, 8], fov: 46, ap: 3, lin: true}, <>
       <group position={[0, lurch, 0]}>{mounted(c, E, 'chetak_gallop', 'pratap__ride', 0, z, 0, {rate: 0.5})}</group>
       <K.DustClouds f={c.f} sources={[[0, 0, z - 1], [0, 0, z - 3]]} per={9} size={1.4} opacity={0.42} /></>); }],
-  [256, c => { const E = field({sky: 'overcast', land: 'river', seed: 335, ground: 'earth', veg: 'forest', f: c.f, clear: 5});
-    return shot(c, E, {from: [-7, 3.4, -1], to: [-4.6, 2.6, -0.4], at: [0.5, 0.2, 9], fov: 46, ap: 3}, <>
-      {ride(c, E, 'chetak_walk', 'pratap__ride', [0, -5], [0, 1.8], {rate: 0.5, t1: 0.85})}
-      {[-3, -1.4, 2.2, 3.6].map((x, i) => <K.Rock key={x} p={[x, E.h(x, 5) , 4.4 + (i % 2)]} s={[0.6, 0.5, 0.55]} ry={i} c="#6a6a62" />)}</>); }],
-  [257, c => { const E = field({sky: 'overcast', land: 'river', seed: 336, ground: 'earth', veg: 'forest', f: c.f, clear: 5});
-    return shot(c, E, {from: [4.6, 1.2, 3.4], to: [4.0, 1.4, 4.2], at: [0, 1.4, -1], at2: [0, 1.6, 4], fov: 46, ap: 4, lin: true, shake: [2, 0.05]}, <>
-      {ride(c, E, 'chetak_gallop', 'pratap__ride', [0, -9], [0, 3.6], {rate: 0.8})}
-      <K.DustClouds f={c.f} sources={[[0, 0, -4], [0, 0, 0]]} per={8} size={1.4} opacity={0.4} /></>); }],
-  [257.33, c => { const E = field({sky: 'gold', land: 'river', seed: 337, ground: 'earth', veg: 'scrub', f: c.f, clear: 5});
-    const k = lerp(0.06, 0.94, c.u);
-    const z = lerp(3.4, 15.4, k), y = Math.sin(PI * k) * 1.5 + 0.1;
-    return shot(c, E, {from: [10.2, 2.9, 5.6], to: [9.4, 2.7, 7.4], at: [0, 1.0, 8.4], at2: [0, 1.1, 11.2], fov: 48, ap: 3, lin: true}, <>
-      <group position={[0, y - E.h(0, z) , z]} rotation={[lerp(-0.34, 0.3, k), 0, 0]}><group position={[0, E.h(0, z), -z]}>{mounted(c, E, 'chetak_gallop', 'pratap__ride', 0, z, 0, {rate: 0, phase: 4, y: -E.h(0, z)})}</group></group></>); }],
-  [257.66, c => { const E = field({sky: 'gold', land: 'river', seed: 338, ground: 'earth', veg: 'scrub', f: c.f, clear: 5});
+  [256, c => { const E = chetakGorge(c);
+    return shot(c, E, {from: [-10.5, 6.6, -5.5], to: [-7.2, 5.0, -2.2], at: [1.5, -2.2, 9.5], at2: [0.8, -1.6, 9], fov: 48, ap: 2}, <>
+      {ride(c, E, 'chetak_walk', 'pratap__ride', [0, -6], [0, 2.7], {rate: 0.5, t1: 0.82})}</>); }],
+  [257, c => { const E = chetakGorge(c);
+    return shot(c, E, {from: [5.6, 3.4, 18.0], to: [4.4, 2.8, 16.4], at: [0, -0.6, 6], at2: [0, 0.2, 5], fov: 46, ap: 3, lin: true, shake: [2, 0.05]}, <>
+      {ride(c, E, 'chetak_gallop', 'pratap__ride', [0, -11], [0, 3.6], {rate: 0.8})}
+      <K.DustClouds f={c.f} sources={[[0, 0, -5], [0, 0, -1]]} per={8} size={1.4} opacity={0.4} /></>); }],
+  [257.33, c => { const E = chetakGorge(c);
+    const k = lerp(0.04, 0.96, c.u);
+    const z = lerp(3.4, 15.4, k), y = Math.sin(PI * k) * 2.3 + 0.1;
+    return shot(c, E, {from: [15.5, 2.0, 8.2], to: [13.0, 2.6, 8.8], at: [0, -0.8, 9], at2: [0, -0.4, 9.6], fov: 50, ap: 2, lin: true}, <>
+      <group position={[0, y - E.h(0, z) , z]} rotation={[lerp(-0.34, 0.3, k), 0, 0]}><group position={[0, E.h(0, z), -z]}>{mounted(c, E, 'chetak_gallop', 'pratap__ride', 0, z, 0, {rate: 0, phase: 4, y: -E.h(0, z)})}</group></group>
+      <K.DustClouds f={c.f} sources={[[0, 0, 3.6]]} per={8} size={1.2} opacity={0.45 * (1 - c.u)} /></>); }],
+  [257.66, c => { const E = chetakGorge(c);
     const land = Math.floor(c.d * 0.3), k = clamp(c.f / land);
-    const z = lerp(12.6, 16.2, k) + clamp((c.f - land) / 30) * 1.4;
-    const y = (1 - k * k) * 1.1;
-    return shot(c, E, {from: [-3.6, 0.9, 20.6], to: [-2.8, 1.2, 20.0], at: [0, 1.4, 15], fov: 46, ap: 4, shake: [land, 0.17]}, <>
+    const z = lerp(12.2, 16.2, k) + clamp((c.f - land) / 30) * 1.4;
+    const y = (1 - k * k) * 1.5;
+    return shot(c, E, {from: [-9.0, 3.4, 9.2], to: [-7.4, 2.8, 10.4], at: [0, 0.1, 14.4], fov: 46, ap: 3, shake: [land, 0.17]}, <>
       {mounted(c, E, c.f < land + 8 ? 'chetak_gallop' : 'chetak_limp', 'pratap__ride', 0, z, 0, {rate: c.f < land ? 0 : 0.12, y})}
       <K.DustClouds f={(c.f - land) * 2} sources={c.f >= land ? [[0, E.h(0, 16), 16, 0.3]] : []} per={10} size={1.6} opacity={0.5 * (1 - clamp((c.f - land) / 45))} /></>); }],
   [258, c => { const E = field({sky: 'dusk', land: 'valley', seed: 339, ground: 'earth', veg: 'scrub', clear: 9});
     const k = seg(c.u, 0.12, 0.75);
-    return shot(c, E, {from: [2.4, 1.5, 4.6], to: [1.4, 1.2, 4.0], at: [0, 1.1, 0], at2: [0, 0.5, 0], fov: 44, ap: 5, shake: [Math.floor(c.d * 0.72), 0.09]}, <>
+    return shot(c, E, {from: [2.4, 1.5, 4.6], to: [0.8, 3.5, 4.0], at: [0, 1.1, 0], at2: [-0.2, 0.3, -0.5], fov: 44, ap: 5, shake: [Math.floor(c.d * 0.72), 0.09]}, <>
       {H.fallen(c, E, 0, 0, -1.2, k)}
       {man(c, E, 'pratap__stand', 1.5, 0.6, -1.9)}
       <K.DustClouds f={c.f} sources={k > 0.9 ? [[0, 0, 0]] : []} per={9} size={1.2} opacity={0.3} /></>); }],
   [258.55, c => { const E = field({sky: 'dusk', land: 'valley', seed: 340, ground: 'earth', veg: 'scrub', clear: 9});
-    return shot(c, E, {from: [-0.3, 1.3, 3.0], to: [-0.55, 0.95, 2.3], at: [-0.9, 0.35, 0], fov: 38, ap: 8, exp: 1 - seg(c.u, 0.4, 1) * 0.18}, <>
-      {H.fallen(c, E, 0, 0, 1.57, 1)}{man(c, E, 'pratap__kneel', -1.55, 0.75, 2.3)}
+    return shot(c, E, {from: [0.2, 2.5, 3.0], to: [-0.5, 1.9, 2.1], at: [-1.3, 0.35, -0.5], fov: 38, ap: 8, exp: 1 - seg(c.u, 0.4, 1) * 0.18}, <>
+      {H.fallen(c, E, 0, 1.4, -1.57, 1)}{man(c, E, 'pratap__kneel', -2.0, -1.15, 0.6)}
       {Array.from({length: 7}).map((_, i) => { const k = (c.f / 80 + rnd(i + 340)) % 1; return <K.Ball key={i} p={[-1.6 + rnd(i) * 1.8, E.h(0, 0) + 2.0 * (1 - k) + 0.05, 0.2 + rnd(i + 2) * 0.8]} s={[0.035, 0.008, 0.025]} c="#8a6a2a" />; })}</>); }],
   [259, c => { const E = field({sky: 'dusk', land: 'valley', seed: 341, ground: 'turmeric', veg: 'sparse', clear: 9});
     return shot(c, E, {from: [-4.6, 3.6, 6.4], to: [-3.4, 2.8, 5.0], at: [0, 0.6, 0], fov: 42, ap: 4}, <>
@@ -194,9 +211,9 @@ export const c11: K.Cut[] = [
       <K.Sword p={[2.1, E.h(2.1, 1.2) + 0.85, 1.2]} rz={PI} /><K.TurbanProp p={[1.7, E.h(1.7, 1.7), 1.7]} s={0.42} c="#cc2822" /></>); }],
   [259.55, c => { const E = field({sky: 'dawn', land: 'valley', seed: 342, ground: 'earth', veg: 'sparse', clear: 9});
     const sob = Math.max(0, Math.sin(c.f * 0.32)) * 0.02;
-    return shot(c, E, {from: [1.5, 1.15, 1.7], to: [1.0, 1.0, 1.3], at: [0, 0.75, 0], fov: 40, ap: 9}, <>
+    return shot(c, E, {from: [2.0, 1.7, 2.3], to: [1.4, 1.4, 1.8], at: [0.1, 0.65, 0], fov: 40, ap: 9}, <>
       {man(c, E, 'pratap__mourn', 0, -0.1, 0.55, {y: sob, rx: sob * 2, idle: 1.6})}
-      <group position={[0.62, 0, -0.35]}>{H.fallen(c, E, 0, 0, -0.35, 1)}</group></>); }],
+      <group position={[1.8, 0.12, -1.12]}>{H.fallen(c, E, 0, 0, 0.16, 1)}</group></>); }],
   [260, c => { const E = field({sky: 'morning', land: 'hills', seed: 343, ground: 'ochre', veg: 'scrub', clear: 9});
     return shot(c, E, {from: [-6.5, 1.0, 7.5], to: [-2.2, 2.2, 7.0], at: [0, 1.9, 0], fov: 44, ap: 2, fade: 'dip'}, <>
       <K.Box p={[0, E.h(0, 0) + 0.12, 0]} s={[4.2, 0.24, 4.2]} c="#c8a878" /><K.Box p={[0, E.h(0, 0) + 0.34, 0]} s={[3.4, 0.22, 3.4]} c="#d8bc8c" />

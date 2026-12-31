@@ -135,11 +135,11 @@ export const chariot = ({c, E, p, ry = 0, rider = 'kavi__point', driver = 'guru_
 );
 
 // A war horse lying on its side. fall: 0 standing → 1 down.
-export const fallen = (c: K.C, E: K.Env, x: number, z: number, ry = 0, fall = 1, horse = 'chetak_stand') => {
+export const fallen = (c: K.C, E: K.Env, x: number, z: number, ry = 0, fall = 1, horse = 'chetak_stand', side = 1) => { // side -1: legs fall the other way
   const k = clamp(fall);
   return (
-    <group key={`fallen:${x}:${z}`} position={[x, E.h(x, z) + 0.34 * k, z]} rotation={[0, ry, 0]}>
-      <group rotation={[0, 0, (Math.PI / 2) * k * k]}><K.Model a={c.a[horse]} frame={k >= 1 ? 0 : c.f / 5} /></group>
+    <group key={`fallen:${x}:${z}`} position={[x, E.h(x, z) + 0.34 * k ** 4, z]} rotation={[0, ry, 0]}>
+      <group rotation={[0, 0, side * (Math.PI / 2) * k * k]}><K.Model a={c.a[horse]} frame={k >= 1 ? 0 : c.f / 5} /></group>
     </group>
   );
 };

@@ -1,12 +1,25 @@
 // Chapter 13: Diwer, Bahlol Khan, the reconquest and Chavand (sentences 288-313)
 import React from 'react';
+import * as THREE from 'three';
 import * as K from './kit';
 import * as H from './h';
-const {shot, man, walk, mounted, ride, troops, field, hall, mapShot, faceTo, rnd, seg, clamp, lerp} = K;
+const {shot, man, walk, mounted, ride, troops, field, hall, mapShot, faceTo, rnd, seg, clamp, lerp, tusker} = K;
 const PI = Math.PI;
 
 const pass = (c: K.C, seed: number, sky: 'gold' | 'dawn' | 'day' | 'smoke' | 'overcast' | 'dusk' | 'hot', clear = 6) => field({sky, land: 'pass', seed, ground: 'red', veg: 'scrub', clear});
 const mid = (seed: number, z: number) => -3 * Math.sin(z * 0.018 + seed);
+// a jagged snow mountain: a cone with every vertex pushed about, white above the snow line
+const Peak: React.FC<{p: [number, number, number]; w: number; h: number; seed: number}> = ({p, w, h, seed}) => {
+  const geo = React.useMemo(() => {
+    const g = new THREE.ConeGeometry(w, h, 22, 12, true).toNonIndexed();
+    const q = g.attributes.position; const col: number[] = [];
+    const at = (x: number, y: number, z: number) => { const a = Math.round(Math.atan2(z, x) * 100), k = Math.round((y / h) * 100); const n = rnd(a * 7 + k * 131 + seed); const tip = y > h * 0.49 ? 0 : 1; const m = 1 + (n - 0.5) * 0.55 * tip + Math.sin(Math.atan2(z, x) * 4 + seed) * 0.22 * tip; return [x * m * 1.25, y + (rnd(a * 3 + k + seed) - 0.5) * h * 0.07 * tip, z * m]; };
+    for (let i = 0; i < q.count; i++) { const [x, y, z] = at(q.getX(i), q.getY(i), q.getZ(i)); q.setXYZ(i, x, y, z); }
+    for (let i = 0; i < q.count; i += 3) { const y = (q.getY(i) + q.getY(i + 1) + q.getY(i + 2)) / 3 / h; const snow = y > 0.06 + (rnd(i + seed) - 0.5) * 0.22; const c = new THREE.Color(snow ? '#eef2f8' : rnd(i) > 0.5 ? '#596070' : '#6a7080'); for (let k = 0; k < 3; k++) col.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g;
+  }, [w, h, seed]);
+  return <mesh geometry={geo} position={[p[0], p[1] + h / 2, p[2]]}><meshStandardMaterial vertexColors flatShading roughness={1} /></mesh>;
+};
 // a bolt of lightning from the sky down to p
 const Bolt: React.FC<{p: [number, number, number]; seed: number}> = ({p, seed}) => {
   let x = p[0], z = p[2];
@@ -52,7 +65,14 @@ export const c13: K.Cut[] = [
       {mounted(c, E, 'rajhorse1', 'pratap__ridespear', 0, 0.6, 0.2, {rate: 0.04})}
       {troops(c, E, {side: 'raj', x: -4.6, z: -3, rows: 5, cols: 5, riders: 3, seed: 4100}, {side: 'raj', x: 4.6, z: -3, rows: 5, cols: 5, riders: 3, seed: 4101})}
       {[-8, -3, 3, 8].map(x => <K.Flag key={x} f={c.f} p={[x, E.h(x, -5), -5]} h={6} />)}</>); }],
-  [289, c => mapShot(c, {center: [73.85, 25.3], scale: 46000, zoom: [1.0, 1.25], seed: 289, pins: [{at: 'haldighati', name: 'Haldighati', t: 0.02, dx: -40}, {at: 'kumbhalgarh', name: 'Kumbhalgarh', t: 0.08, icon: 'fort', dx: -40}, {at: 'diwer', name: 'Diwer', t: 0.25, icon: 'swords', col: '#9a3010', size: 1.7}], routes: [{pts: ['kumbhalgarh', 'diwer'], t0: 0.2, t1: 0.8, col: '#a81a10', w: 12}]})],
+  [289, c => { const E = field({sky: 'dawn', land: 'valley', seed: 622, ground: 'red', veg: 'scrub', clear: 26});
+    return shot(c, E, {from: [-1.6, 2.4, -20], to: [1.2, 9.5, -17], at: [0, 2, 0], at2: [0, 0.4, 12], fov: 46, ap: 2, fade: 'flash'}, <>
+      {mounted(c, E, 'rajhorse1', 'pratap__ride', -2.4, -11, 0.15, {rate: 0.04})}{mounted(c, E, 'rajhorse0', 'rajrider0', 2.6, -12.4, -0.1, {rate: 0.04, phase: 4})}{mounted(c, E, 'rajhorse2', 'rajrider2', -5.2, -12.6, 0.25, {rate: 0.04, phase: 8})}
+      <H.Stockade p={[0, E.h(0, 15), 15]} w={16} f={c.f} seed={289} />
+      {[[-6, 9], [-2, 10], [3, 9.4], [7, 10.4]].map(([x, z], i) => <K.Tent key={i} p={[x, E.h(x, z), z]} c2="#1f4a30" s={0.95} />)}
+      {[-4, 0.5, 5].map((x, i) => <K.Flag key={x} f={c.f + i * 13} kind="mughal" p={[x, E.h(x, 12), 12]} h={5} s={1.2} />)}
+      <K.Fire p={[0.6, E.h(0.6, 6), 6]} f={c.f} light={16} /><K.SmokeColumn p={[0.6, E.h(0.6, 6) + 1, 6]} f={c.f} rise={6} size={0.8} opacity={0.5} />
+      {troops(c, E, {side: 'mug', x: 0, z: 4, rows: 2, cols: 7, ry: Math.PI, seed: 2890})}</>); }],
   [290, c => { const E = pass(c, 411, 'overcast');
     const bolt = Math.floor(c.d * 0.3);
     return shot(c, E, {from: [mid(411, -13) + 3.6, 3.4, -13], to: [mid(411, -8) + 2.8, 2.6, -8], at: [mid(411, 6), 2.0, 6], fov: 48, ap: 2, shake: [bolt, 0.16], exp: c.f >= bolt && c.f < bolt + 5 ? 1.6 : 0.92}, <>
@@ -186,12 +206,31 @@ export const c13: K.Cut[] = [
       <H.Cage p={[-1.3, E.h(-1.3, -0.6), -0.6]} open={seg(c.u, 0.05, 0.5)} />
       {walk(c, E, 'pratapraj__walk', [0.2, -0.6], [1.3, 1.1], {t0: 0.2, t1: 0.75, still: 'pratapraj__stand', face: 0.1, stride: 1.0})}
       <K.Flag f={c.f} p={[3.0, E.h(3, -1.6), -1.6]} h={4.2} /></>); }],
-  [308, c => mapShot(c, {center: [73.0, 30.0], scale: 3200, zoom: [1.0, 1.12], seed: 308, tone: 'dusk', pins: [{at: 'agra', name: 'Agra', t: 0.02, icon: 'fort'}, {at: 'lahore', name: 'Lahore', t: 0.35, icon: 'fort'}, {at: 'kabul', name: 'Kabul', t: 0.6, icon: 'flag'}, {at: 'chittor', name: 'Mewar', t: 0.1, col: '#9a3010'}], routes: [{pts: ['agra', 'lahore', 'kabul'], t0: 0.2, t1: 0.85, col: '#1f4a30', w: 10}]})],
+  [308, c => { const E = field({sky: 'overcast', land: 'valley', seed: 623, ground: 'ash', veg: 'none', clear: 10, fog: [70, 300]});
+    const z = c.u * 7;
+    return shot(c, E, {from: [-4.6, 2.0, -10], to: [-2.6, 5.4, -13], at: [0, 3.4, 8], at2: [0, 6, 22], fov: 48, ap: 1}, <>
+      {[[-48, 110, 30, 30], [-23, 96, 22, 25], [0, 124, 40, 46], [20, 98, 19, 22], [44, 106, 28, 32], [-9, 86, 14, 13], [31, 84, 15, 15]].map(([x, pz, w, h], i) => <Peak key={i} p={[x, -2, pz]} w={w} h={h} seed={i * 37 + 5} />)}
+      {tusker(c, E, 0, z, 0, {howdah: 'akbar__sit', rate: 0.28})}
+      {troops(c, E, {side: 'mug', x: -5, z: 2, rows: 8, cols: 3, ry: 0, speed: 0.04, riders: 4, seed: 6230}, {side: 'mug', x: 5, z: 4, rows: 8, cols: 3, ry: 0, speed: 0.04, riders: 3, seed: 6231}, {side: 'mug', x: 0, z: -4, rows: 3, cols: 3, ry: 0, speed: 0.04, seed: 6232})}
+      <K.Flag f={c.f} kind="mughal" p={[-2.2, E.h(-2.2, z + 2), z + 2]} h={5.6} s={1.3} />
+      {Array.from({length: 260}).map((_, i) => <K.Ball key={i} p={[(rnd(i) - 0.5) * 30, ((rnd(i + 1) * 14 - c.f * 0.045) % 14 + 14) % 14, -10 + rnd(i + 2) * 34]} s={0.035} c="#f4f6fa" />)}</>); }],
   [309, c => { const E = field({sky: 'gold', land: 'valley', seed: 447, ground: 'earth', veg: 'scrub', clear: 9});
     return shot(c, E, {from: [2.8, 1.3, 4.6], to: [1.8, 1.8, 4.0], at: [0, 2.0, 0], fov: 44, ap: 4}, <>
       {mounted(c, E, 'rajhorse1', 'pratap__ridesword', 0, 0, 0.3, {rate: 0.05})}{man(c, E, 'amar__stand', -1.8, -0.4, 0.6)}
       {troops(c, E, {side: 'raj', x: 0, z: -5, rows: 4, cols: 9, speed: 0.025, riders: 4, seed: 4470})}</>); }],
-  [310, c => mapShot(c, {center: [74.1, 24.8], scale: 13000, zoom: [1.02, 1.14], seed: 310, pins: [{at: 'gogunda', name: 'Gogunda', t: 0.05, icon: 'flag', col: '#9a3010', dx: -30}, {at: 'kumbhalgarh', name: 'Kumbhalgarh', t: 0.15, icon: 'flag', col: '#9a3010'}, {at: 'udaipur', name: 'Udaipur', t: 0.25, icon: 'flag', col: '#9a3010', dx: -30}, {at: 'chittor', name: 'Chittor', t: 0.6, icon: 'fort', col: '#1f4a30'}, {at: 'mandalgarh', name: 'Mandalgarh', t: 0.7, icon: 'fort', col: '#1f4a30'}], areas: [{at: 'gogunda', km: 55, col: '#d06a1e', t0: 0.05, t1: 0.45}, {at: 'udaipur', km: 55, col: '#d06a1e', t0: 0.2, t1: 0.6}, {at: 'chavand', km: 50, col: '#d06a1e', t0: 0.3, t1: 0.7}]})],
+  [310, c => { const E = field({sky: 'gold', land: 'flat', seed: 624, ground: 'ochre', veg: 'scrub', clear: 34});
+    const posts: [number, number, number][] = [[6, 2, 0.08], [7.5, 17, 0.36], [6.5, 33, 0.62]];
+    return shot(c, E, {from: [-11, 5.6, -11], to: [-8, 8.5, -3], at: [3, 2.6, 6], at2: [4, 2.6, 22], fov: 48, ap: 1}, <>
+      {posts.map(([x, z, t], i) => { const down = seg(c.u, t, t + 0.12), up = seg(c.u, t + 0.1, t + 0.26); return <group key={i} position={[x, E.h(x, z), z]}>
+        <K.Cyl p={[0, 2.2, 0]} r={1.7} r2={2.1} h={4.4} c={['#b4885a', '#a87c50', '#bc9264'][i]} seg={10 + i * 3} />
+        {Array.from({length: 9}).map((_, q) => <K.Box key={q} p={[Math.cos(q / 9 * 6.283) * 1.6, 4.65, Math.sin(q / 9 * 6.283) * 1.6]} s={[0.45, 0.6, 0.45]} c="#c29868" />)}
+        <K.Box p={[-1.95, 0.9, 0]} s={[0.2, 1.8, 1.0]} c="#4a2a14" />
+        {down < 1 && <K.Flag f={c.f} kind="mughal" p={[0, 4.4 - down * 3.6, 0]} h={3} s={1.3} fallen={down} />}
+        {up > 0 && <K.Flag f={c.f} p={[0, 4.4, 0]} h={1 + 3 * up} s={1.6} />}
+        {up > 0.3 && <>{man(c, {...E, h: () => 0}, 'sipahi__raise', -3, -0.8, -1.2)}{man(c, {...E, h: () => 0}, 'gaon__raise', -3.2, 1.0, -1.7)}</>}
+      </group>; })}
+      {[0, 1, 2, 3, 4].map(i => { const x = (i % 2) * 1.6 - 0.8, z = -8 - i * 1.9 + c.u * 34; return <React.Fragment key={i}>{mounted(c, E, i ? `rajhorse${i % 3}` : 'chetak_gallop', i ? `rajrider${i % 3}` : 'pratap__ridesword', x, z, 0, {rate: 0.6, phase: i * 3})}</React.Fragment>; })}
+      <K.DustClouds f={c.f} sources={[[0, 0, -10 + c.u * 34], [0, 0, -15 + c.u * 34]]} per={8} size={1.7} opacity={0.4} /></>); }],
   [310.55, c => { const E = field({sky: 'morning', land: 'valley', seed: 448, ground: 'green', veg: 'forest', clear: 14});
     return shot(c, E, {from: [-13, 8, 12], to: [-7, 6, 11], at: [0, 1.4, -5], fov: 46, ap: 2}, <>
       <K.Fort p={[0, 0, -14]} w={24} h={4.4} seed={448} base={false} />{[[-6, -2, 0.6], [5.6, -3, -0.6], [-3, -8, 0.2], [3.4, -9, -0.3], [-8.4, -7, 0.9]].map(([x, z, ry], i) => <K.House key={i} p={[x, 0, z]} seed={448 + i} ry={ry} c={i % 2 ? '#c8905c' : '#d8b078'} />)}

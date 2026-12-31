@@ -244,7 +244,13 @@ export const c14: K.Cut[] = [
       {man(c, E, 'bachcha1__namaste', -0.45, 4.3, PI)}{man(c, E, 'bachcha2__point', 0.55, 4.1, PI - 0.15)}{man(c, E, 'gaon__stand', -1.6, 4.6, PI - 0.3)}
       {man(c, E, 'kisan__heart', 2.4, 3.8, -2.4)}</>); }],
   // the one name: Maharana Pratap
-  [332.68, c => H.ember(c, '332', {from: [7.6, 0.4, 7.0], to: [9.6, 0.7, 8.6], at: [0, 2.8, 0], fov: 40, sunX: -6.5, sunY: 5},
-    <><K.Ground /><K.FlatMounted horse={c.a.chetak_rear} rider={c.a.pratap_spear} frame={Math.min(7, c.f / 5)} position={[0, 0, 0]} ry={-0.55} />
-      {H.flat(<><K.Flag f={c.f} p={[-3.6, 0, -2]} h={5.4} s={1.2} /><K.Flag f={c.f} p={[4.4, 0, -4]} h={4.4} /></>)}</>)],
+  [332.68, c => { const E = field({sky: 'dawn', land: 'hills', seed: 640, ground: 'ochre', veg: 'scrub', clear: 9, fog: [90, 330]});
+    const top = E.h(0, 0) + 3.05;
+    return shot(c, E, {from: [3.6, 1.0, 6.2], to: [5.8, 1.5, 9.2], at: [0, 4.9, 0], at2: [0, 4.6, 0], fov: 42, ap: 2}, <>
+      <K.Hill p={[0, E.h(0, 0) - 1, 0]} s={[6.5, 4, 5.5]} c="#8a6440" seed={3} />
+      <K.Rock p={[0, top - 0.55, 0]} s={[2.0, 0.55, 1.6]} c="#9a7650" />
+      <K.Mounted horse={c.a.chetak_rear} rider={c.a.pratap_spear} frame={Math.min(7, c.f / 5)} position={[0, top - 0.08, 0]} ry={-0.9} />
+      <K.Flag f={c.f} p={[-1.7, top - 0.4, -0.5]} h={5} s={1.5} />
+      {Array.from({length: 150}).map((_, i) => <K.Ball key={i} p={[(rnd(i) - 0.5) * 16, top + 6 - ((rnd(i + 1) * 9 + c.f * 0.025) % 9), (rnd(i + 2) - 0.5) * 12]} s={[0.05, 0.015, 0.035]} c={['#e8701a', '#f0b020', '#d83030'][i % 3]} />)}
+    </>); }],
 ];

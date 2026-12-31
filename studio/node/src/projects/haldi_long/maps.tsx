@@ -16,10 +16,10 @@ export const PL: Record<string, LL> = {
   jaisalmer: [70.9, 26.92], sarangpur: [76.47, 23.57], mandu: [75.4, 22.34], surat: [72.83, 21.17], khambhat: [72.62, 22.31], jahazpur: [75.28, 25.62], malpura: [75.37, 26.28],
   sikri: [77.66, 27.09], godwar: [73.1, 25.3], chhappan: [74.1, 23.95], rajsamand: [73.88, 25.07], dariba: [74.14, 24.96], sind: [68.8, 26.0],
 };
-type Pin = {at: keyof typeof PL | LL; name?: string; t?: number; col?: string; dx?: number; dy?: number; icon?: 'dot' | 'swords' | 'fort' | 'flag' | 'x'; size?: number};
+type Pin = {at: keyof typeof PL | LL; name?: string; t?: number; col?: string; dx?: number; dy?: number; icon?: 'dot' | 'swords' | 'fort' | 'flag' | 'x' | 'ship'; size?: number};
 type Route = {pts: (keyof typeof PL | LL)[]; t0?: number; t1?: number; col?: string; dash?: boolean; head?: boolean; w?: number};
 type Area = {at: keyof typeof PL | LL; km: number; col: string; t0?: number; t1?: number; o?: number; ring?: boolean; shrink?: boolean};
-export type MapDef = {center: keyof typeof PL | LL; scale: number; zoom?: [number, number]; pan?: [number, number]; pins?: Pin[]; routes?: Route[]; areas?: Area[]; hills?: boolean; seed?: number; tone?: 'day' | 'old' | 'dusk'};
+export type MapDef = {center: keyof typeof PL | LL; scale: number; zoom?: [number, number]; pan?: [number, number]; pins?: Pin[]; routes?: Route[]; areas?: Area[]; hills?: boolean; seed?: number; tone?: 'day' | 'old' | 'dusk'; sea?: boolean};
 const ll = (p: keyof typeof PL | LL): LL => (typeof p === 'string' ? PL[p] : p);
 const BG = {day: ['#ead2a0', '#c8a268', '#8a6236'], old: ['#dcc08a', '#b9925a', '#6e4c2a'], dusk: ['#cfa070', '#96663e', '#452a18']};
 
@@ -53,7 +53,9 @@ const Canvas: React.FC<{d: MapDef; f: number; dur: number}> = ({d, f, dur}) => {
         <defs><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26" /></filter></defs>
         {Array.from({length: 380}).map((_, i) => <circle key={i} cx={rnd(i + seed) * 1920} cy={rnd(i + 1 + seed) * 1080} r={rnd(i + 2) * 34} fill="#6b4520" opacity={rnd(i + 3) * 0.085} />)}
         <g transform={`translate(960,540) scale(${zoom}) translate(${-960 - px},${-540 - py})`}>
-          <path d={coast} fill="#e8d2a0" stroke="#5a381a" strokeWidth={2.6 / zoom} opacity={0.72} />
+          {d.sea && <rect x={-1400} y={-1100} width={4700} height={3300} fill="#6f97a0" />}
+          {d.sea && Array.from({length: 260}).map((_, i) => { const x = -300 + rnd(i + 31) * 2500, y = -200 + rnd(i + 32) * 1500 + Math.sin(f * 0.06 + i) * 3; return <path key={'w' + i} d={`M${x},${y} q12,-7 24,0 q12,7 24,0`} fill="none" stroke="#cfe0dc" strokeWidth={2 / zoom} opacity={0.5} />; })}
+          <path d={coast} fill="#e8d2a0" stroke="#5a381a" strokeWidth={2.6 / zoom} opacity={d.sea ? 1 : 0.72} />
           {d.scale < 9000 && rivers.map((r, i) => <polyline key={i} points={r.map(p => P(p).join(',')).join(' ')} fill="none" stroke="#5d7f8c" strokeWidth={4.2 / zoom} strokeLinecap="round" strokeLinejoin="round" opacity={0.55} />)}
           {ranges.map((p, i) => { const q = P(p), h = (10 + rnd(i + 5) * 14) * Math.min(1.3, Math.max(0.6, d.scale / 2600)); return <path key={i} d={`M${q[0] - h},${q[1] + h * 0.55} L${q[0]},${q[1] - h * 0.7} L${q[0] + h},${q[1] + h * 0.55}`} fill="#c8a870" stroke="#6a4522" strokeWidth={2 / zoom} opacity={0.45} />; })}
           {peaks.map((p, i) => { const q = P(p), h = 9 + rnd(i) * 9; return <path key={i} d={`M${q[0] - 13},${q[1] + 7} L${q[0]},${q[1] - h} L${q[0] + 13},${q[1] + 7}`} fill="#c8a870" stroke="#6a4522" strokeWidth={2.2 / zoom} opacity={0.6} />; })}
@@ -88,6 +90,7 @@ const Canvas: React.FC<{d: MapDef; f: number; dur: number}> = ({d, f, dur}) => {
                   {p.icon === 'swords' && <g stroke={col} strokeWidth={8} strokeLinecap="round" fill="none"><path d="M-30,30 Q0,6 26,-32" /><path d="M30,30 Q0,6 -26,-32" /><path d="M-34,16 L-16,34 M34,16 L16,34" strokeWidth={6} /></g>}
                   {p.icon === 'fort' && <path d="M-34,22 L-34,-18 L-24,-18 L-24,-8 L-14,-8 L-14,-18 L-4,-18 L-4,-8 L4,-8 L4,-18 L14,-18 L14,-8 L24,-8 L24,-18 L34,-18 L34,22 L10,22 L10,6 Q0,-6 -10,6 L-10,22 Z" fill={col} />}
                   {p.icon === 'flag' && <><path d="M-4,26 L-4,-36" stroke={col} strokeWidth={5} /><path d="M-4,-36 L34,-24 L-4,-12 Z" fill={col} /></>}
+                  {p.icon === 'ship' && <g transform={`translate(${Math.sin(f * 0.08) * 3},${Math.cos(f * 0.11) * 3})`}><path d="M-38,8 L38,8 L24,28 L-26,28 Z" fill={col} /><path d="M0,8 L0,-38" stroke={col} strokeWidth={4} /><path d="M3,-36 Q34,-16 3,2 Z M-3,-30 Q-26,-14 -3,0 Z" fill="#f4e8cc" stroke={col} strokeWidth={3} /></g>}
                   {p.icon === 'x' && <path d="M-22,-22 L22,22 M22,-22 L-22,22" stroke={col} strokeWidth={10} strokeLinecap="round" />}
                 </g>
                 {p.name && <text x={q[0] + (p.dx ?? 26) * s} y={q[1] + (p.dy ?? 12) * s} fontFamily="Lora" fontWeight={700} fontSize={40 * s} fill="#2e1709" stroke="#eedcae" strokeWidth={7 * s} paintOrder="stroke" textAnchor={(p.dx ?? 26) < 0 ? 'end' : 'start'}>{p.name}</text>}

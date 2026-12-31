@@ -69,7 +69,9 @@ const Lights: React.FC<{d: SkyDef; target: [number, number, number]; size: numbe
 };
 
 // ---------------- land ----------------
-export type Land = 'flat' | 'valley' | 'pass' | 'hills' | 'dunes' | 'river' | 'lake' | 'rise';
+export type Land = 'flat' | 'valley' | 'pass' | 'hills' | 'dunes' | 'river' | 'lake' | 'rise' | 'mouth' | 'gorge';
+// Chetak's chasm: a jagged cleft across the path (it runs along x, the riders travel along z)
+export const chasm = (x: number) => ({zc: 9 + 1.5 * Math.sin(x * 0.09) + (fbm(x * 0.22, 3.1) - 0.5) * 2.0, w: 4.3 + (fbm(x * 0.45, 8.2) - 0.5) * 1.6});
 export const heightOf = (land: Land, seed: number) => (x: number, z: number) => {
   const sx = x + seed * 57.3, sz = z + seed * 31.7;
   const small = (fbm(sx * 0.07, sz * 0.07) - 0.5) * 0.7;
@@ -81,6 +83,19 @@ export const heightOf = (land: Land, seed: number) => (x: number, z: number) => 
       const half = land === 'pass' ? 8 : 30;
       const side = clamp((Math.abs(x + (land === 'pass' ? 3 : 6) * Math.sin(z * 0.018 + seed)) - half) / (land === 'pass' ? 26 : 55));
       return small + side * side * (3 - 2 * side) * (16 + 22 * fbm(sx * 0.028, sz * 0.028)) + side * fbm(sx * 0.14, sz * 0.14) * 7;
+    }
+    case 'mouth': { // a narrow pass behind (z < 0) that opens into a wide plain ahead
+      const half = 6 + 48 * clamp((z + 8) / 26);
+      const side = clamp((Math.abs(x) - half) / 22);
+      return small + side * side * (3 - 2 * side) * (15 + 18 * fbm(sx * 0.028, sz * 0.028)) + side * fbm(sx * 0.14, sz * 0.14) * 6;
+    }
+    case 'gorge': {
+      const rim = small * 0.5 + ring(110, 90, 22);
+      const {zc, w} = chasm(x); const d = w - Math.abs(z - zc);
+      if (d <= 0) return rim;
+      const k = clamp(d / 1.5 + Math.sin(d * 9 + x * 0.8) * 0.05);
+      const channel = clamp(1 - Math.abs(z - zc) / 1.2);
+      return lerp(rim, -22 - channel * 1.3 + (fbm(x * 0.6, z * 0.6) - 0.5) * 1.4, k);
     }
     case 'hills': return small + ring(28, 80, 30) + Math.max(0, fbm(sx * 0.035, sz * 0.035) - 0.45) * 14 * clamp((r - 14) / 30);
     case 'rise': return small + 7 * Math.exp(-((x * x + (z - 45) ** 2) / 500)) + ring(95, 90, 20);
@@ -98,9 +113,13 @@ export const GROUNDS: Record<string, [string, string, string, string]> = { // ba
 const Terrain: React.FC<{land: Land; seed: number; ground: string}> = ({land, seed, ground}) => {
   const geo = useMemo(() => {
     const h = heightOf(land, seed);
-    const g = new THREE.PlaneGeometry(440, 520, 220, 260);
+    // the chasm needs thin rows of ground where its walls drop, so those rows are packed around it
+    const rows: number[] = [];
+    if (land === 'gorge') { for (let z = -260; z < -8; z += 4) rows.push(z); for (let z = -8; z < 26; z += 0.3) rows.push(z); for (let z = 26; z <= 260; z += 3) rows.push(z); }
+    const g = new THREE.PlaneGeometry(440, 520, 220, rows.length ? rows.length - 1 : 260);
     g.rotateX(-Math.PI / 2);
     const p = g.attributes.position; const col: number[] = [];
+    if (rows.length) { const uv = g.attributes.uv; for (let i = 0; i < p.count; i++) { const z = rows[Math.round(((p.getZ(i) + 260) / 520) * (rows.length - 1))]; p.setZ(i, z); uv.setY(i, (260 - z) / 520); } }
     const [a, b, c_, d] = GROUNDS[ground];
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), z = p.getZ(i), y = h(x, z);
@@ -109,7 +128,10 @@ const Terrain: React.FC<{land: Land; seed: number; ground: string}> = ({land, se
       const c = new THREE.Color(a).lerp(new THREE.Color(b), clamp((n - 0.35) * 2.4)).lerp(new THREE.Color(c_), Math.max(0, m - 0.52) * 2.6);
       if (y > 3) c.lerp(new THREE.Color(d), Math.min(1, (y - 3) / 10));
       if (y > 2 && fbm(x * 0.2 + 20, z * 0.2) > 0.52) c.lerp(new THREE.Color(ground === 'sand' ? '#8a6a3c' : '#55582c'), 0.6);
-      if (y < -0.5) c.lerp(new THREE.Color('#4a3a26'), 0.6);
+      if (land === 'gorge' && y < -0.45) { // layered rock, darker the deeper it goes
+        const band = Math.floor(y * 0.8 + fbm(x * 0.3, z * 0.3) * 3);
+        c.set(['#8a5436', '#6b3f28', '#9c6a44', '#5a3626'][((band % 4) + 4) % 4]).multiplyScalar(1 - Math.min(0.55, -y / 36));
+      } else if (y < -0.5) c.lerp(new THREE.Color('#4a3a26'), 0.6);
       col.push(c.r, c.g, c.b);
     }
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
@@ -187,9 +209,10 @@ const Nature: React.FC<{land: Land; seed: number; veg: Veg; clear: number; groun
     const k = veg === 'forest' ? 1 : veg === 'scrub' ? 0.45 : veg === 'sparse' ? 0.15 : 0;
     const R = (i: number) => rnd(i + seed * 977);
     const ok = (x: number, z: number, m: number) => Math.hypot(x, z) > m && h(x, z) > -0.3;
+    const lipDist = (x: number, z: number) => land === 'gorge' ? Math.abs(z - chasm(x).zc) - chasm(x).w : 99;
     for (let i = 0; i < 2000; i++) {
       const x = (R(i) - 0.5) * 190, z = (R(i + 1) - 0.5) * 340;
-      const s = ok(x, z, clear) ? 0.2 + R(i + 2) ** 3 * 2.0 : 0.05 + R(i + 2) ** 3 * 0.18;
+      const s = (ok(x, z, clear) ? 0.2 + R(i + 2) ** 3 * 2.0 : 0.05 + R(i + 2) ** 3 * 0.18) * (lipDist(x, z) < 11 ? 0.3 : 1);
       if (h(x, z) > -0.3 && (veg !== 'none' || i % 4 === 0)) rocks.push({p: [x, h(x, z) + s * 0.15, z], s: [s * 1.3, s * 0.8, s], r: R(i + 3) * 6, c: ['#9c7a55', '#b08a5c', '#7d6248', '#a98f70'][i % 4]});
     }
     const green = ground === 'green' || veg === 'forest';
@@ -201,13 +224,13 @@ const Nature: React.FC<{land: Land; seed: number; veg: Veg; clear: number; groun
     }
     for (let i = 0; i < 1400 * k; i++) {
       const x = (R(i + 9000) - 0.5) * 180, z = (R(i + 9001) - 0.5) * 320;
-      if (!ok(x, z, clear + 3)) continue;
+      if (!ok(x, z, clear + 3) || lipDist(x, z) < 6) continue;
       const s = 0.6 + R(i + 9002) * 1.2;
       bushes.push({p: [x, h(x, z) + s * 0.45, z], s: [s, s, s], r: R(i) * 6, c: ['#5f6a30', '#74742f', '#4d5a2c', '#857a38'][i % 4]});
     }
     for (let i = 0; i < 620 * k * k; i++) {
       const x = (R(i + 700) - 0.5) * 150, z = (R(i + 701) - 0.5) * 220;
-      if (!ok(x, z, clear + 6)) continue;
+      if (!ok(x, z, clear + 6) || lipDist(x, z) < 7) continue;
       const ht = 2.2 + R(i + 702) * 3.2, y = h(x, z);
       trunks.push({p: [x, y + ht / 2, z], s: [0.17, ht, 0.17], r: R(i), c: '#5a4230'});
       for (let q = 0; q < 4; q++) crowns.push({p: [x + (R(i * 5 + q) - 0.5) * 2.6, y + ht + (R(i * 7 + q) - 0.3) * 1.1, z + (R(i * 9 + q) - 0.5) * 2.6], s: [1.6, 1.3, 1.6], r: R(q + i) * 6, c: ['#59662e', '#6d7232', '#4c5a2a'][q % 3]});
@@ -224,6 +247,28 @@ const Nature: React.FC<{land: Land; seed: number; veg: Veg; clear: number; groun
       <Scatter geo={g.leaf} mat={g.foliage} items={d.crowns} />
     </>
   );
+};
+
+// boulders jutting out of the chasm walls and lying along both lips
+const CliffRocks: React.FC = () => {
+  const items = useMemo(() => {
+    const h = heightOf('gorge', 0); const out: Item[] = [];
+    for (let i = 0; i < 1500; i++) {
+      const x = (rnd(i + 41) - 0.5) * 110, side = i % 2 ? 1 : -1, {zc, w} = chasm(x);
+      const deep = rnd(i + 42) ** 0.8 * 20;
+      const s = 0.25 + rnd(i + 43) ** 2 * 1.1;
+      out.push({p: [x, -0.7 - deep, zc + side * (w - 0.15 - (deep / 20) * 0.7 + 0.2)], s: [s * 1.2, s * (0.6 + rnd(i + 44)), s * 0.7], r: rnd(i + 45) * 6, c: ['#8a5a3a', '#6e442c', '#9c6c46', '#5c3a28'][i % 4]});
+    }
+    for (let i = 0; i < 260; i++) {
+      const x = (rnd(i + 91) - 0.5) * 90, side = i % 2 ? 1 : -1, {zc, w} = chasm(x);
+      if (Math.abs(x) < 2.4) continue; // the take-off and landing stay clear
+      const s = 0.14 + rnd(i + 92) ** 3 * 0.8, z = zc + side * (w + 0.25 + rnd(i + 93) * 0.5);
+      out.push({p: [x, h(x, z) + s * 0.1, z], s: [s * 1.2, s * 0.8, s], r: rnd(i + 94) * 6, c: ['#a8744a', '#8a5c3c', '#b88656'][i % 3]});
+    }
+    return out;
+  }, []);
+  const g = G();
+  return <Scatter geo={g.rock} mat={g.stone} items={items} />;
 };
 
 export type FieldOpts = {sky?: keyof typeof SKIES; land?: Land; ground?: string; veg?: Veg; seed?: number; clear?: number; shadow?: number; at?: [number, number, number]; fog?: [number, number]; water?: boolean; f?: number; exp?: number};
@@ -244,6 +289,7 @@ export const field = (o: FieldOpts = {}): Env => {
         {d.stars && <Stars />}
         <Terrain land={land} seed={seed} ground={ground} />
         <Nature land={land} seed={seed} veg={veg} clear={o.clear ?? 14} ground={ground} />
+        {land === 'gorge' && <><CliffRocks /><Water f={o.f ?? 0} y={-22.7} color="#5a6a66" /></>}
         {wet && <Water f={o.f ?? 0} y={land === 'lake' ? -0.45 : -0.55} color={sky === 'night' ? '#14233c' : sky === 'dusk' || sky === 'dawn' ? '#6a5466' : '#3d5f74'} />}
         {kids}
       </>

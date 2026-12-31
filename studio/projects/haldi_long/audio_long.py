@@ -167,9 +167,12 @@ def effects(fx, S):
         if 'K.Fire' in b:
             place(fx, at, swell(noise(d, 200, 900)), 0.03)
             for _ in range(int(d * 16)): place(fx, r(), cached('crk', lambda: noise(0.012, 1200, 6000), 12), 0.012 + 0.05 * rng.random() ** 3)
-        if re.search(r"K\.Water|land: 'river'|land: 'lake'|'river'|'lake'|Stream|Fountain", b) and outdoor:
+        if re.search(r"K\.Water|land: 'river'|land: 'lake'|'river'|'lake'|Stream|Fountain|chetakGorge", b) and outdoor:
             w = noise(d + 0.3, 300, 2800) * (0.75 + 0.25 * noise(d + 0.3, None, 7))
             place(fx, at, swell(w), 0.038)
+        if 'chetakGorge' in b and 'shake: [land' in b:  # the hooves strike the far lip
+            place(fx, at + d * 0.3, drum(48, 0.6, 0.2), 0.22)
+            place(fx, at + d * 0.3, swell(noise(0.7, 90, 900), 0.02, 0.45), 0.09)
         if re.search(r"Nagada|__drum[01]", b):
             for i, q in enumerate(np.arange(at + 0.05, at + d - 0.1, 0.4)): place(fx, q, drum(86 if i % 2 else 66, 0.5), 0.15 if i % 4 else 0.22)
         if 'Conch' in b and at - last_conch > 8: place(fx, at + 0.1, conch(min(2.2, d)), 0.09); last_conch = at
