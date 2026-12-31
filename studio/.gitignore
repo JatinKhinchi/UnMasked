@@ -6,3 +6,4 @@ tests/out/
 logs/
 node/public/haldighati/
 haldighati/__pycache__/
+__pycache__/
