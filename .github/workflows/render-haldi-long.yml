@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       shards:
-        description: 'Only render these parts, e.g. [7,8] (empty: the whole film)'
+        description: 'Only render these parts, e.g. [7,8]; none = just join (empty: the whole film)'
         default: ''
       reuse_run:
-        description: 'Run id to take all other parts from'
+        description: 'Run ids to take the other parts from, oldest first'
         default: ''
 permissions:
   contents: write
@@ -46,10 +46,12 @@ jobs:
         env:
           ONLY: ${{ inputs.shards }}
         run: |
-          if [ -n "$ONLY" ]; then echo "shards=$ONLY" >> "$GITHUB_OUTPUT"
+          if [ "$ONLY" = none ]; then echo "shards=[]" >> "$GITHUB_OUTPUT"
+          elif [ -n "$ONLY" ]; then echo "shards=$ONLY" >> "$GITHUB_OUTPUT"
           else echo "shards=$(python3 -c 'import json;print(json.dumps(list(range(128))))')" >> "$GITHUB_OUTPUT"; fi
   render:
     needs: assets
+    if: inputs.shards != 'none'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy:
@@ -86,7 +88,8 @@ jobs:
           path: studio/node/part_*.mp4
           retention-days: 3
   merge:
-    needs: render
+    needs: [assets, render]
+    if: ${{ !cancelled() && needs.assets.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -98,15 +101,22 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           pip install numpy pillow
-      - name: parts kept from an earlier run
+      - name: parts kept from earlier runs
         if: inputs.reuse_run != ''
-        uses: actions/download-artifact@v4
-        with:
-          path: parts
-          pattern: part-*
-          merge-multiple: true
-          run-id: ${{ inputs.reuse_run }}
-          github-token: ${{ github.token }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ inputs.reuse_run }}
+        run: |
+          mkdir -p parts
+          for r in $RUNS; do
+            ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$r/artifacts?per_page=100" --jq '.artifacts[] | select(.name | startswith("part-")) | .id')
+            for id in $ids; do
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > a.zip
+              unzip -o -q a.zip -d parts
+              rm a.zip
+            done
+            echo "after run $r: $(ls parts | wc -l) parts"
+          done
       - uses: actions/download-artifact@v4
         with:
           path: parts
