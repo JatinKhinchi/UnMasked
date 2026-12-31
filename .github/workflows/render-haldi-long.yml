@@ -1,6 +1,13 @@
 name: render-haldi-long
 on:
   workflow_dispatch:
+    inputs:
+      shards:
+        description: 'Only render these parts, e.g. [7,8] (empty: the whole film)'
+        default: ''
+      reuse_run:
+        description: 'Run id to take all other parts from'
+        default: ''
 permissions:
   contents: write
   actions: read
@@ -36,7 +43,11 @@ jobs:
           compression-level: 3
           retention-days: 3
       - id: plan
-        run: echo "shards=$(python3 -c 'import json;print(json.dumps(list(range(128))))')" >> "$GITHUB_OUTPUT"
+        env:
+          ONLY: ${{ inputs.shards }}
+        run: |
+          if [ -n "$ONLY" ]; then echo "shards=$ONLY" >> "$GITHUB_OUTPUT"
+          else echo "shards=$(python3 -c 'import json;print(json.dumps(list(range(128))))')" >> "$GITHUB_OUTPUT"; fi
   render:
     needs: assets
     runs-on: ubuntu-latest
@@ -87,6 +98,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           pip install numpy pillow
+      - name: parts kept from an earlier run
+        if: inputs.reuse_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          path: parts
+          pattern: part-*
+          merge-multiple: true
+          run-id: ${{ inputs.reuse_run }}
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           path: parts

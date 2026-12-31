@@ -166,9 +166,11 @@ export const c01: K.Cut[] = [
       <K.Sword p={[-0.9, E.h(-0.9, 0.5) + 0.04, 0.5]} rx={-Math.PI / 2} rz={1.1} /><K.ShieldProp p={[1.35, E.h(1.35, 0.1) + 0.12, 0.1]} rx={-1.35} />
       <K.DustClouds f={c.f} sources={[[-2.5, 0, -3], [2.5, 0, -4]]} per={4} size={1.2} /></>); }],
   [19, c => { const E = field({sky: 'smoke', land: 'flat', seed: 37, ground: 'earth', shadow: 55, veg: 'sparse'});
-    return shot(c, E, {from: [24, 22, -34], to: [12, 30, -30], at: [0, 0, 8], fov: 50, ap: 0}, <>
-      {troops(c, E, {side: 'raj', z: -2, rows: 7, cols: 6, speed: 0.045, riders: 3, seed: 191}, {side: 'mug', z: 9, x: -18, rows: 12, cols: 13, speed: 0.01, seed: 192}, {side: 'mug', z: 16, rows: 12, cols: 13, speed: 0.01, riders: 4, seed: 193}, {side: 'mug', z: 9, x: 18, rows: 12, cols: 13, speed: 0.01, seed: 194})}
-      <K.DustClouds f={c.f} sources={[[0, 0, 4], [-6, 0, 6], [6, 0, 6]]} per={6} size={3.5} /></>); }],
+    return shot(c, E, {from: [3.4, 1.3, -11.5], to: [1.6, 2.0, -9.0], at: [-0.6, 2.6, 10], fov: 52, ap: 2}, <>
+      {man(c, E, 'rajfoot0', -0.4, -5.2, 0.08)}{man(c, E, 'rajfoot2', 2.0, -4.2, -0.1)}{man(c, E, 'rajfoot4', -3.0, -3.4, 0.2)}
+      {tusker(c, E, -7, 12, Math.PI, {rate: 0.12, howdah: 'mughal2__ride', key: 'a'})}{tusker(c, E, 1.5, 15, Math.PI, {rate: 0.12, model: 'elephant__gajraj', howdah: 'mansingh__ride', key: 'b'})}{tusker(c, E, 9.5, 11, Math.PI, {rate: 0.12, howdah: 'mughal__ride', key: 'c'})}
+      {troops(c, E, {side: 'mug', z: 9, x: -8, rows: 6, cols: 9, speed: 0.01, seed: 192}, {side: 'mug', z: 9, x: 9, rows: 6, cols: 9, speed: 0.01, seed: 194}, {side: 'mug', z: 19, rows: 10, cols: 22, speed: 0.01, riders: 6, seed: 193})}
+      <K.DustClouds f={c.f} sources={[[-8, 0, 8], [8, 0, 8]]} per={6} size={3} opacity={0.35} /></>); }],
   [20, c => { const E = field({sky: 'dusk', land: 'hills', seed: 38, ground: 'earth'});
     const z = -5 + c.f * 0.028;
     return shot(c, E, {from: [-5.2, 0.9, 1.5], to: [-4.2, 1.1, 2.4], at: [0, 1.2, -4], at2: [0, 1.2, -5 + c.d * 0.028], fov: 40, ap: 7, lin: true}, <>

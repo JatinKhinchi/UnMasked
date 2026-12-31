@@ -165,9 +165,10 @@ export const c10: K.Cut[] = [
       <K.Spray t={T / 30} a={[0.4, y + 1.5, 1.4]} b={[0.4, y + 1.2, 1.5]} ground={y} n={160} seed={488} />
       {troops(c, E, {side: 'mug', x: 0, z: 8, rows: 3, cols: 9, seed: 2962})}</>); }],
   [224, c => { const E = arena(c, 297, 'smoke', 40);
-    return shot(c, E, {from: [0, 17, -9], to: [0, 12.5, -6.5], at: [0, 0, 0.6], fov: 46, ap: 1}, <>
+    const a = lerp(2.35, 3.95, c.u);
+    return shot(c, E, {from: [Math.sin(a) * 3.9, 2.7, Math.cos(a) * 3.9], to: [Math.sin(a) * 3.9, 2.7, Math.cos(a) * 3.9], at: [0, 1.6, 0], fov: 58, ap: 2, lin: true}, <>
       {mounted(c, E, 'chetak_stand', 'pratap__ridesword', 0, 0, c.u * 1.4, {rate: 0})}
-      {H.ring(c, E, ['mughal__guard', 'mughal2__guard'], 0, 0, 7.6, 22, {close: 0.45})}{H.ring(c, E, ['mughal2__stand', 'mughal__slash0'], 0, 0, 10.4, 30, {close: 0.4})}</>); }],
+      {H.ring(c, E, ['mughal__guard', 'mughal2__guard'], 0, 0, 7.6, 22, {close: 0.3})}{H.ring(c, E, ['mughal2__stand', 'mughal__slash0'], 0, 0, 10.4, 30, {close: 0.3})}</>); }],
   [225, c => { const E = arena(c, 298, 'smoke');
     const k = seg(c.u, 0, 0.6);
     return shot(c, E, {from: [-2.6, 1.3, 5.0], to: [-1.8, 1.6, 4.4], at: [0, 1.6, 0], fov: 46, ap: 5}, <>
